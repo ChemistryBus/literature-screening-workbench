@@ -1,0 +1,14 @@
+        <tr><th>版本</th><th>日期</th><th>更新内容</th></tr>
+        <tr><td style="white-space:nowrap">v1.0</td><td style="white-space:nowrap">2026-09-07</td><td>初版上线：口令访问验证、两个队列（重点复核 / 常规核对）、三栏判定台、内嵌中文参考译文、导出 CSV。</td></tr>
+        <tr><td style="white-space:nowrap">v1.1–v1.3</td><td style="white-space:nowrap">2026-09-08</td><td>布局骨架与滚动修复；判定指引页面化；AI 建议常开展示；摘要区排版重构。</td></tr>
+        <tr><td style="white-space:nowrap">v1.4</td><td style="white-space:nowrap">2026-11-05</td><td>新增<b>一致性复核模块</b>：导入另一位复核人的 CSV → 判定分布对比、Cohen's κ（含 Po/Pe 与解读）、分歧清单与 R3 裁决输入导出；对比数据独立存储，不覆盖双方的判定。修复排除态下方向键失效的键盘 bug。</td></tr>
+        <tr><td style="white-space:nowrap">v1.5</td><td style="white-space:nowrap">2026-11-05</td><td>文献编号体系升级为「前缀 + 三位序号」，数据、译文、CSV 全链同步；搜索支持 <b>#编号 / 带前缀编号 / 纯数字</b> 三种输入；旧编号的判定自动迁移。</td></tr>
+        <tr><td style="white-space:nowrap">v1.7</td><td style="white-space:nowrap">2026-11-24</td><td>正式启用前做真实浏览器审计（真实鼠标点击与键盘事件，50 多项检查）后修复：① 判定面板结构；② <b>鼠标点判定键后按 Enter，不再把下一条也判掉</b>；③ 勾选排除理由后按方向键不再误改排除码；④ 导入时保留判定时间 <code>judged_at</code>。</td></tr>
+        <tr><td style="white-space:nowrap">v1.8</td><td style="white-space:nowrap">2026-11-25</td><td>两人导出、互导、备份恢复的全流程实测后修复：① 打开一致性复核页时收起手册页；② 导入备份保留 <code>judged_at</code>；③ 导入后回到复核台；④ 导出文件名用<b>本地日期</b>。</td></tr>
+        <tr><td style="white-space:nowrap">v1.10</td><td style="white-space:nowrap">2026-11-28</td><td>① 切换记录后判定面板不再残留上一篇的状态；② 导出补入作者、期刊、DOI、PMID。</td></tr>
+        <tr><td style="white-space:nowrap">v1.11</td><td style="white-space:nowrap">2026-11-28</td><td>被移出筛选池的记录，其编号<b>保留、不回收、不重排</b>（判定按编号存储）。</td></tr>
+        <tr><td style="white-space:nowrap">v1.12–v1.13</td><td style="white-space:nowrap">2026-11-28</td><td>来源信息改为<b>信息矩阵</b>：来源库 / 作者 / 期刊 / 类型 / 关键词，缺的字段不占行；类型为数据库标注。</td></tr>
+        <tr><td style="white-space:nowrap">v1.15</td><td style="white-space:nowrap">2026-12-05</td><td>① 未判定前先写的备注不再丢失；② 信息矩阵首行显示来源库全称；③ AI 建议框与排除理由框之间加间距。</td></tr>
+        <tr><td style="white-space:nowrap">v1.17</td><td style="white-space:nowrap">2026-12-07</td><td>① 「清除本条判定」对只写了备注、还没点判定的记录也生效；② 点判定按钮的那一刻就记下判定时间。</td></tr>
+        <tr><td style="white-space:nowrap">v1.18</td><td style="white-space:nowrap">2026-12-07</td><td>导出文件名加上时分，同一天多次导出不再重名。</td></tr>
+        <tr><td style="white-space:nowrap">v1.19</td><td style="white-space:nowrap">2026-12-15</td><td>左栏筛选条新增<b>「待定」</b>：点一下只列出判为"待定"的记录，方便回头找等着看全文的那几条。</td></tr>

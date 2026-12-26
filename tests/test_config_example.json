@@ -1,0 +1,71 @@
+{
+ "reviewerA": "复核人甲",
+ "reviewerB": "复核人乙",
+ "id_prefix": "EXA",
+ "ls_prefix": "exa1_",
+ "password": "demo-pass-2026",
+ "export_prefix": "R2复核结果_",
+ "export_prefix_r3": "R3分歧清单_",
+ "topic": false,
+ "probe": {
+  "first": "EXA001",
+  "nav": [
+   "EXA012",
+   "EXA003"
+  ],
+  "ids": [
+   [
+    "#001",
+    "EXA001"
+   ],
+   [
+    "EXA001",
+    "EXA001"
+   ],
+   [
+    "001",
+    "EXA001"
+   ],
+   [
+    "EXA001",
+    "EXA001"
+   ]
+  ],
+  "migOld": {
+   "1": {
+    "decision": "纳入"
+   },
+   "EXA-002": {
+    "decision": "待定"
+   },
+   "EXA003": {
+    "decision": "排除",
+    "code": "E1"
+   }
+  },
+  "migNew": [
+   "EXA001",
+   "EXA002",
+   "EXA003"
+  ],
+  "kw": "demo",
+  "matrix": "EXA001",
+  "hold2": "EXA003",
+  "hold3": "EXA004",
+  "hold4": "EXA005"
+ },
+ "db_order": [
+  "PubMed",
+  "WoS",
+  "CENTRAL",
+  "CINAHL",
+  "SPORTDiscus",
+  "CNKI",
+  "万方",
+  "维普",
+  "Embase"
+ ],
+ "app_version": "v1.0-EXA1",
+ "n_records": 12,
+ "removed_ids": []
+}

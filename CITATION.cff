@@ -1,0 +1,16 @@
+# How to cite this software (CITATION.cff). GitHub shows this in the sidebar and Zenodo uses it for releases.
+cff-version: 1.2.0
+message: >-
+  If you use literature-screening-workbench in your work, please cite it
+  using the metadata from this file.
+title: literature-screening-workbench
+type: software
+authors:
+  - alias: ChemistryBus
+identifiers:
+  - type: url
+    value: https://github.com/ChemistryBus/literature-screening-workbench
+repository-code: https://github.com/ChemistryBus/literature-screening-workbench
+license: MIT
+version: 1.0.0
+date-released: "2026-12-26"

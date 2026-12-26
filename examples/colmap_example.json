@@ -1,0 +1,14 @@
+{
+  "_note": "列名映射示例：左边是标准记录表的列名，右边是某个数据库导出文件里的列名（按先后顺序取第一个有值的）。把各库导出的列名填在这里，再运行 scripts/convert_exports.py。",
+  "title": ["Article Title", "TI", "题名"],
+  "authors": ["Authors", "AU"],
+  "journal": ["Source Title", "SO", "期刊"],
+  "year": ["Publication Year", "PY", "发表年份"],
+  "doi": ["DOI"],
+  "pmid": ["PMID", "Accession Number"],
+  "abstract": ["Abstract", "AB", "摘要"],
+  "doctype": ["Document Type", "DT"],
+  "keywords": ["Author Keywords", "DE"],
+  "raw_citation": [],
+  "db": null
+}

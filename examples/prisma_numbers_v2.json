@@ -1,0 +1,57 @@
+{
+  "_note": "编造的示例数字。数据库检索 + 引文追踪：用官方 v2 模板。右栏做了标题摘要筛选（screened 有值），右栏会补上与左栏同样的三个框。",
+  "left": {
+    "databases": 120,
+    "registers": 0,
+    "removed_duplicates": 18,
+    "removed_other": 2,
+    "screened": 100,
+    "excluded_ta": 92,
+    "sought": 8,
+    "not_retrieved": 0,
+    "assessed": 8,
+    "excluded_ft": [
+      {
+        "reason": "No usable outcome data",
+        "n": 1
+      }
+    ]
+  },
+  "right": {
+    "websites": 0,
+    "organisations": 0,
+    "citation_searching": 60,
+    "removed_duplicates": 14,
+    "removed_other": 6,
+    "screened": 40,
+    "excluded_ta": 39,
+    "sought": 1,
+    "not_retrieved": 0,
+    "assessed": 1,
+    "excluded_ft": []
+  },
+  "included_studies": 8,
+  "included_reports": 8,
+  "db_by_source": [
+    [
+      "PubMed",
+      50
+    ],
+    [
+      "Web of Science",
+      30
+    ],
+    [
+      "CENTRAL",
+      20
+    ],
+    [
+      "CNKI",
+      12
+    ],
+    [
+      "Wanfang",
+      8
+    ]
+  ]
+}

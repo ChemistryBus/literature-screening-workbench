@@ -1,0 +1,12 @@
+config_local*.json
+*_dec_*.csv
+R2复核结果_*
+全文筛选结果_*
+*.pdf
+!prisma/*.docx
+drb_e2e_profiles/
+__pycache__/
+.DS_Store
+
+# 测试留下的临时浏览器配置和日志
+*.log

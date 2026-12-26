@@ -1,0 +1,49 @@
+{
+  "_note": "编造的示例数字。只检索了数据库：用官方 v1 模板。",
+  "left": {
+    "databases": 120,
+    "registers": 0,
+    "removed_duplicates": 18,
+    "removed_automation": 0,
+    "removed_other": 2,
+    "screened": 100,
+    "excluded_ta": 92,
+    "sought": 8,
+    "not_retrieved": 0,
+    "assessed": 8,
+    "excluded_ft": [
+      {
+        "reason": "No usable outcome data",
+        "n": 1
+      },
+      {
+        "reason": "Wrong comparator",
+        "n": 1
+      }
+    ]
+  },
+  "included_studies": 6,
+  "included_reports": 6,
+  "db_by_source": [
+    [
+      "PubMed",
+      50
+    ],
+    [
+      "Web of Science",
+      30
+    ],
+    [
+      "CENTRAL",
+      20
+    ],
+    [
+      "CNKI",
+      12
+    ],
+    [
+      "Wanfang",
+      8
+    ]
+  ]
+}

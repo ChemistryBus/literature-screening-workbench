@@ -1,0 +1,40 @@
+{
+  "_note": "全文筛选阶段的示例配置（排除码换成 F 码）。路径相对于本文件所在目录。",
+  "bench_name": "全文筛选复核台",
+  "project_title": "（你的研究题目）",
+  "registry_id": "CRD000000000",
+  "id_prefix": "FTX",
+  "ls_prefix": "ftx1_",
+  "app_version": "v1.0",
+  "password": "demo-password-1",
+  "export_prefix": "全文筛选结果_",
+  "export_prefix_r3": "全文分歧清单_",
+  "note_placeholder": "例如：全文读了，没有对照组数据，拟按 F2 排除…",
+  "dbname": {
+    "PubMed": "PubMed",
+    "WoS": "Web of Science 核心合集",
+    "CENTRAL": "Cochrane CENTRAL",
+    "CINAHL": "CINAHL",
+    "SPORTDiscus": "SPORTDiscus",
+    "CNKI": "CNKI 中国知网",
+    "万方": "万方数据",
+    "维普": "维普中文期刊服务",
+    "Embase": "Embase"
+  },
+  "codes": [
+    { "id": "F1", "meaning": "无可提取结局", "desc": "全文没有可提取的注册结局数据", "example": "只报告了其他结局" },
+    { "id": "F2", "meaning": "无对照数据", "desc": "没有可用的对照组数值", "example": "仅单臂前后对比" },
+    { "id": "F3", "meaning": "无法分离目标人群", "desc": "无法只取目标人群的数据", "example": "混合人群没有分开报告" },
+    { "id": "F4", "meaning": "样本或随访不足", "desc": "按注册方案应剔除", "example": "样本量或随访时间低于设定下限" },
+    { "id": "F5", "meaning": "全文不可得", "desc": "合法渠道都拿不到全文", "example": "备注里写明试过哪些渠道" }
+  ],
+  "next_stage_note": "",
+  "guide_html": "../topics/guide_fulltext_example.html",
+  "design_html": "../topics/design_example.html",
+  "hint_html": "../topics/hint_fulltext_example.html",
+  "citation_tracking": false,
+  "reviewers": [
+    { "name": "复核人甲", "tag": "复核人 R2-a" },
+    { "name": "复核人乙", "tag": "复核人 R2-b" }
+  ]
+}

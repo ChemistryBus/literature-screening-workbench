@@ -1,0 +1,39 @@
+{
+  "_note": "在线演示台用的配置（数据是脚本生成的编造记录，口令是公开的演示口令）。不要把它用在真实研究上。",
+  "bench_name": "双筛复核台（演示）",
+  "project_title": "在线演示：数据为编造记录",
+  "registry_id": "未注册（演示）",
+  "id_prefix": "DEM",
+  "ls_prefix": "demo_v1_",
+  "app_version": "v1.0.0-demo",
+  "password": "demo",
+  "export_prefix": "演示导出结果_",
+  "export_prefix_r3": "演示分歧清单_",
+  "note_placeholder": "例如：摘要只写了 young players，但没有给出具体年龄…",
+  "dbname": {
+    "PubMed": "PubMed",
+    "WoS": "Web of Science 核心合集",
+    "CENTRAL": "Cochrane CENTRAL",
+    "CINAHL": "CINAHL",
+    "SPORTDiscus": "SPORTDiscus",
+    "CNKI": "CNKI 中国知网",
+    "万方": "万方数据",
+    "维普": "维普中文期刊服务"
+  },
+  "codes": [
+    { "id": "E1", "meaning": "人群不符", "desc": "年龄或健康状态不符合纳入标准", "example": "成人或儿童；患病人群" },
+    { "id": "E2", "meaning": "干预不符", "desc": "没有给目标干预，或与其他活性成分联用且无法分离", "example": "只测了内源性指标；联合干预无法分离" },
+    { "id": "E3", "meaning": "设计不符", "desc": "综述、观察性研究、会议摘要、学位论文、动物实验、注册记录、无对照", "example": "单臂研究，只和自身基线比较" },
+    { "id": "E4", "meaning": "2000 年前发表", "desc": "早于注册方案设定的检索起点", "example": "—" },
+    { "id": "E6", "meaning": "非中英文", "desc": "全文语言不是中文或英文", "example": "其他语种" }
+  ],
+  "next_stage_note": "",
+  "guide_html": "../topics/guide_example.html",
+  "design_html": "../topics/design_example.html",
+  "hint_html": "../topics/hint_example.html",
+  "citation_tracking": false,
+  "reviewers": [
+    { "name": "复核人甲", "tag": "演示账号 · 复核人 R2-a" },
+    { "name": "复核人乙", "tag": "演示账号 · 复核人 R2-b" }
+  ]
+}

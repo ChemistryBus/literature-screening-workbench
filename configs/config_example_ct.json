@@ -1,0 +1,37 @@
+{
+  "_note": "引文追踪筛选的示例配置（每条记录带 track_dir 与 origin 两列，页面会出现“追踪方向”筛选）。路径相对于本文件所在目录。",
+  "bench_name": "引文追踪复核台",
+  "project_title": "（你的研究题目）",
+  "registry_id": "CRD000000000",
+  "id_prefix": "CT",
+  "ls_prefix": "ct1_",
+  "app_version": "v1.0",
+  "password": "demo-password-1",
+  "export_prefix": "引文追踪复核结果_",
+  "export_prefix_r3": "引文追踪分歧清单_",
+  "note_placeholder": "例如：只是被种子研究引用，但与本研究主题无关…",
+  "dbname": {
+    "引文追踪": "引文追踪",
+    "PubMed": "PubMed",
+    "Crossref": "Crossref",
+    "OpenAlex": "OpenAlex",
+    "Semantic Scholar": "Semantic Scholar",
+    "Europe PMC": "Europe PMC"
+  },
+  "codes": [
+    { "id": "E1", "meaning": "人群不符", "desc": "年龄或健康状态不符合纳入标准", "example": "成人或儿童；患病人群" },
+    { "id": "E2", "meaning": "干预不符", "desc": "没有给目标干预，或与其他活性成分联用且无法分离", "example": "只测了内源性指标；联合干预无法分离" },
+    { "id": "E3", "meaning": "设计不符", "desc": "综述、观察性研究、会议摘要、学位论文、动物实验、注册记录、无对照", "example": "单臂研究，只和自身基线比较" },
+    { "id": "E4", "meaning": "2000 年前发表", "desc": "早于注册方案设定的检索起点", "example": "—" },
+    { "id": "E6", "meaning": "非中英文", "desc": "全文语言不是中文或英文", "example": "其他语种" }
+  ],
+  "next_stage_note": "F1 无可提取结局 · F2 无对照数据 · F3 无法分离目标人群 · F4 样本/随访不足 · F5 全文不可得",
+  "guide_html": "../topics/guide_example.html",
+  "design_html": "../topics/design_example.html",
+  "hint_html": "../topics/hint_example.html",
+  "citation_tracking": true,
+  "reviewers": [
+    { "name": "复核人甲", "tag": "复核人 R2-a" },
+    { "name": "复核人乙", "tag": "复核人 R2-b" }
+  ]
+}
