@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- Keyboard shortcuts for exclusion codes now follow the configured code list in order (`q w e r t y u i o p`). The shell mapped them to hard-coded IDs, so on a workbench with its own codes (for example the full-text stage) the keys did nothing.
+- The test scripts no longer assume the reviewers are called 复核人甲 / 复核人乙 or that the codes are E1 / E2 / E3: names and codes are read from the test configuration. On a workbench with real names and custom codes the interaction regression failed on three checks.
+
+### Changed
+- `tests/e2e_demo.mjs compare` removes its temporary browser profile when it finishes.
+- Documentation: smoke test counts (24, 28 with citation tracking), the output directory placeholder, and a note on what a record table without an `r1` column looks like on the workbench.
+
 ## [1.0.0] - 2026-12-26
 
 First public release.

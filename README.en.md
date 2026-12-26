@@ -117,7 +117,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">Tested: in a fresh session, a workbench was built from nothing but the skill directory and one record table, and every suite passed</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Not tested (skills directory <code>~/.claude/skills/</code>)</td></tr>
-    <tr><td width="260" align="left">MiniMax</td><td width="700" align="left">Not tested</td></tr>
+    <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">Tested (skills directory <code>~/.minimax/skills/</code>): a fresh session installed the skill, built a workbench and passed every suite</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">Not tested</td></tr>
   </tbody>
 </table>

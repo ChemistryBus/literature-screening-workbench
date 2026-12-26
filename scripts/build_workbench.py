@@ -192,6 +192,12 @@ def main():
     if cfg.get('codes_html'):   # 可选：排除码单选整块原样使用（保真重建已有复核台时）
         radios = read_side('codes_html')
     t = sub(t, '<!--DRB:CODES-->\n<!--DRB:CODES_END-->', radios, 1, 'codes')
+    # 键盘选排除码：按配置里的顺序对应上排字母键 q w e r t y u i o p（原壳子写死 E1/E2/E3/E4/E6，自定排除码时按键无反应）
+    KEYK = 'qwertyuiop'
+    if len(code_ids) > len(KEYK):
+        die('排除码超过 %d 个，键盘快捷键不够用' % len(KEYK))
+    keymap = ','.join("%s:'%s'" % (k, c) for k, c in zip(KEYK, code_ids))
+    t = sub(t, "const map={q:'E1',w:'E2',e:'E3',r:'E4',t:'E6'};", "const map={%s};" % keymap, 1, 'keymap')
 
     if hint:
         t = sub(t, '<!--DRB:HINT-->\n<!--DRB:HINT_END-->', hint, 1, 'hint')

@@ -24,7 +24,7 @@ try {
   rec('版本号 = config.app_version', await ev(`document.querySelector('header .ver').textContent`) === C.app_version, await ev(`document.querySelector('header .ver').textContent`));
   rec('标题含台名', (await ev(`document.title`)).includes(C.bench_name));
   rec('门页版本行正确', (await ev(`document.querySelector('#gate') ? document.body.textContent.includes('${C.app_version}') : true`)));
-  await ev(`setWho('复核人甲')`); await sleep(300);
+  await ev(`setWho('${C.reviewerA}')`); await sleep(300);
   // 数据
   rec('记录条数 = 建台输出', (await ev(`DATA.length`)) === NREC, String(await ev(`DATA.length`)));
   rec('编号全部为 前缀+数字，且最大编号符合预期', await ev(`DATA.every(r=>/^${P}\\d{3}$/.test(r.no))`) && await ev(`DATA[DATA.length-1].no`) === C.max_no, await ev(`DATA[DATA.length-1].no`));
@@ -35,7 +35,7 @@ try {
   rec('R1 判为排除的都带合法排除码', await ev(`DATA.filter(r=>r.r1==='排除').every(r=>${JSON.stringify(CODE_IDS)}.includes(r.r1code))`));
   rec('默认队列=重点复核，条数一致', (await ev(`currentList().length`)) === MAJOR, String(await ev(`currentList().length`)));
   // 存储隔离
-  rec('存储前缀独立（' + C.ls_prefix + '），无 wt4_ 键', await ev(`localStorage.getItem('${C.ls_prefix}who')==='复核人甲'&&Object.keys(localStorage).every(k=>!k.startsWith('wt4_'))`));
+  rec('存储前缀独立（' + C.ls_prefix + '），无 wt4_ 键', await ev(`localStorage.getItem('${C.ls_prefix}who')==='${C.reviewerA}'&&Object.keys(localStorage).every(k=>!k.startsWith('wt4_'))`));
   // 引文追踪模式：追踪方向筛选——两枚筛选片的条数要与记录的方向字段对得上，点下去列表里确实只有那个方向的记录
   if (C.citation_tracking) {
     const nb = await ev(`DATA.filter(r=>r.dir!=='fwd').length`), nf = await ev(`DATA.filter(r=>r.dir!=='back').length`), both = await ev(`DATA.filter(r=>r.dir==='both').length`);

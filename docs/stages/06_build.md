@@ -17,7 +17,7 @@ AI 助手按本阶段建台并跑测试；研究者确认本题目三份文案�
 4. **生成测试参数并测试**：
    ```bash
    python3 -I tests/make_test_config.py --config config.json --records records.csv --out test.json
-   node tests/smoke_generic.mjs 复核台.html test.json          # 普通 20 项，引文追踪 24 项，全过才交付
+   node tests/smoke_generic.mjs 复核台.html test.json          # 普通 24 项，引文追踪 28 项，全过才交付
    ```
    记录池 ≥ 30 条时再跑交互回归和双人全流程（命令见 `docs/acceptance_checklist.md`）。
 5. **交付前自查**：截图打开看一眼版式；逐条内容检查——题名真实、摘要覆盖、译文完整（按内容验，不要数缓存条数）。

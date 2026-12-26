@@ -14,6 +14,7 @@ const htmlPath = process.argv[2];
 if (!htmlPath) { console.error('用法: node regression_generic.mjs <html> <config.json>'); process.exit(2); }
 // 通用版配置：口令、复核人、编号前缀、存储前缀、导出前缀、探针记录、题目内容检查开关
 const CFG = JSON.parse(fs.readFileSync(process.argv[3] || new URL('./test_config_example.json', import.meta.url), 'utf-8'));
+const [C1, C2, C3] = CFG.code_ids || ['E1', 'E2', 'E3'];   // 排除码取自配置（回归用前三枚；键盘 q / w / e 对应前三枚）
 const A_ = CFG.reviewerA, B_ = CFG.reviewerB, PFX = CFG.id_prefix, LS_ = CFG.ls_prefix, PW = CFG.password;
 const EXPORT_ = CFG.export_prefix || 'R2复核结果_', EXPORT_R3_ = CFG.export_prefix_r3 || 'R3分歧清单_';
 const PROBE = CFG.probe || {};
@@ -157,9 +158,9 @@ try {
   // ───────────────────────── C 鼠标勾选排除理由后的键盘
   await section('C 鼠标勾选排除理由后的键盘', async () => {
     await calm(); X = await ev(`currentList()[Math.min(4, currentList().length-1)].no`); await ev(`jumpTo(${JSON.stringify(X)})`);
-    await click('#b-排除'); await click(`input[name="ec"][value="E2"]`);
+    await click('#b-排除'); await click(`input[name="ec"][value="${C2}"]`);
     const s = await st();
-    rec('C1 鼠标点"排除"+E2 → 代码=E2', s.decision === '排除' && s.code === 'E2');
+    rec('C1 鼠标点"排除"+E2 → 代码=E2', s.decision === '排除' && s.code === C2);
     await shot('1_review_exclude_E2.png');
     const sv = await ev(`(()=>{const b=document.getElementById('saveBtn').getBoundingClientRect(), p=document.getElementById('right').getBoundingClientRect(); return {top:Math.round(b.top), bottom:Math.round(b.bottom), panelBottom:Math.round(p.bottom), visible:b.height>0&&b.top>=p.top&&b.bottom<=p.bottom+1}})()`);
     rec('C5 勾选排除理由后，"保存并下一条"按钮仍在可视区内（无需滚动）', sv.visible, JSON.stringify(sv));
@@ -173,9 +174,9 @@ try {
     rec('C2 勾完理由按 Enter → 保存并跳到下一条', s2.no !== X && await ev(`!!(S.dec[${JSON.stringify(X)}]||{}).ts`), `当前=${s2.no}（原 ${X}）焦点=${s2.focus}`);
     await press('ArrowRight'); await sleep(300);
     const s3 = await st();
-    rec('C3 勾完理由按 → → 切换记录，且不改动已选代码', s3.no !== s2.no && (await decOf(X)) === '排除[E2]', `之前=${s2.no} 现在=${s3.no}；${X}=${await decOf(X)}`);
+    rec('C3 勾完理由按 → → 切换记录，且不改动已选代码', s3.no !== s2.no && (await decOf(X)) === '排除[' + C2 + ']', `之前=${s2.no} 现在=${s3.no}；${X}=${await decOf(X)}`);
     await press('ArrowLeft'); await sleep(250);
-    rec('C4 勾完理由按 ← 同样切换记录', (await st()).no === s2.no && (await decOf(X)) === '排除[E2]');
+    rec('C4 勾完理由按 ← 同样切换记录', (await st()).no === s2.no && (await decOf(X)) === '排除[' + C2 + ']');
   });
 
   // ───────────────────────── D 搜索框 / 姓名下拉框
@@ -208,7 +209,7 @@ try {
     await calm();
     await ev(`jumpTo(currentList()[Math.min(6, currentList().length-2)].no)`); K1 = (await st()).no;
     await press(3); await press('w'); await press('Enter'); await sleep(350); K2 = (await st()).no;
-    rec('E1 3 → w → Enter：排除[E2] 已存并跳下一条', (await decOf(K1)) === '排除[E2]' && K2 !== K1);
+    rec('E1 3 → w → Enter：排除[E2] 已存并跳下一条', (await decOf(K1)) === '排除[' + C2 + ']' && K2 !== K1);
     await press(2); await press('Enter'); await sleep(350);
     const K3 = (await st()).no;
     rec('E2 2 → Enter：待定已存并跳下一条', (await decOf(K2)) === '待定' && K3 !== K2);
@@ -218,7 +219,7 @@ try {
     await press(3); await press('Enter'); await sleep(250);
     rec('E4 排除但未勾理由时按 Enter：拦截', (await st()).no === U);
     rec('E5 【校验】"排除但未勾理由"不计入已判，列表标为"排除·缺理由"', await ev(`typeof isDone==='function' && !isDone(${JSON.stringify(U)}) && document.querySelector('#reclist .rl.cur').textContent.includes('排除·缺理由')`));
-    await press('q'); rec('E6 q 键选中 E1', (await st()).code === 'E1');
+    await press('q'); rec('E6 q 键选中 E1', (await st()).code === C1);
     await ev(`delete S.dec[${JSON.stringify(U)}]; persist(false)`);
     const P1 = (await st()).no; await press('ArrowLeft'); await sleep(250); const P2 = (await st()).no;
     await press('ArrowRight'); await sleep(250); const P3 = (await st()).no;
@@ -262,7 +263,7 @@ try {
   // ───────────────────────── H 一致性复核（真实导入路径）
   await section('H 一致性复核（真实导入路径）', async () => {
     const ids = await ev(`currentList().slice(-4).map(x=>x.no)`);
-    const me = ['纳入', '纳入', '待定', '排除'], pc = ['', '', '', 'E1'], peer = ['纳入', '排除', '待定', '排除'], pcode = ['', 'E2', '', 'E2'];
+    const me = ['纳入', '纳入', '待定', '排除'], pc = ['', '', '', C1], peer = ['纳入', '排除', '待定', '排除'], pcode = ['', C2, '', C2];
     await ev(`S.dec={}; ` + ids.map((id, i) => `S.dec[${JSON.stringify(id)}]={decision:${JSON.stringify(me[i])}${pc[i] ? ',code:' + JSON.stringify(pc[i]) : ''}};`).join('') + ` persist(false); window.__csv=null; exportCSV()`);
     await sleep(500); const mine = await ev(`window.__csv`);
     const rows = [['序号', 'my_decision', 'my_code', 'my_reason', 'reviewer', 'judged_at', 'title'], ...ids.map((id, i) => [id, peer[i], pcode[i], '', B_, '2026-11-24T00:00:00.000Z', 't'])];
@@ -326,15 +327,15 @@ try {
     await switchTo(B_); await sleep(350);
     await ev(`setQueue('all');setFilter('all',document.querySelector('.chip[data-f="all"]'))`); await sleep(200);
     const hers = await judgedKeys();
-    rec('L1 切到复核人乙：看到的是她自己的进度', await ev(`S.who===${JSON.stringify(B_)}`) && hers === '[]', '她的已判=' + JSON.parse(hers).length);
+    rec(`L1 切到${B_}：看到的是她自己的进度`, await ev(`S.who===${JSON.stringify(B_)}`) && hers === '[]', `她的已判=${JSON.parse(hers).length}`);
     const mineSet = new Set(JSON.parse(mineKeys));
     const cand = await ev(`currentList().map(x=>x.no)`);
     const herNo = cand.find(no => !mineSet.has(no)) || cand[cand.length - 1];
     await ev(`jumpTo(${JSON.stringify(herNo)})`); await press(3); await press('e'); await press('Enter'); await sleep(350);
     await switchTo(A_); await sleep(350);
-    rec('L2 切回复核人甲：自己的进度完好、不含对方的判定', (await judgedKeys()) === mineKeys && (await decOf(herNo)) === null, `她判的 ${herNo} 在甲的视图里=${await decOf(herNo)}`);
+    rec(`L2 切回${A_}：自己的进度完好、不含对方的判定`, (await judgedKeys()) === mineKeys && (await decOf(herNo)) === null, `她判的 ${herNo} 在${A_}的视图里=${await decOf(herNo)}`);
     await switchTo(B_); await sleep(300);
-    rec('L3 切回复核人乙：她的进度完好', (await decOf(herNo)) === '排除[E3]');
+    rec(`L3 切回${B_}：她的进度完好`, (await decOf(herNo)) === '排除[' + C3 + ']');
     await switchTo(A_); await sleep(300);
     rec('L4 本机记住的是最后使用的身份', (await ev(`localStorage.getItem('${LS_}who')`)) === A_);
   });
@@ -410,7 +411,7 @@ try {
     // 我的判定（I 段留下的迁移结果）：第一条 纳入、第二条 待定、第三条 排除(E1)；对方：排除(E2) / 待定 / 排除(E2)
     const q = v => '"' + String(v).replace(/"/g, '""') + '"';
     const peerCsv = '\uFEFF' + [['序号', 'my_decision', 'my_code', 'my_reason', 'reviewer', 'judged_at', 'title'],
-      ...ids.map((id, i) => [id, i === 1 ? '待定' : '排除', i === 1 ? '' : 'E2', '对方备注', B_, '2026-11-20T00:00:00.000Z', 't'])].map(r => r.map(q).join(',')).join('\n');
+      ...ids.map((id, i) => [id, i === 1 ? '待定' : '排除', i === 1 ? '' : C2, '对方备注', B_, '2026-11-20T00:00:00.000Z', 't'])].map(r => r.map(q).join(',')).join('\n');
     await ev(`(()=>{const dt=new DataTransfer(); dt.items.add(new File([${JSON.stringify(peerCsv)}],'peer.csv',{type:'text/csv'})); const inp=document.getElementById('peerFile'); inp.files=dt.files; inp.dispatchEvent(new Event('change'))})()`);
     await sleep(900); await ev(`showPage("cmp")`); await sleep(350);
     const pre = await ev(`({who:S.who, loaded:CMP.loaded, peer:CMP.peerName, n:Object.keys(CMP.peer).length, alert:window.__alert||null, info:document.getElementById('peerInfo').textContent})`);
@@ -482,7 +483,7 @@ try {
 
     // v1.10：切换记录后判定面板按当前记录重绘（不残留上一篇状态）+ 来源行
     await ev(`showPage('review'); S.dec={}; S.cur=0; persist(false)`); await sleep(250);
-    await click('#b-排除'); await click(`input[name="ec"][value="E2"]`); await sleep(200);
+    await click('#b-排除'); await click(`input[name="ec"][value="${C2}"]`); await sleep(200);
     const before = await st();
     await press('Enter'); await sleep(500);          // 保存并跳到下一条未完成
     const after = await st();
@@ -492,7 +493,7 @@ try {
       JSON.stringify({ 从: before.no, 到: after.no, ...panel }));
     await ev(`jumpTo(${JSON.stringify(before.no)})`); await sleep(350);   // 显式跳回刚判的那条
     const backPanel = await ev(`(()=>({no:curRec().no, on:[...document.querySelectorAll('.dbtn.on')].map(b=>b.id), exc:getComputedStyle(document.getElementById('excBox')).display, checked:[...document.querySelectorAll('.er input:checked')].map(r=>r.value)}))()`);
-    rec('N15 回看已判"排除+E2"的记录时，面板正确显示其判定', backPanel.no === before.no && backPanel.on.includes('b-排除') && backPanel.exc === 'block' && backPanel.checked.includes('E2'),
+    rec('N15 回看已判"排除+E2"的记录时，面板正确显示其判定', backPanel.no === before.no && backPanel.on.includes('b-排除') && backPanel.exc === 'block' && backPanel.checked.includes(C2),
       JSON.stringify(backPanel));
     if(!needProbe('first'))return skip('N16 信息矩阵', '未提供 probe.first');
     // 信息矩阵的行 = 这条记录有内容的字段（来源库 / 追踪来源 / 题录 / 作者 / 期刊 / 类型 / 关键词），缺的字段不占行
@@ -544,11 +545,11 @@ try {
     rec('N21 【v1.15】未判定前先写的备注，点"排除"后仍在备注框里，并已存入本条记录',
       beforePick.box === '摘要写 young 但未给年龄' && afterPick.box === '摘要写 young 但未给年龄' && afterPick.reason === '摘要写 young 但未给年龄' && afterPick.decision === '排除',
       JSON.stringify({ beforePick, afterPick }));
-    await click(`input[name="ec"][value="E1"]`); await sleep(150);
+    await click(`input[name="ec"][value="${C1}"]`); await sleep(150);
     await ev(`go(1)`); await sleep(300); const away = await ev(`document.getElementById('reason').value`);
     await ev(`jumpTo(${JSON.stringify(T)})`); await sleep(300);
     const back = await ev(`({box:document.getElementById('reason').value, code:S.dec[${JSON.stringify(T)}].code})`);
-    rec('N22 【v1.15】切到别的记录再回来，备注还在；别的记录不串备注', back.box === '摘要写 young 但未给年龄' && back.code === 'E1' && away === '', JSON.stringify({ away, back }));
+    rec('N22 【v1.15】切到别的记录再回来，备注还在；别的记录不串备注', back.box === '摘要写 young 但未给年龄' && back.code === C1 && away === '', JSON.stringify({ away, back }));
     await ev(`delete S.dec[${JSON.stringify(T)}]; persist(false); refreshPanel()`); await sleep(150);
     rec('N23 清除判定后备注框清空', await ev(`document.getElementById('reason').value`) === '');
 
@@ -577,7 +578,7 @@ try {
       typeof ts0 === 'number' && Math.abs(Date.now() - ts0) < 60000, JSON.stringify({ ts0 }));
     await ev(`delete S.dec[${JSON.stringify(T2)}]; persist(false); refreshPanel()`);
     // ───────────────────────── v1.19：筛选条"待定"
-    await ev(`setQueue('all'); S.dec={}; S.dec[${JSON.stringify(PROBE.first)}]={decision:'待定'}; S.dec[${JSON.stringify(PROBE.hold2||PROBE.first)}]={decision:'待定'}; S.dec[${JSON.stringify(PROBE.hold3||PROBE.hold2||PROBE.first)}]={decision:'排除',code:'E1'}; S.dec[${JSON.stringify(PROBE.hold4||PROBE.hold3||PROBE.first)}]={decision:'纳入'}; persist(false); setFilter('all', document.querySelector('.chip[data-f="all"]')); renderList()`); await sleep(200);
+    await ev(`setQueue('all'); S.dec={}; S.dec[${JSON.stringify(PROBE.first)}]={decision:'待定'}; S.dec[${JSON.stringify(PROBE.hold2||PROBE.first)}]={decision:'待定'}; S.dec[${JSON.stringify(PROBE.hold3||PROBE.hold2||PROBE.first)}]={decision:'排除',code:'${C1}'}; S.dec[${JSON.stringify(PROBE.hold4||PROBE.hold3||PROBE.first)}]={decision:'纳入'}; persist(false); setFilter('all', document.querySelector('.chip[data-f="all"]')); renderList()`); await sleep(200);
     const nAll = await listCount();
     await click('.chip[data-f="hold"]'); await sleep(250);
     const hold = await ev(`currentList().map(r=>r.no).join(',')`);

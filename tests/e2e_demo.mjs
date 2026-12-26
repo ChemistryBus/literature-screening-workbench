@@ -59,7 +59,7 @@ try {
   ID_LIST = await ev(`DATA.map(r=>r.no)`);
   if (cmd === 'judge') {
     const who = arg4, csvOut = arg5;
-    await ev(`setWho('${who === 'A' ? '复核人甲' : '复核人乙'}')`); await sleep(300);
+    await ev(`setWho(${JSON.stringify(who === 'A' ? C.reviewerA : C.reviewerB)})`); await sleep(300);
     await ev(`setQueue('all');setFilter('all',document.querySelector('.chip[data-f="all"]'))`); await sleep(150);
     const plan = planFor(who);
     for (const [no, d] of Object.entries(plan)) {
@@ -80,7 +80,7 @@ try {
     const peerCsv = arg4, outDir = arg5;
     await ev(`window.confirm=()=>true;window.alert=()=>{}`);
     // 本会话内先复现乙的判定（compare 模拟"乙在自己电脑上导入甲的文件"）
-    await ev(`setWho('复核人乙')`); await sleep(300);
+    await ev(`setWho('${C.reviewerB}')`); await sleep(300);
     await ev(`setQueue('all');setFilter('all',document.querySelector('.chip[data-f="all"]'))`); await sleep(150);
     for (const [no, d] of Object.entries(planFor('B'))) {
       await ev(`jumpTo('${no}')`);
@@ -92,7 +92,7 @@ try {
     // 口令门：demo 口令来自 config（真实项目的口令不进任何测试文件，config 里的明文口令不入库）
     await ev(`(()=>{const i=document.querySelector('input[type=password]');i.value=${JSON.stringify(C.password)};i.form?i.form.requestSubmit():[...document.querySelectorAll('button')].find(b=>/解锁/.test(b.textContent)).click()})()`);
     await sleep(500);
-    await ev(`setWho('复核人乙')`); await sleep(300);
+    await ev(`setWho('${C.reviewerB}')`); await sleep(300);
     await ev(`showPage('cmp')`); await sleep(200);
     await send('DOM.enable', {});
     const doc = await send('DOM.getDocument', {});
@@ -124,6 +124,7 @@ finally {
   try { if (globalThis.__send) { await Promise.race([globalThis.__send('Browser.close', {}), sleep(2000)]); } } catch (e) {}
   await sleep(700);                       // 等 localStorage 落盘
   try { chrome.kill('SIGKILL'); } catch (e) {}
+  if (cmd === 'compare') try { fs.rmSync(profileRoot, { recursive: true, force: true }); } catch (e) {}   // 对比完成后清掉临时浏览器配置（判定阶段的配置 compare 还要用）
 }
 const pass = out.filter(o => o.ok).length; console.log(`===== 合计 ${pass}/${out.length} 通过 =====`);
 if (pass !== out.length) process.exit(1);

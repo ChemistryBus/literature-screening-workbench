@@ -53,10 +53,10 @@ python3 -I scripts/fetch_citations.py --seeds seeds.txt --out-dir ct_run --max-f
 # 6 建台 + 测试（测试参数由 make_test_config.py 从 config 和记录表算出）
 python3 -I scripts/build_workbench.py --config config.json --records records.csv --out 复核台.html
 python3 -I tests/make_test_config.py --config config.json --records records.csv --out test.json
-node tests/smoke_generic.mjs 复核台.html test.json                 # 普通 20 项 / 引文追踪 24 项
+node tests/smoke_generic.mjs 复核台.html test.json                 # 普通 24 项 / 引文追踪 28 项
 node tests/regression_generic.mjs 复核台.html test.json           # 交互回归（记录 ≥ 30 条才有意义）
 node tests/e2e_full_generic.mjs 复核台.html /tmp/e2e test.json     # 双人全流程 38 项
-python3 -I tests/xcheck_generic.py /tmp/e2e/run_最新 --merge scripts/merge_generic.py   # 独立重算 57 项
+python3 -I tests/xcheck_generic.py /tmp/e2e/run_<e2e 刚生成的目录名> --merge scripts/merge_generic.py   # 独立重算 57 项
 
 # 7/8 合并（--prefix、--codes 与 config 一致）
 python3 -I scripts/merge_generic.py 甲.csv 乙.csv --out out/ --prefix EXA --codes E1,E2,E3,E4,E6

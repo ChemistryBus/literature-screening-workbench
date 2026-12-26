@@ -117,7 +117,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">已实测：新对话里只凭技能目录和一份记录表，从零建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">未测试（技能目录 <code>~/.claude/skills/</code>）</td></tr>
-    <tr><td width="260" align="left">MiniMax</td><td width="700" align="left">未测试</td></tr>
+    <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">已实测（技能目录 <code>~/.minimax/skills/</code>）：新对话里自行安装、建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">未测试</td></tr>
   </tbody>
 </table>
