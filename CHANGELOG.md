@@ -15,4 +15,4 @@ First public release.
 - **PRISMA 2020 flow diagram**: `scripts/fill_prisma.py` fills the official Word templates (v1 and v2, unmodified copies are included); every number is reconciled before and read back after filling.
 - **Tests**: smoke test, interaction regression, two-reviewer end-to-end test and an independent recomputation; `tests/make_test_config.py` derives all test parameters from the configuration and the record table.
 - **Guides**: nine stage guides (topic, PROSPERO registration, search strings, deduplication, citation tracking, building the workbench, dual screening, full-text screening, PRISMA diagram), a registration worksheet, record format, lessons learned, a comparison with existing tools, and the acceptance and pre-publish checklists.
-- English README (without Chinese characters), Chinese README, code-generated diagrams and an online demo site (`gh-pages` branch).
+- Chinese README (default), English README and a Chinese README alias, a code-generated overview image, and a bilingual online demo site (`gh-pages` branch).

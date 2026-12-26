@@ -10,6 +10,8 @@ authors:
 identifiers:
   - type: url
     value: https://github.com/ChemistryBus/literature-screening-workbench
+  - type: url
+    value: https://chemistrybus.github.io/literature-screening-workbench/
 repository-code: https://github.com/ChemistryBus/literature-screening-workbench
 license: MIT
 version: 1.0.0
