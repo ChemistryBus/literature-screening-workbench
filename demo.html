@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双筛复核台（演示） · 在线演示：数据为编造记录 · 未注册（演示）</title>
+<style>
+:root{
+  --navy:#16324f;--blue:#2c5f8a;--lblue:#eaf1f8;--accent:#c9a227;--accent2:#ffd76a;
+  --green:#2e7d32;--greenbg:#e8f4ea;--amber:#b26a00;--amberbg:#fff4e0;
+  --red:#b3402a;--redbg:#fdecea;--gray:#5a6472;--line:#d9e1ea;
+  --bg:#eef2f6;--card:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--bg);color:#1c2430;font-size:14px;display:flex;flex-direction:column;overflow:hidden}
+button{cursor:pointer;font-family:inherit}
+a{color:var(--blue)}
+*{scrollbar-width:thin;scrollbar-color:rgba(96,118,140,.32) transparent}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:rgba(96,118,140,.28);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgba(96,118,140,.55)}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+
+/* ===== 顶栏 ===== */
+header{background:linear-gradient(90deg,var(--navy),#27506f);color:#fff;display:flex;align-items:center;gap:14px;padding:9px 18px;flex-shrink:0;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header .logo{font-weight:800;font-size:15.5px;white-space:nowrap}
+header .logo .ver{font-size:10.5px;font-weight:600;opacity:.85;background:rgba(255,255,255,.18);border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:2px;letter-spacing:.3px}
+header .idbox{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border-radius:9px;padding:5px 12px;font-size:13px}
+header .idbox select{border:none;border-radius:6px;padding:3px 8px;font-size:13px}
+header .prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px}
+header .bar{flex:1;height:9px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;min-width:80px}
+header .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd76a,#ffb84d);width:0%;transition:width .35s}
+header .pt{font-size:12.5px;color:#d5e2ee;white-space:nowrap}
+header .ops{display:flex;gap:7px;flex-wrap:wrap}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:7px;padding:5px 13px;font-size:12.5px;transition:.15s}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn.gold{background:var(--accent);border-color:#e0be56;font-weight:700}
+.hbtn.gold:hover{background:#d9b23c}
+
+/* ===== 登录门 ===== */
+#gate{position:fixed;inset:0;background:linear-gradient(150deg,var(--navy),#0e2438);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px}
+.gcard{background:#fff;border-radius:16px;padding:38px 44px;max-width:430px;width:100%;text-align:center;box-shadow:0 14px 60px rgba(0,0,0,.35)}
+.gcard .lock{font-size:40px}
+.gcard h1{font-size:19px;color:var(--navy);margin:10px 0 4px}
+.gcard .sub{font-size:12.5px;color:var(--gray);margin-bottom:22px;line-height:1.7}
+.gcard input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;font-size:15px;text-align:center;letter-spacing:1px}
+.gcard input:focus{outline:none;border-color:var(--blue)}
+.gcard .gbtn{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:none;border-radius:9px;padding:12px;font-size:15px;font-weight:800}
+.gcard .gbtn:hover{background:var(--blue)}
+.gerr{display:none;margin-top:10px;color:var(--red);font-size:12.5px}
+
+/* ===== 欢迎层 ===== */
+#welcome{position:fixed;inset:0;background:rgba(22,50,79,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.wcard{background:#fff;border-radius:16px;max-width:660px;width:100%;max-height:92vh;overflow-y:auto;padding:34px 40px;box-shadow:0 12px 50px rgba(0,0,0,.3)}
+.wcard h1{font-size:21px;color:var(--navy);margin-bottom:4px}
+.wcard .sub{color:var(--gray);font-size:13px;margin-bottom:20px}
+.wsteps{display:grid;gap:12px;margin:18px 0}
+.ws{display:flex;gap:13px;align-items:flex-start;background:var(--lblue);border-radius:10px;padding:13px 16px}
+.ws .n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.ws div{font-size:13.5px;line-height:1.65}
+.ws b{color:var(--navy)}
+.deliver{background:#fffaf0;border:1.5px solid var(--accent);border-radius:10px;padding:13px 16px;font-size:13px;line-height:1.75;margin:14px 0}
+.deliver b{color:var(--amber)}
+.wsel{display:flex;gap:12px;margin-top:16px}
+.wbtn{flex:1;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:11px;padding:14px;font-size:16px;font-weight:800;transition:.15s}
+.wbtn:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+.wbtn small{display:block;font-size:11.5px;font-weight:400;margin-top:3px;opacity:.8}
+
+/* ===== 主体 ===== */
+#main{flex:1;display:none;min-height:0;flex-direction:column}
+#main .row{display:flex;flex:1;min-height:0}
+.col{overflow-y:auto}
+
+/* 左栏（可拖宽） */
+#left{width:280px;min-width:230px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;min-height:0}
+#leftGrip{width:5px;cursor:col-resize;background:transparent;flex-shrink:0;position:relative}
+#leftGrip:hover,#leftGrip.drag{background:var(--accent)}
+.queue{padding:12px 12px 8px;border-bottom:1px solid var(--line)}
+.queue .qt{font-size:11.5px;color:var(--gray);font-weight:700;margin-bottom:7px;letter-spacing:.5px}
+.qcard{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px;cursor:pointer;transition:.15s;background:#fff}
+.qcard:hover{transform:translateX(2px)}
+.qcard.on{border-color:var(--blue);background:var(--lblue)}
+.qcard .qn{font-weight:800;font-size:14px;color:var(--navy)}
+.qcard .qd{font-size:11px;color:var(--gray);margin-top:2px;line-height:1.55}
+.qcard .qn .cnt{float:right;font-size:13px;color:var(--blue)}
+.qcard.major{border-left:4px solid var(--amber)}
+.qcard.major.on{border-color:var(--amber);background:var(--amberbg)}
+#filters{padding:9px 12px;border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.frow .flbl{font-size:11px;color:var(--gray);padding-top:4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:13px;padding:2.5px 10px;font-size:11.5px;cursor:pointer;color:var(--gray)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#search{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:12px}
+#reclist{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.rl{padding:9px 13px;border-bottom:1px solid #edf1f6;cursor:pointer;border-left:4px solid transparent;font-size:12.5px;transition:background .12s}
+.rl:hover{background:var(--lblue)}
+.rl.cur{background:#fdf6e4;border-left-color:var(--accent)}
+.rl .ttl{line-height:1.55;word-break:break-word}
+.rl .meta{color:var(--gray);font-size:11px;margin-top:3px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.st{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.st.none{background:#cfd6de}.st.纳入{background:var(--green)}.st.待定{background:var(--amber)}.st.排除{background:var(--red)}.st.half{background:repeating-linear-gradient(45deg,#b3402a,#b3402a 2px,#f3d3cc 2px,#f3d3cc 4px)}
+.rl .r1tag{font-size:10px;color:#8a94a2}
+
+/* 中栏 */
+#center{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;background:#f8fafc}
+#recbar{background:var(--card);border-bottom:1px solid var(--line);padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#recbar .num{font-weight:800;color:var(--navy);font-size:14.5px;white-space:nowrap}
+.tagline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:2px 10px;border-radius:10px;background:var(--lblue);color:var(--blue)}
+.tag.db{background:#e5efe5;color:#3d6b3d;font-weight:700}
+.tag.q1{background:var(--amberbg);color:var(--amber);font-weight:700}
+.tag.reg{background:var(--redbg);color:var(--red);font-weight:700}
+#recSrc{padding:2px 20px 12px;font-size:12px;line-height:1.75}
+#recSrc .srcrow{display:flex;gap:12px;align-items:baseline}
+#recSrc .srclab{flex:0 0 82px;font-weight:700;color:var(--gray);white-space:nowrap}
+#recSrc .srcval{flex:1;min-width:0;color:#38414e;word-break:break-word}
+#recSrc .flink{margin:0}
+#recSrc .tag.reg{align-self:center}
+a.flink{font-size:11px;padding:2px 10px;border-radius:10px;background:#eef6ee;color:#2e6b2e;text-decoration:none;font-weight:700;border:1px solid #cfe4cf}
+a.flink:hover{background:#2e7d32;color:#fff}
+#title{padding:14px 20px 6px;font-size:16.5px;font-weight:700;line-height:1.55;color:var(--navy)}
+#absWrap{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 18px}
+.absblock{border:1px solid #ECF0F6;padding:12px 16px;font-size:13.5px;line-height:1.95;text-align:justify;word-break:break-word;margin-bottom:0;color:#222}
+.absblock.orig{background:#FBFCFE;border-radius:12px 12px 0 0;border-bottom:none}
+.absblock.orig.solo{border-radius:12px;border-bottom:1px solid #ECF0F6}
+.absblock.trans{background:#F2F7FB;border-radius:0 0 12px 12px;border-top:1px dashed #D8E4EE;color:#3A4A5A}
+#abstract,#transText{white-space:pre-wrap}
+.absblock .abt{font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.absblock.orig .abt{color:var(--blue)}
+.absblock.trans{border-style:dashed;border-color:#a8ceb0;background:#f7fdf8}
+#absWrap::-webkit-scrollbar{width:12px}
+#absWrap::-webkit-scrollbar-thumb{background:rgba(96,118,140,.5);border-radius:9px;border:3px solid #f8fafc}
+#absWrap::-webkit-scrollbar-thumb:hover{background:rgba(96,118,140,.75)}
+#transText{font-size:14.5px;line-height:2.0;text-align:justify;color:#2a3441}
+.absblock.trans .abt{color:var(--green)}
+.transNote{font-size:11px;color:var(--gray);font-weight:400}
+
+/* 右栏 */
+#right{width:300px;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;min-height:0}
+#right .hd{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;color:var(--navy);font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+#right .hd .mini{font-size:11px;color:var(--gray);font-weight:400}
+#decision{padding:15px 16px;overflow-y:auto;flex:1 1 0;min-height:0}
+.dbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:15px}
+.dbtn{border:2px solid var(--line);background:#fff;border-radius:11px;padding:13px 4px;font-size:16.5px;font-weight:800;color:var(--gray);transition:.15s;box-shadow:0 1px 2px rgba(16,42,67,.05)}
+.dbtn small{display:block;font-size:10.5px;font-weight:400;margin-top:3px;color:var(--gray)}
+.dbtn:hover{transform:translateY(-1px)}
+.dbtn.i.on{border-color:var(--green);background:var(--greenbg);color:var(--green)}
+.dbtn.u.on{border-color:var(--amber);background:var(--amberbg);color:var(--amber)}
+.dbtn.e.on{border-color:var(--red);background:var(--redbg);color:var(--red)}
+#excBox{display:none;margin-bottom:14px;background:var(--redbg);border:1px solid #f2cfc7;border-radius:9px;padding:11px}
+#excBox .fLbl{color:var(--red)}
+.er{display:flex;gap:8px;align-items:flex-start;padding:7px 5px;border-radius:6px;cursor:pointer;font-size:13px}
+.er:hover{background:#fff}
+.er input{margin-top:2px}
+.er b{font-size:12px}
+.fLbl{font-size:12.5px;color:var(--gray);font-weight:700;margin:0 0 7px;display:block}
+#reason{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;line-height:1.85;min-height:78px;resize:vertical;font-family:inherit;margin-bottom:13px;transition:border-color .2s,box-shadow .2s;background:#fcfdfe}
+#reason:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgba(44,95,138,.12);background:#fff}
+.savebtn{width:100%;background:linear-gradient(180deg,#33719f,var(--blue));color:#fff;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:800;letter-spacing:2px;box-shadow:0 2px 6px rgba(44,95,138,.28)}
+.savebtn:hover{background:var(--navy)}
+.savewrap{position:sticky;bottom:-15px;z-index:5;margin:0 -16px;padding:10px 16px 12px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff 12px)}
+.clearbtn{width:100%;margin-top:8px;background:none;border:1px solid var(--line);color:var(--gray);border-radius:7px;padding:6px;font-size:12px}
+.hintbox{margin-top:14px;background:var(--lblue);border-radius:9px;padding:12px 14px;font-size:12.5px;line-height:1.9;color:var(--blue)}
+/* R1 折叠 */
+.r1fold{margin-top:12px;margin-bottom:14px;border:1px dashed var(--accent);border-radius:9px;background:#fffdf4;overflow:hidden}
+.r1head{padding:8px 12px;font-size:12.5px;font-weight:800;color:var(--amber);background:#fff9e8;border-bottom:1px dashed #eedf9f;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.r1hint{font-size:11px;font-weight:400;color:#a08030}
+.r1fold .r1body{padding:10px 14px;font-size:13px;line-height:1.85;color:#444}
+
+/* 底栏 */
+footer{background:var(--navy);padding:9px 18px;display:flex;align-items:center;gap:14px;flex-shrink:0;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+.navbtn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:7px;padding:7px 18px;font-size:13px}
+.navbtn:hover{background:rgba(255,255,255,.26)}
+.keys{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;flex:1}
+.kg{display:flex;align-items:center;gap:5px;font-size:12px;color:#c9d8e8;white-space:nowrap}
+.kg.auto{color:var(--accent2);font-weight:700}
+kbd{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:4px;padding:1px 7px;font-size:10.5px;font-family:inherit}
+
+/* ===== 手册页面（网页内视图） ===== */
+#manualPage{flex:1;display:none;overflow-y:auto;background:var(--bg)}
+.mp{max-width:820px;margin:26px auto 60px;padding:0 26px}
+.mp .mhero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:20px}
+.mp .mhero h1{font-size:21px;margin-bottom:6px}
+.mp .mhero p{font-size:13px;opacity:.92;line-height:1.7}
+.mp .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 28px;margin-bottom:16px;line-height:2}
+.mp .sec>h2{font-size:17px;color:var(--navy);border-left:4px solid var(--accent);padding-left:12px;margin-bottom:14px}
+.mp .sec h3{font-size:14.5px;color:var(--blue);margin:16px 0 8px}
+.mp p{margin:7px 0;font-size:13.5px;text-align:justify}
+.mp ul,.mp ol{padding-left:22px;margin:8px 0}
+.mp li{margin:5px 0;font-size:13.5px}
+.mp table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+.mp th{background:var(--lblue);color:var(--navy);padding:7px 10px;border:1px solid var(--line);text-align:left}
+.mp td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+.mp .note{border-left:3px solid var(--amber);background:var(--amberbg);padding:9px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.mp .backrow{display:flex;justify-content:flex-end;margin-bottom:14px}
+.mp .backrow .navbtn{border-color:var(--line);background:var(--card);color:var(--navy)}
+.mp .backrow .navbtn:hover{background:var(--lblue)}
+
+/* 指引弹窗 */
+.modal{position:fixed;inset:0;background:rgba(22,50,79,.5);backdrop-filter:blur(2px);z-index:300;display:none;align-items:center;justify-content:center;padding:22px}
+.modal.show{display:flex}
+.mcard{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 12px 50px rgba(0,0,0,.3)}
+.mhead{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.mhead h2{font-size:16px;color:var(--navy)}
+.mclose{border:none;background:none;font-size:22px;color:var(--gray);line-height:1}
+.mbody{padding:18px 26px;overflow-y:auto;font-size:13.5px;line-height:1.95}
+.mbody ol{padding-left:22px}
+.mbody li{margin:8px 0}
+.mbody .note{border-left:3px solid var(--amber);background:var(--amberbg);padding:8px 12px;border-radius:0 7px 7px 0;margin:9px 0;font-size:12.5px}
+.cd{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:700}
+
+#toast{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:9px;padding:9px 24px;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:400;max-width:80vw}
+#toast.show{opacity:.97}
+@media(max-width:1050px){#left,#leftGrip{display:none}}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.flink.vpn{background:#fff3e0;color:#b26a00;border-color:#efd8ac}
+.flink.vpn:hover{background:#b26a00;color:#fff}
+/* 列表区滚动条(明显) */
+#reclist::-webkit-scrollbar{width:12px}
+#reclist::-webkit-scrollbar-thumb{background:rgba(96,118,140,.5);border-radius:9px;border:3px solid var(--card)}
+#reclist::-webkit-scrollbar-thumb:hover{background:rgba(96,118,140,.75)}
+#reclist{position:relative}
+/* 固定页眉页脚 */
+header{position:sticky;top:0}
+footer{position:sticky;bottom:0}
+/* 自适应 */
+@media(max-width:900px){
+  header{padding:7px 10px;gap:8px}
+  header .logo{font-size:13.5px}
+  header .idbox{font-size:12px;padding:4px 8px}
+  .hbtn{padding:4px 9px;font-size:11.5px}
+  .keys{display:none}
+  #right{width:262px}
+  #title{font-size:16.5px;padding:12px 16px 6px}
+  .absblock{padding:16px 18px;font-size:14px}
+  .mp{padding:0 14px;margin:16px auto 40px}
+  .mp .sec{padding:16px 18px}
+}
+@media(max-width:700px){
+  header .prog{order:-1;width:100%}
+}
+/* ===== 一致性复核页 ===== */
+#comparePage{flex:1;display:none;overflow-y:auto;background:var(--bg)}
+#comparePage .mp{max-width:900px}
+.cmpCards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.cmpCards .cc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.cmpCards .cc .v{font-size:26px;font-weight:800;color:var(--navy)}
+.cmpCards .cc .l{font-size:11.5px;color:var(--gray);margin-top:3px}
+.cmpCards .cc.hi{background:var(--navy)}
+.cmpCards .cc.hi .v{color:var(--accent2)}
+.cmpCards .cc.hi .l{color:#cfe0f0}
+#cmpStats{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+#cmpStats th{background:var(--lblue);color:var(--navy);padding:7px 10px;border:1px solid var(--line);text-align:left}
+#cmpStats td{padding:7px 10px;border:1px solid var(--line)}
+#cmpStats tr.agree td{background:#f2faf3}
+#kappaBox{margin:12px 0;padding:14px 18px;background:var(--lblue);border-radius:10px;font-size:14px;line-height:1.9}
+#kappaBox .kv{font-size:30px;font-weight:800;color:var(--navy)}
+#kappaBox .kl{font-size:13px;font-weight:700}
+#cmpDisagree{max-height:480px;overflow-y:auto;border:1px solid var(--line);border-radius:9px}
+.dg{display:grid;grid-template-columns:64px 1fr 92px 150px;gap:8px;padding:9px 12px;border-bottom:1px solid #eef1f5;font-size:12.5px;align-items:start}
+.dg:hover{background:#f8fafc}
+.dg .no{font-weight:800;color:var(--navy)}
+.dg .tt{line-height:1.5;word-break:break-word}
+.dg .vv{line-height:1.6}
+.dg.major{background:#fdecea}
+.dg .vv.major b{color:var(--red)}
+.dg .vv.diffcode b{color:var(--amber)}
+.dg .r1t{color:#8a94a2;font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- 登录门 -->
+<div id="gate">
+  <div class="gcard">
+    <div class="lock">🔐</div>
+    <h1>双筛复核台（演示） · 访问验证</h1>
+    <div class="sub">在线演示：数据为编造记录<br>PROSPERO 未注册（演示） · 仅限课题组成员使用<br>工作台版本 <span class="appver" style="font-weight:700"></span></div>
+    <input type="password" id="gatePass" placeholder="请输入工作组口令" onkeydown="if(event.key==='Enter')tryUnlock()">
+    <div class="gerr" id="gateErr">口令不正确，请向第一作者确认后重试</div>
+    <button class="gbtn" onclick="tryUnlock()">解锁工作台</button>
+  </div>
+</div>
+
+<header style="display:none" id="topbar">
+  <div class="logo">📚 双筛复核台（演示） <span class="ver appver" title="工作台版本"></span></div>
+  <div class="idbox">复核人：<select id="who" onchange="setWho(this.value);this.blur()">
+    <option value="">— 请选择 —</option>
+    <option value="复核人甲">复核人甲（演示账号 · 复核人 R2-a）</option><option value="复核人乙">复核人乙（演示账号 · 复核人 R2-b）</option>
+  </select></div>
+  <div class="prog" id="progBox" style="display:none">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="pt" id="progText"></div>
+  </div>
+  <div class="ops">
+    <button class="hbtn" onclick="showPage('guide')">🎯 判定指引</button>
+    <button class="hbtn" id="backReviewBtn" style="display:none" onclick="showPage('review')">✕ 返回复核</button>
+    <button class="hbtn" onclick="showPage('ops')">📘 操作手册</button>
+    <button class="hbtn" onclick="showPage('design')">🔬 研究设计</button>
+    <button class="hbtn" onclick="showPage('cmp')">🔀 一致性复核</button>
+    <button class="hbtn gold" onclick="exportCSV()">⬇ 导出我的复核结果</button>
+  </div>
+</header>
+
+<!-- 欢迎层 -->
+<div id="welcome">
+  <div class="wcard">
+    <h1>文献双筛 · 独立复核（R2 阶段）</h1>
+    <div class="sub">在线演示：数据为编造记录 · PROSPERO 未注册（演示）</div>
+    <div class="wsteps">
+      <div class="ws"><div class="n">1</div><div><b>选择您的姓名</b>（下方按钮）。每人使用各自的电脑/浏览器独立复核，判定互不可见——这是 PRISMA 双筛的盲法要求。</div></div>
+      <div class="ws"><div class="n">2</div><div><b>按队列复核全部 120 条</b>：先精读「重点复核 45 条」，再快速核对「常规核对 75 条」。读摘要 → 点右侧 <b>纳入 / 待定 / 排除</b>（排除必须勾选理由）。英文文献已附<b>中文参考译文</b>；点 <b>PubMed / DOI / Scholar</b> 链接可查全文核对。</div></div>
+      <div class="ws"><div class="n">3</div><div><b>判定实时自动保存</b>在本机浏览器；完成后点顶栏 <b>⬇ 导出我的复核结果</b>。</div></div>
+    </div>
+    <div class="deliver"><b>最终交付：</b>全部 120 条判定完成后导出 CSV 发给第一作者。两位复核人的结果将合并计算一致性（Cohen's κ，写入论文 Methods），分歧条目进入 R3 裁决，定案后进入全文筛选与数据提取阶段。</div>
+    <div class="wsel">
+      <button class="wbtn" onclick="setWho('复核人甲')">我是 复核人甲<small>演示账号 · 复核人 R2-a</small></button><button class="wbtn" onclick="setWho('复核人乙')">我是 复核人乙<small>演示账号 · 复核人 R2-b</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- 主界面（复核视图） -->
+<div id="main">
+<div class="row">
+  <div id="left" class="col">
+    <div class="queue">
+      <div class="qt">复核对列（全部 120 条都需完成）</div>
+      <div class="qcard major on" id="q-major" onclick="setQueue('major')">
+        <div class="qn">🎯 重点复核 <span class="cnt" id="qMajorCnt"></span></div>
+        <div class="qd">AI 初判为候选或疑似，逐条精读摘要判定。建议先行。</div>
+      </div>
+      <div class="qcard" id="q-routine" onclick="setQueue('routine')">
+        <div class="qn">📋 常规核对 <span class="cnt" id="qRoutineCnt"></span></div>
+        <div class="qd">AI 初判为排除（不是筛选结论）：逐条看一眼摘要，确认排除理由。</div>
+      </div>
+      <div class="qcard" id="q-all" onclick="setQueue('all')">
+        <div class="qn">🗂 全部记录 <span class="cnt" id="qAllCnt"></span></div>
+        <div class="qd">不区分队列，按编号顺序过。</div>
+      </div>
+    </div>
+    <div id="filters">
+      <div class="frow">
+        <span class="chip on" data-f="all" onclick="setFilter('all',this)">全部</span>
+        <span class="chip" data-f="todo" onclick="setFilter('todo',this)">未判</span>
+        <span class="chip" data-f="done" onclick="setFilter('done',this)">已判</span>
+        <span class="chip" data-f="hold" onclick="setFilter('hold',this)">待定</span>
+      </div>
+      <div class="frow"><span class="flbl">排序：</span>
+        <span class="chip on" data-s="no" onclick="setSort('no',this)">新→旧</span>
+        <span class="chip" data-s="old" onclick="setSort('old',this)">旧→新</span>
+        <span class="chip" data-s="db" onclick="setSort('db',this)">按数据库</span>
+      </div>
+      <input id="search" placeholder="搜索标题 / PMID / DOI…" oninput="renderList()">
+    </div>
+    <div id="reclist"></div>
+  </div>
+  <div id="leftGrip" onmousedown="gripDown(event)" title="拖动调节列表宽度"></div>
+
+  <div id="center" class="col">
+    <div id="recbar">
+      <span class="num" id="rNum"></span>
+      <div class="tagline" id="rTags"></div>
+    </div>
+    <div id="title"></div>
+    <div id="recSrc"></div>
+    <div id="absWrap">
+      <div class="absblock orig">
+        <div class="abt"><span>📄 原文摘要（ORIGINAL ABSTRACT）</span><span id="srclink"></span></div>
+        <div id="abstract" style="min-height:60px"></div>
+      </div>
+      <div class="absblock trans" id="transBlock" style="display:none">
+        <div class="abt"><span>🇨🇳 中文参考译文 <span class="transNote">（机器翻译 · 仅供参考，判定请以原文为准）</span></span><button id="transBtn" onclick="translateAbs()" style="display:none;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:6px;padding:3px 12px;font-size:11px;font-weight:700">在线补译</button></div>
+        <div id="transText"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="right" class="col">
+    <div class="hd">我的判定 <span class="mini" id="whoMini"></span></div>
+    <div id="decision">
+      <div class="dbtns">
+        <button class="dbtn i" id="b-纳入" onclick="pick('纳入')">纳入<small>INCLUDE</small></button>
+        <button class="dbtn u" id="b-待定" onclick="pick('待定')">待定<small>需全文确认</small></button>
+        <button class="dbtn e" id="b-排除" onclick="pick('排除')">排除<small>EXCLUDE</small></button>
+      </div>
+      <div class="r1fold" id="r1fold">
+        <div class="r1head">🤖 AI 第一筛建议（R1）<span class="r1hint">初步分类，仅供对照 · 最终以您的判定为准</span></div>
+        <div class="r1body" id="r1foldBody"></div>
+      </div>
+      <div id="excBox">
+        <span class="fLbl">排除理由（必选其一）：</span>
+                <label class="er"><input type="radio" name="ec" value="E1" onchange="pickCode('E1')"><span><span class="cd">E1</span><b>人群不符</b>：年龄或健康状态不符合纳入标准</span></label>
+        <label class="er"><input type="radio" name="ec" value="E2" onchange="pickCode('E2')"><span><span class="cd">E2</span><b>干预不符</b>：没有给目标干预，或与其他活性成分联用且无法分离</span></label>
+        <label class="er"><input type="radio" name="ec" value="E3" onchange="pickCode('E3')"><span><span class="cd">E3</span><b>设计不符</b>：综述、观察性研究、会议摘要、学位论文、动物实验、注册记录、无对照</span></label>
+        <label class="er"><input type="radio" name="ec" value="E4" onchange="pickCode('E4')"><span><span class="cd">E4</span><b>2000 年前发表</b>：早于注册方案设定的检索起点</span></label>
+        <label class="er"><input type="radio" name="ec" value="E6" onchange="pickCode('E6')"><span><span class="cd">E6</span><b>非中英文</b>：全文语言不是中文或英文</span></label>
+</div>
+      <span class="fLbl">备注（自由输入；排除补充说明、待定原因等）：</span>
+      <textarea id="reason" placeholder="例如：摘要只写了 young players，但没有给出具体年龄…"></textarea>
+      <div class="savewrap">
+        <button class="savebtn" id="saveBtn" onclick="saveAndNext()">✓ 保存并下一条（Enter）</button>
+      </div>
+      <button class="clearbtn" onclick="clearMine()">清除本条判定</button>
+      <div class="hintbox">
+<b>纳入（全部满足才选）</b>：①人群符合注册方案 ②干预为注册方案定义的干预（唯一活性成分） ③有安慰剂或常规对照 ④同行评审发表的平行/交叉 RCT ⑤结局含注册方案登记的结局之一。
+<b>排除</b>：E1 人群不符｜E2 干预不符/联合无法分离｜E3 设计不符（综述、会议摘要、学位论文、观察性、动物、注册记录、无对照）｜E4 2000 年前发表｜E6 非中英文。
+<b>待定（暂选）</b>：信息不足先挂起——全文阶段看全文后<b>必须转为纳入或排除，最终交付不含"待定"</b>。
+
+</div>
+    </div>
+  </div>
+</div>
+<footer>
+  <button class="navbtn" onclick="go(-1)">← 上一条</button>
+  <div class="keys">
+    <span class="kg"><kbd>1</kbd>纳入</span>
+    <span class="kg"><kbd>2</kbd>待定</span>
+    <span class="kg"><kbd>3</kbd>排除</span>
+    <span class="kg"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd>排除代码</span>
+    <span class="kg"><kbd>←</kbd><kbd>→</kbd>切换记录</span>
+    <span class="kg"><kbd>Enter</kbd>保存下一条</span>
+    <span class="kg auto">● 实时自动保存</span>
+  </div>
+  <button class="navbtn" onclick="go(1)">下一条 →</button>
+</footer>
+</div>
+
+<!-- 手册页面（网页内） -->
+<div id="manualPage">
+  <div class="mp" id="mp-ops" style="display:none">
+    <div class="backrow"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+    <div class="mhero">
+      <h1>📘 操作手册</h1>
+      <p>双筛复核台（演示）使用说明 · 题录摘要双人独立复核（R2）· PRISMA 双筛标准</p>
+    </div>
+    <div class="sec">
+      <h2>身份与数据保存</h2>
+      <ul>
+        <li><b>身份</b>：顶栏选择姓名后开始复核。每人使用各自电脑/浏览器的独立会话，判定互不可见（PRISMA 双筛盲法要求）。</li>
+        <li><b>实时存储</b>：每判定一条立即写入本机浏览器，只要不删不改浏览器数据就一直保存。按"平时不导出 → 最后导出一次存档"的方式使用即可；每完成 25 条会有保存提醒。</li>
+        <li><b>⬆ 导入备份（应急）</b>：仅在换电脑 / 换浏览器 / 清除浏览器数据后，才需要导入之前导出的 CSV 恢复进度：<button class="hbtn" style="background:var(--blue);border:none;color:#fff;border-radius:6px;padding:5px 14px;font-size:12px" onclick="document.getElementById('impFile').click()">⬆ 导入备份</button><input type="file" id="impFile" accept=".csv" style="display:none" onchange="importProgress(this)"></li>
+        <li>顶部进度条实时显示 已判 / 总数；建议全部完成后「⬇ 导出我的复核结果」作为最终存档交给第一作者。</li>
+      </ul>
+      <h3>复核对列（先主后次）</h3>
+      <ul>
+        <li><b>🎯 重点复核（45 条）</b>：AI 初判为候选或疑似（候选 8 ＋ 疑似 37）。逐条精读原文摘要（可对照下方中文参考译文），优先完成。</li>
+        <li><b>📋 常规核对（75 条）</b>：AI 初判为排除的记录（不是筛选结论）。仍要逐条看一眼摘要，确认排除理由成立。</li>
+        <li>两个队列合计覆盖全部 120 条，缺一不可。</li>
+      </ul>
+      <h3>单条判定</h3>
+      <ul>
+        <li>右侧点 <b>纳入 / 待定 / 排除</b>；选「排除」必须勾选一个理由代码；备注框可随时补充（如"关键信息没写清，需要看全文"）。</li>
+        <li>英文文献自动附<b>中文参考译文</b>（机器翻译，仅供理解，判定以原文为准）。</li>
+        <li>摘要右上角提供 <b>DOI 解析 / 百度学术 / PubMed / Google Scholar</b> 四个链接，可自行打开查找全文核对。</li>
+        <li>底部「🤖 AI 第一筛建议」默认折叠——<b>建议完成该条判定后再展开对照</b>，以保持独立判断。</li>
+        <li>快捷键：<kbd>1</kbd> 纳入 · <kbd>2</kbd> 待定 · <kbd>3</kbd> 排除 · <kbd>Q/W/E/R/T</kbd> 排除代码 · <kbd>←→</kbd> 切换 · <kbd>Enter</kbd> 保存下一条。</li>
+        <li>鼠标与键盘可混用：鼠标点过判定键或勾选理由后，可直接继续按快捷键；在搜索框里按 <kbd>Enter</kbd> 退出搜索。判为"排除"但还没勾理由的记录<b>不算完成</b>——左侧列表标为"排除·缺理由"，导出前会提醒补齐。</li>
+      </ul>
+      <h3>交付</h3>
+      <ul>
+        <li>两位复核人各自完成后，把导出的 CSV（演示导出结果_姓名_日期.csv）发给第一作者。</li>
+        <li>第一作者合并双人结果 → 计算 Cohen's κ（写入论文 Methods）→ 生成分歧清单 → R3 裁决定案 → 进入全文筛选与数据提取。</li>
+      </ul>
+    </div>
+    <div class="sec">
+      <h2>工作台版本迭代记录</h2>
+      <table>
+                <tr><th>版本</th><th>日期</th><th>更新内容</th></tr>
+        <tr><td style="white-space:nowrap">v1.0</td><td style="white-space:nowrap">2026-09-07</td><td>初版上线：口令访问验证、两个队列（重点复核 / 常规核对）、三栏判定台、内嵌中文参考译文、导出 CSV。</td></tr>
+        <tr><td style="white-space:nowrap">v1.1–v1.3</td><td style="white-space:nowrap">2026-09-08</td><td>布局骨架与滚动修复；判定指引页面化；AI 建议常开展示；摘要区排版重构。</td></tr>
+        <tr><td style="white-space:nowrap">v1.4</td><td style="white-space:nowrap">2026-11-05</td><td>新增<b>一致性复核模块</b>：导入另一位复核人的 CSV → 判定分布对比、Cohen's κ（含 Po/Pe 与解读）、分歧清单与 R3 裁决输入导出；对比数据独立存储，不覆盖双方的判定。修复排除态下方向键失效的键盘 bug。</td></tr>
+        <tr><td style="white-space:nowrap">v1.5</td><td style="white-space:nowrap">2026-11-05</td><td>文献编号体系升级为「前缀 + 三位序号」，数据、译文、CSV 全链同步；搜索支持 <b>#编号 / 带前缀编号 / 纯数字</b> 三种输入；旧编号的判定自动迁移。</td></tr>
+        <tr><td style="white-space:nowrap">v1.7</td><td style="white-space:nowrap">2026-11-24</td><td>正式启用前做真实浏览器审计（真实鼠标点击与键盘事件，50 多项检查）后修复：① 判定面板结构；② <b>鼠标点判定键后按 Enter，不再把下一条也判掉</b>；③ 勾选排除理由后按方向键不再误改排除码；④ 导入时保留判定时间 <code>judged_at</code>。</td></tr>
+        <tr><td style="white-space:nowrap">v1.8</td><td style="white-space:nowrap">2026-11-25</td><td>两人导出、互导、备份恢复的全流程实测后修复：① 打开一致性复核页时收起手册页；② 导入备份保留 <code>judged_at</code>；③ 导入后回到复核台；④ 导出文件名用<b>本地日期</b>。</td></tr>
+        <tr><td style="white-space:nowrap">v1.10</td><td style="white-space:nowrap">2026-11-28</td><td>① 切换记录后判定面板不再残留上一篇的状态；② 导出补入作者、期刊、DOI、PMID。</td></tr>
+        <tr><td style="white-space:nowrap">v1.11</td><td style="white-space:nowrap">2026-11-28</td><td>被移出筛选池的记录，其编号<b>保留、不回收、不重排</b>（判定按编号存储）。</td></tr>
+        <tr><td style="white-space:nowrap">v1.12–v1.13</td><td style="white-space:nowrap">2026-11-28</td><td>来源信息改为<b>信息矩阵</b>：来源库 / 作者 / 期刊 / 类型 / 关键词，缺的字段不占行；类型为数据库标注。</td></tr>
+        <tr><td style="white-space:nowrap">v1.15</td><td style="white-space:nowrap">2026-12-05</td><td>① 未判定前先写的备注不再丢失；② 信息矩阵首行显示来源库全称；③ AI 建议框与排除理由框之间加间距。</td></tr>
+        <tr><td style="white-space:nowrap">v1.17</td><td style="white-space:nowrap">2026-12-07</td><td>① 「清除本条判定」对只写了备注、还没点判定的记录也生效；② 点判定按钮的那一刻就记下判定时间。</td></tr>
+        <tr><td style="white-space:nowrap">v1.18</td><td style="white-space:nowrap">2026-12-07</td><td>导出文件名加上时分，同一天多次导出不再重名。</td></tr>
+        <tr><td style="white-space:nowrap">v1.19</td><td style="white-space:nowrap">2026-12-15</td><td>左栏筛选条新增<b>「待定」</b>：点一下只列出判为"待定"的记录，方便回头找等着看全文的那几条。</td></tr>
+</table>
+      <p style="color:var(--gray);font-size:12px">每版更新记录于此。</p>
+    </div>
+    <div class="backrow" style="margin-top:6px"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+  </div>
+
+  <div class="mp" id="mp-design" style="display:none">
+<div class="backrow"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+<div class="mhero">
+  <h1>🔬 研究设计 · 注册 · 检索过程</h1>
+  <p>本页为示例文案（建台时按本题目替换）：注册号、检索式与各库命中数写在这里，供复核人随时查证</p>
+</div>
+<div class="sec">
+  <h2>注册方案（P/I/C/O 速览）</h2>
+  <table>
+    <tr><th style="width:70px">P 人群</th><td>（按注册方案填写：目标人群、年龄、状态）</td></tr>
+    <tr><th>I 干预</th><td>（按注册方案填写：干预、剂量、途径、持续）</td></tr>
+    <tr><th>C 对照</th><td>（按注册方案填写：安慰剂 / 常规对照）</td></tr>
+    <tr><th>O 结局</th><td>（按注册方案填写：主要结局、次要结局）</td></tr>
+  </table>
+  <h2>检索过程</h2>
+  <p>检索式全文见 <code>01_Search_Strategy/</code>；各库命中数与检索日期写进流程图数字文件（<code>prisma_numbers.json</code>），流程图按官方模板出图。</p>
+</div>
+
+      <h3>排除代码（选「排除」时必选其一）</h3>
+      <table>
+        <tr><th>代码</th><th>含义</th><th>典型情形</th></tr>
+        <tr><td><span class="cd">E1</span></td><td>人群不符</td><td>成人或儿童；患病人群</td></tr>
+        <tr><td><span class="cd">E2</span></td><td>干预不符</td><td>只测了内源性指标；联合干预无法分离</td></tr>
+        <tr><td><span class="cd">E3</span></td><td>设计不符</td><td>单臂研究，只和自身基线比较</td></tr>
+        <tr><td><span class="cd">E4</span></td><td>2000 年前发表</td><td>—</td></tr>
+        <tr><td><span class="cd">E6</span></td><td>非中英文</td><td>其他语种</td></tr>
+      </table>
+
+  </div>
+<div class="mp" id="mp-guide" style="display:none">
+<div class="backrow"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+<div class="mhero">
+  <h1>🎯 判定指引</h1>
+  <p>按序自问，命中即停 · 判定唯一依据：本研究的注册方案（写入注册号）的纳入排除标准</p>
+</div>
+<div class="sec">
+  <h2>六步决策（按顺序自问）</h2>
+  <ol>
+    <li><b>Q1 发表年份 ≥ 2000？</b> 否 → 排除 <span class="cd">E4</span></li>
+    <li><b>Q2 语言是中文或英文？</b> 否 → 排除 <span class="cd">E6</span></li>
+    <li><b>Q3 是同行评审期刊研究？</b> 学位论文 / 会议摘要 / 叙述性综述 / 专家意见 / 已有 SR 或 Meta / 观察性研究 / 动物或体外研究 / 试验注册记录 → 排除 <span class="cd">E3</span></li>
+    <li><b>Q4 人群符合注册方案的纳入人群？</b> 明确不符 → 排除 <span class="cd">E1</span>；明确符合 → 进入 Q5；摘要没写清 → <b>待定</b>，不要凭关键词猜（要看摘要里的实际数字）</li>
+    <li><b>Q5 干预符合注册方案的干预定义？</b> 不是该干预 / 联合其他活性成分且无法分离 → 排除 <span class="cd">E2</span>；能分离出"单用该干预 vs 安慰剂"对比的析因设计 → 纳入，只提取该对比</li>
+    <li><b>Q6 结局含注册方案登记的结局之一？</b>（运动能力测试、比赛成绩、不良事件，或登记过的生化指标）完全没有 → 排除 <span class="cd">E2</span> 或按注册口径处理</li>
+  </ol>
+  <div class="note"><b>三条铁律</b>：① 与另一位复核人各自独立判断、不讨论；② 只依据摘要，不凭全文记忆；③ 拿不准选"待定"——<b>待定不是终点</b>，下一阶段必须转为纳入或排除，最终交付不含"待定"。</div>
+  <div class="note"><b>对照注册方案</b>：任何拿不准的口径，回到注册方案的原文逐字核对；本页只是速查，注册方案才是唯一依据。</div>
+</div>
+
+  </div>
+</div>
+
+<!-- 指引弹窗 -->
+
+<!-- 一致性复核页 -->
+<div id="comparePage">
+  <div class="mp">
+    <div class="backrow"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+    <div class="mhero">
+      <h1>🔀 一致性复核（双人 R2 对比）</h1>
+      <p>导入另一位复核人的导出 CSV，与本机判定按序号对齐：判定分布、一致率、Cohen's κ、分歧清单（作为 R3 裁决的输入）。导入仅用于对比，不改动任何一方的判定数据。</p>
+    </div>
+    <div class="sec">
+      <h2>① 导入对方复核结果</h2>
+      <p style="margin-bottom:10px">请选择对方导出的 CSV 文件（文件名形如 演示导出结果_姓名_日期.csv）。本机须已有您自己的判定。</p>
+      <button class="hbtn" style="background:var(--blue);border:none;color:#fff;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700" onclick="document.getElementById('peerFile').click()">📁 导入对方复核结果 CSV</button>
+      <input type="file" id="peerFile" accept=".csv" style="display:none" onchange="importPeer(this)">
+      <div id="peerInfo" style="margin-top:12px;font-size:13px;color:var(--gray)">尚未导入。</div>
+    </div>
+    <div id="cmpResult" style="display:none">
+      <div class="sec">
+        <h2>② 判定分布与一致率</h2>
+        <table id="cmpStats"></table>
+        <div id="kappaBox"></div>
+      </div>
+      <div class="sec">
+        <h2>③ 分歧清单（不一致条目）</h2>
+        <div id="cmpSummary" style="font-size:13px;margin-bottom:10px"></div>
+        <div id="cmpDisagree"></div>
+        <div style="margin-top:12px"><button class="hbtn" style="background:var(--blue);border:none;color:#fff;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700" onclick="exportDisagree()">⬇ 导出分歧清单（R3 裁决输入）</button></div>
+      </div>
+    </div>
+    <div class="backrow" style="margin-top:14px"><button class="navbtn" onclick="showPage('review')">← 返回复核</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= 内嵌数据 ================= */
+const DATA=[{"no": "DEM001", "db": "PubMed", "year": "1995", "title": "编造示例记录001：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "", "authors": "", "journal": "", "doi": "10.0000/fabricated.001", "pmid": "30000000", "doctype": "", "keywords": "", "raw": "Fabricated raw citation 1. J Fabr Stud. 2010;1:1-2.", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件", "trans": ""}, {"no": "DEM002", "db": "WoS", "year": "2001", "title": "Fabricated record 002 on swimming recovery nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 2. 21 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorB A, AuthorC B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文002 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM003", "db": "CENTRAL", "year": "2002", "title": "Fabricated record 003 on training nutrition supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 3. 22 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorC A, AuthorD B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.003", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文003 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM004", "db": "CINAHL", "year": "2003", "title": "Fabricated record 004 on exercise supplementation nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 4. 23 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorD A, AuthorE B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM005", "db": "SPORTDiscus", "year": "2004", "title": "Fabricated record 005 on strength training recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 5. 24 participants (mean age 18.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorE A, AuthorF B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.005", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文005 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM006", "db": "CNKI", "year": "2005", "title": "Fabricated record 006 on exercise recovery adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 6. 25 participants (mean age 14.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorF A, AuthorG B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "30000005", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文006 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM007", "db": "万方", "year": "2006", "title": "Fabricated record 007 on training soccer adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 7. 26 participants (mean age 15.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorG A, AuthorH B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.007", "pmid": "", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM008", "db": "维普", "year": "2007", "title": "Fabricated record 008 on swimming soccer supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 8. 27 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorH A, AuthorI B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文008 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM009", "db": "PubMed", "year": "2008", "title": "Fabricated record 009 on supplementation recovery soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 9. 28 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorI A, AuthorJ B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.009", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文009 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM010", "db": "WoS", "year": "2009", "title": "编造示例记录010：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 10. 29 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorJ A, AuthorK B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM011", "db": "CENTRAL", "year": "2010", "title": "Fabricated record 011 on swimming soccer adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 11. 30 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorK A, AuthorL B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.011", "pmid": "30000010", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文011 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM012", "db": "CINAHL", "year": "2011", "title": "Fabricated record 012 on adolescent exercise swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 12. 31 participants (mean age 15.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文012 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM013", "db": "SPORTDiscus", "year": "2012", "title": "Fabricated record 013 on swimming recovery adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 13. 32 participants (mean age 16.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorM A, AuthorN B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.013", "pmid": "", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM014", "db": "CNKI", "year": "2013", "title": "Fabricated record 014 on swimming training strength in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorN A, AuthorO B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 14. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准", "trans": ""}, {"no": "DEM015", "db": "万方", "year": "2014", "title": "Fabricated record 015 on cycling supplementation strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 15. 34 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorO A, AuthorP B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.015", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文015 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM016", "db": "维普", "year": "2015", "title": "Fabricated record 016 on soccer nutrition adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 16. 35 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorP A, AuthorQ B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "30000015", "doctype": "Review", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM017", "db": "PubMed", "year": "2016", "title": "Fabricated record 017 on soccer supplementation swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 17. 36 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorQ A, AuthorR B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.017", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文017 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM018", "db": "WoS", "year": "2017", "title": "Fabricated record 018 on nutrition recovery exercise in youth athletes: a randomized trial", "abstract": "Fabricated abstract 18. 37 participants (mean age 16.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorR A, AuthorS B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": "【题名】编造题名译文018 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM019", "db": "CENTRAL", "year": "2018", "title": "编造示例记录019：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 19. 38 participants (mean age 17.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorS A, AuthorT B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.019", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM020", "db": "CINAHL", "year": "2019", "title": "Fabricated record 020 on supplementation soccer swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 20. 39 participants (mean age 18.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorT A, AuthorU B", "journal": "", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文020 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM021", "db": "SPORTDiscus", "year": "2020", "title": "Fabricated record 021 on strength nutrition adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 21. 40 participants (mean age 14.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorU A, AuthorV B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.021", "pmid": "30000020", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文021 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM022", "db": "CNKI", "year": "2021", "title": "Fabricated record 022 on adolescent training swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 22. 41 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorV A, AuthorW B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM023", "db": "万方", "year": "2022", "title": "Fabricated record 023 on cycling exercise supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 23. 42 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.023", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文023 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM024", "db": "维普", "year": "1998", "title": "Fabricated record 024 on exercise swimming training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 24. 43 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorX A, AuthorY B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文024 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM025", "db": "PubMed", "year": "2024", "title": "Fabricated record 025 on nutrition soccer supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 25. 44 participants (mean age 18.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorY A, AuthorZ B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.025", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM026", "db": "WoS", "year": "2025", "title": "Fabricated record 026 on training strength cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 26. 45 participants (mean age 14.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorZ A, Author[ B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "30000025", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文026 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM027", "db": "CENTRAL", "year": "2026", "title": "Fabricated record 027 on swimming strength recovery in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorA A, AuthorB B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.027", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 27. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预", "trans": ""}, {"no": "DEM028", "db": "CINAHL", "year": "2000", "title": "编造示例记录028：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 28. 47 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorB A, AuthorC B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM029", "db": "SPORTDiscus", "year": "2001", "title": "Fabricated record 029 on recovery supplementation cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 29. 48 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorC A, AuthorD B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.029", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文029 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM030", "db": "CNKI", "year": "2002", "title": "Fabricated record 030 on strength swimming nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 30. 49 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorD A, AuthorE B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文030 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM031", "db": "万方", "year": "2003", "title": "Fabricated record 031 on training strength supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 31. 20 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorE A, AuthorF B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.031", "pmid": "30000030", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM032", "db": "维普", "year": "2004", "title": "Fabricated record 032 on supplementation soccer nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 32. 21 participants (mean age 15.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorF A, AuthorG B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文032 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM033", "db": "PubMed", "year": "2005", "title": "Fabricated record 033 on cycling training recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 33. 22 participants (mean age 16.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorG A, AuthorH B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.033", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文033 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM034", "db": "WoS", "year": "2006", "title": "Fabricated record 034 on adolescent swimming recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 34. 23 participants (mean age 17.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM035", "db": "CENTRAL", "year": "2007", "title": "Fabricated record 035 on recovery swimming adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 35. 24 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorI A, AuthorJ B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.035", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": "【题名】编造题名译文035 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM036", "db": "CINAHL", "year": "2008", "title": "Fabricated record 036 on strength recovery soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 36. 25 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorJ A, AuthorK B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "30000035", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文036 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM037", "db": "SPORTDiscus", "year": "2009", "title": "编造示例记录037：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 37. 26 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorK A, AuthorL B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.037", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM038", "db": "CNKI", "year": "2010", "title": "Fabricated record 038 on soccer strength cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 38. 27 participants (mean age 16.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorL A, AuthorM B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文038 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM039", "db": "万方", "year": "2011", "title": "Fabricated record 039 on soccer exercise supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 39. 28 participants (mean age 17.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorM A, AuthorN B", "journal": "", "doi": "10.0000/fabricated.039", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文039 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM040", "db": "维普", "year": "2012", "title": "Fabricated record 040 on swimming exercise adolescent in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorN A, AuthorO B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 40. J Fabr Stud. 2010;1:1-2.", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文", "trans": ""}, {"no": "DEM041", "db": "PubMed", "year": "2013", "title": "Fabricated record 041 on soccer training supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 41. 30 participants (mean age 14.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorO A, AuthorP B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.041", "pmid": "30000040", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文041 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM042", "db": "WoS", "year": "2014", "title": "Fabricated record 042 on adolescent training swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 42. 31 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorP A, AuthorQ B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文042 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM043", "db": "CENTRAL", "year": "2015", "title": "Fabricated record 043 on adolescent exercise recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 43. 32 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorQ A, AuthorR B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.043", "pmid": "", "doctype": "", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM044", "db": "CINAHL", "year": "2016", "title": "Fabricated record 044 on swimming nutrition cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 44. 33 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorR A, AuthorS B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文044 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM045", "db": "SPORTDiscus", "year": "2017", "title": "Fabricated record 045 on cycling training strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 45. 34 participants (mean age 18.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.045", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文045 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM046", "db": "CNKI", "year": "2018", "title": "编造示例记录046：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 46. 35 participants (mean age 14.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorT A, AuthorU B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "30000045", "doctype": "Article", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM047", "db": "万方", "year": "1996", "title": "Fabricated record 047 on training nutrition strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 47. 36 participants (mean age 15.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorU A, AuthorV B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.047", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文047 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM048", "db": "维普", "year": "2020", "title": "Fabricated record 048 on adolescent nutrition cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 48. 37 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorV A, AuthorW B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文048 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM049", "db": "PubMed", "year": "2021", "title": "Fabricated record 049 on soccer strength swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 49. 38 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorW A, AuthorX B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.049", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM050", "db": "WoS", "year": "2022", "title": "Fabricated record 050 on cycling exercise recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 50. 39 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorX A, AuthorY B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文050 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM051", "db": "CENTRAL", "year": "2023", "title": "Fabricated record 051 on soccer exercise training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 51. 40 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorY A, AuthorZ B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.051", "pmid": "30000050", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文051 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM052", "db": "CINAHL", "year": "2024", "title": "Fabricated record 052 on strength training nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 52. 41 participants (mean age 15.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorZ A, Author[ B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": ""}, {"no": "DEM053", "db": "SPORTDiscus", "year": "2025", "title": "Fabricated record 053 on cycling soccer nutrition in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorA A, AuthorB B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.053", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 53. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预", "trans": ""}, {"no": "DEM054", "db": "CNKI", "year": "2026", "title": "Fabricated record 054 on adolescent strength nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 54. 43 participants (mean age 17.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorB A, AuthorC B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文054 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM055", "db": "万方", "year": "2000", "title": "编造示例记录055：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 55. 44 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorC A, AuthorD B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.055", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM056", "db": "维普", "year": "2001", "title": "Fabricated record 056 on adolescent swimming recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 56. 45 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "30000055", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文056 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM057", "db": "PubMed", "year": "2002", "title": "Fabricated record 057 on swimming training nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 57. 46 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorE A, AuthorF B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.057", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文057 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM058", "db": "WoS", "year": "2003", "title": "Fabricated record 058 on adolescent nutrition training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 58. 47 participants (mean age 16.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorF A, AuthorG B", "journal": "", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM059", "db": "CENTRAL", "year": "2004", "title": "Fabricated record 059 on supplementation training cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 59. 48 participants (mean age 17.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorG A, AuthorH B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.059", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文059 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM060", "db": "CINAHL", "year": "2005", "title": "Fabricated record 060 on nutrition exercise training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 60. 49 participants (mean age 18.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorH A, AuthorI B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文060 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM061", "db": "SPORTDiscus", "year": "2006", "title": "Fabricated record 061 on supplementation recovery adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 61. 20 participants (mean age 14.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorI A, AuthorJ B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.061", "pmid": "30000060", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM062", "db": "CNKI", "year": "2007", "title": "Fabricated record 062 on swimming training strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 62. 21 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorJ A, AuthorK B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文062 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM063", "db": "万方", "year": "2008", "title": "Fabricated record 063 on soccer exercise nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 63. 22 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorK A, AuthorL B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.063", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文063 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM064", "db": "维普", "year": "2009", "title": "编造示例记录064：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 64. 23 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorL A, AuthorM B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM065", "db": "PubMed", "year": "2010", "title": "Fabricated record 065 on soccer adolescent cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 65. 24 participants (mean age 18.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorM A, AuthorN B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.065", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文065 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM066", "db": "WoS", "year": "2011", "title": "Fabricated record 066 on training exercise cycling in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorN A, AuthorO B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "30000065", "doctype": "Article", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 66. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预", "trans": ""}, {"no": "DEM067", "db": "CENTRAL", "year": "2012", "title": "Fabricated record 067 on cycling strength supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 67. 26 participants (mean age 15.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.067", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM068", "db": "CINAHL", "year": "2013", "title": "Fabricated record 068 on swimming supplementation training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 68. 27 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorP A, AuthorQ B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文068 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM069", "db": "SPORTDiscus", "year": "2014", "title": "Fabricated record 069 on nutrition exercise supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 69. 28 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorQ A, AuthorR B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.069", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": "【题名】编造题名译文069 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM070", "db": "CNKI", "year": "1999", "title": "Fabricated record 070 on supplementation training soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 70. 29 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorR A, AuthorS B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM071", "db": "万方", "year": "2016", "title": "Fabricated record 071 on supplementation swimming adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 71. 30 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorS A, AuthorT B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.071", "pmid": "30000070", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文071 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM072", "db": "维普", "year": "2017", "title": "Fabricated record 072 on training exercise strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 72. 31 participants (mean age 15.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorT A, AuthorU B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文072 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM073", "db": "PubMed", "year": "2018", "title": "编造示例记录073：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 73. 32 participants (mean age 16.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorU A, AuthorV B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.073", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM074", "db": "WoS", "year": "2019", "title": "Fabricated record 074 on exercise cycling recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 74. 33 participants (mean age 17.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorV A, AuthorW B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文074 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM075", "db": "CENTRAL", "year": "2020", "title": "Fabricated record 075 on training recovery soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 75. 34 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorW A, AuthorX B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.075", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文075 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM076", "db": "CINAHL", "year": "2021", "title": "Fabricated record 076 on exercise recovery training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 76. 35 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorX A, AuthorY B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "30000075", "doctype": "Review", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM077", "db": "SPORTDiscus", "year": "2022", "title": "Fabricated record 077 on cycling supplementation strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 77. 36 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorY A, AuthorZ B", "journal": "", "doi": "10.0000/fabricated.077", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文077 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM078", "db": "CNKI", "year": "2023", "title": "Fabricated record 078 on soccer exercise cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 78. 37 participants (mean age 16.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文078 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM079", "db": "万方", "year": "2024", "title": "Fabricated record 079 on soccer supplementation exercise in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorA A, AuthorB B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.079", "pmid": "", "doctype": "Article", "keywords": "", "raw": "Fabricated raw citation 79. J Fabr Stud. 2010;1:1-2.", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文", "trans": ""}, {"no": "DEM080", "db": "维普", "year": "2025", "title": "Fabricated record 080 on swimming strength adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 80. 39 participants (mean age 18.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorB A, AuthorC B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文080 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM081", "db": "PubMed", "year": "2026", "title": "Fabricated record 081 on supplementation strength nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 81. 40 participants (mean age 14.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorC A, AuthorD B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.081", "pmid": "30000080", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文081 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM082", "db": "WoS", "year": "2000", "title": "编造示例记录082：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 82. 41 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorD A, AuthorE B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM083", "db": "CENTRAL", "year": "2001", "title": "Fabricated record 083 on cycling training exercise in youth athletes: a randomized trial", "abstract": "Fabricated abstract 83. 42 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorE A, AuthorF B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.083", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文083 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM084", "db": "CINAHL", "year": "2002", "title": "Fabricated record 084 on soccer training cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 84. 43 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorF A, AuthorG B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文084 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM085", "db": "SPORTDiscus", "year": "2003", "title": "Fabricated record 085 on cycling exercise supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 85. 44 participants (mean age 18.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorG A, AuthorH B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.085", "pmid": "", "doctype": "", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM086", "db": "CNKI", "year": "2004", "title": "Fabricated record 086 on supplementation training strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 86. 45 participants (mean age 14.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorH A, AuthorI B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "30000085", "doctype": "Article", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": "【题名】编造题名译文086 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM087", "db": "万方", "year": "2005", "title": "Fabricated record 087 on training recovery adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 87. 46 participants (mean age 15.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorI A, AuthorJ B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.087", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文087 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM088", "db": "维普", "year": "2006", "title": "Fabricated record 088 on strength recovery supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 88. 47 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorJ A, AuthorK B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM089", "db": "PubMed", "year": "2007", "title": "Fabricated record 089 on training cycling nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 89. 48 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.089", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文089 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM090", "db": "WoS", "year": "2008", "title": "Fabricated record 090 on nutrition training strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 90. 49 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorL A, AuthorM B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文090 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM091", "db": "CENTRAL", "year": "2009", "title": "编造示例记录091：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 91. 20 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorM A, AuthorN B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.091", "pmid": "30000090", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM092", "db": "CINAHL", "year": "2010", "title": "Fabricated record 092 on strength supplementation nutrition in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorN A, AuthorO B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 92. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文", "trans": ""}, {"no": "DEM093", "db": "SPORTDiscus", "year": "1997", "title": "Fabricated record 093 on adolescent exercise swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 93. 22 participants (mean age 16.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorO A, AuthorP B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.093", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文093 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM094", "db": "CNKI", "year": "2012", "title": "Fabricated record 094 on cycling adolescent exercise in youth athletes: a randomized trial", "abstract": "Fabricated abstract 94. 23 participants (mean age 17.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorP A, AuthorQ B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM095", "db": "万方", "year": "2013", "title": "Fabricated record 095 on training supplementation adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 95. 24 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorQ A, AuthorR B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.095", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文095 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM096", "db": "维普", "year": "2014", "title": "Fabricated record 096 on supplementation swimming recovery in youth athletes: a randomized trial", "abstract": "Fabricated abstract 96. 25 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorR A, AuthorS B", "journal": "", "doi": "", "pmid": "30000095", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文096 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM097", "db": "PubMed", "year": "2015", "title": "Fabricated record 097 on swimming nutrition supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 97. 26 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorS A, AuthorT B", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.097", "pmid": "", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM098", "db": "WoS", "year": "2016", "title": "Fabricated record 098 on nutrition exercise cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 98. 27 participants (mean age 16.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorT A, AuthorU B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文098 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM099", "db": "CENTRAL", "year": "2017", "title": "Fabricated record 099 on recovery training supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 99. 28 participants (mean age 17.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorU A, AuthorV B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.099", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E1", "r1reason": "均龄为成人，不符合人群标准　｜原文：participants (mean age", "trans": "【题名】编造题名译文099 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM100", "db": "CINAHL", "year": "2018", "title": "编造示例记录100：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 100. 29 participants (mean age 18.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM101", "db": "SPORTDiscus", "year": "2019", "title": "Fabricated record 101 on adolescent supplementation exercise in youth athletes: a randomized trial", "abstract": "Fabricated abstract 101. 30 participants (mean age 14.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorW A, AuthorX B", "journal": "Journal of Fabricated Studies 3", "doi": "10.0000/fabricated.101", "pmid": "30000100", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文101 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM102", "db": "CNKI", "year": "2020", "title": "Fabricated record 102 on soccer nutrition supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 102. 31 participants (mean age 15.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorX A, AuthorY B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文102 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM103", "db": "万方", "year": "2021", "title": "Fabricated record 103 on strength recovery nutrition in youth athletes: a randomized trial", "abstract": "Fabricated abstract 103. 32 participants (mean age 16.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorY A, AuthorZ B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.103", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": ""}, {"no": "DEM104", "db": "维普", "year": "2022", "title": "Fabricated record 104 on nutrition exercise strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 104. 33 participants (mean age 17.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorZ A, Author[ B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文104 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM105", "db": "PubMed", "year": "2023", "title": "Fabricated record 105 on cycling nutrition supplementation in youth athletes: a randomized trial", "abstract": "", "authors": "AuthorA A, AuthorB B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.105", "pmid": "", "doctype": "Review", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 105. J Fabr Stud. 2010;1:1-2.", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究", "trans": ""}, {"no": "DEM106", "db": "WoS", "year": "2024", "title": "Fabricated record 106 on training exercise adolescent in youth athletes: a randomized trial", "abstract": "Fabricated abstract 106. 35 participants (mean age 14.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorB A, AuthorC B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "30000105", "doctype": "", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM107", "db": "CENTRAL", "year": "2025", "title": "Fabricated record 107 on adolescent recovery strength in youth athletes: a randomized trial", "abstract": "Fabricated abstract 107. 36 participants (mean age 15.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorC A, AuthorD B", "journal": "Journal of Fabricated Studies 2", "doi": "10.0000/fabricated.107", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文107 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM108", "db": "CINAHL", "year": "2026", "title": "Fabricated record 108 on exercise adolescent training in youth athletes: a randomized trial", "abstract": "Fabricated abstract 108. 37 participants (mean age 16.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorD A, AuthorE B", "journal": "Journal of Fabricated Studies 3", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E2", "r1reason": "干预不是目标干预　｜原文：participants (mean age", "trans": "【题名】编造题名译文108 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM109", "db": "SPORTDiscus", "year": "2000", "title": "编造示例记录109：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "Fabricated abstract 109. 38 participants (mean age 17.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorE A, AuthorF B", "journal": "Journal of Fabricated Studies 4", "doi": "10.0000/fabricated.109", "pmid": "", "doctype": "Review", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM110", "db": "CNKI", "year": "2001", "title": "Fabricated record 110 on swimming supplementation cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 110. 39 participants (mean age 18.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 9 weeks (p < 0.05).", "authors": "AuthorF A, AuthorG B", "journal": "Journal of Fabricated Studies 5", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文110 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM111", "db": "万方", "year": "2002", "title": "Fabricated record 111 on swimming exercise supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 111. 40 participants (mean age 14.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "", "journal": "Journal of Fabricated Studies 6", "doi": "10.0000/fabricated.111", "pmid": "30000110", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文111 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM112", "db": "维普", "year": "2003", "title": "Fabricated record 112 on exercise swimming soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 112. 41 participants (mean age 15.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorH A, AuthorI B", "journal": "Journal of Fabricated Studies 7", "doi": "", "pmid": "", "doctype": "Article", "keywords": "supplementation;youth", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM113", "db": "PubMed", "year": "2004", "title": "Fabricated record 113 on recovery cycling soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 113. 42 participants (mean age 16.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 4 weeks (p < 0.05).", "authors": "AuthorI A, AuthorJ B", "journal": "Journal of Fabricated Studies 1", "doi": "10.0000/fabricated.113", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文113 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM114", "db": "WoS", "year": "2005", "title": "Fabricated record 114 on strength training swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 114. 43 participants (mean age 17.0 +/- 1.0 y) were randomized to the intervention or placebo; outcomes were measured before and after 5 weeks (p < 0.05).", "authors": "AuthorJ A, AuthorK B", "journal": "Journal of Fabricated Studies 2", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文114 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM115", "db": "CENTRAL", "year": "2006", "title": "Fabricated record 115 on nutrition exercise soccer in youth athletes: a randomized trial", "abstract": "Fabricated abstract 115. 44 participants (mean age 18.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 6 weeks (p < 0.05).", "authors": "AuthorK A, AuthorL B", "journal": "", "doi": "10.0000/fabricated.115", "pmid": "", "doctype": "Article", "keywords": "", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文　｜原文：participants (mean age", "trans": ""}, {"no": "DEM116", "db": "CINAHL", "year": "1995", "title": "Fabricated record 116 on nutrition training swimming in youth athletes: a randomized trial", "abstract": "Fabricated abstract 116. 45 participants (mean age 14.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 7 weeks (p < 0.05).", "authors": "AuthorL A, AuthorM B", "journal": "Journal of Fabricated Studies 4", "doi": "", "pmid": "30000115", "doctype": "Review", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文116 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM117", "db": "SPORTDiscus", "year": "2008", "title": "Fabricated record 117 on nutrition recovery cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 117. 46 participants (mean age 15.0 +/- 0.8 y) were randomized to the intervention or placebo; outcomes were measured before and after 8 weeks (p < 0.05).", "authors": "AuthorM A, AuthorN B", "journal": "Journal of Fabricated Studies 5", "doi": "10.0000/fabricated.117", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E6", "r1reason": "全文不是中英文　｜原文：participants (mean age", "trans": "【题名】编造题名译文117 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM118", "db": "CNKI", "year": "2009", "title": "编造示例记录118：青少年运动员补充剂与训练适应的随机对照研究", "abstract": "", "authors": "AuthorN A, AuthorO B", "journal": "Journal of Fabricated Studies 6", "doi": "", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "raw": "Fabricated raw citation 118. J Fabr Stud. 2010;1:1-2.", "r1": "疑似", "r1code": "", "r1reason": "编造的初判：关键信息不足，需要看全文", "trans": ""}, {"no": "DEM119", "db": "万方", "year": "2010", "title": "Fabricated record 119 on training nutrition cycling in youth athletes: a randomized trial", "abstract": "Fabricated abstract 119. 48 participants (mean age 17.0 +/- 1.2 y) were randomized to the intervention or placebo; outcomes were measured before and after 10 weeks (p < 0.05).", "authors": "AuthorO A, AuthorP B", "journal": "Journal of Fabricated Studies 7", "doi": "10.0000/fabricated.119", "pmid": "", "doctype": "Randomized Controlled Trial", "keywords": "supplementation;youth", "r1": "排除", "r1code": "E3", "r1reason": "综述，不是原始研究　｜原文：participants (mean age", "trans": "【题名】编造题名译文119 【摘要】这是一段编造的中文参考译文，仅用于演示。"}, {"no": "DEM120", "db": "维普", "year": "2011", "title": "Fabricated record 120 on soccer recovery supplementation in youth athletes: a randomized trial", "abstract": "Fabricated abstract 120. 49 participants (mean age 18.0 +/- 1.4 y) were randomized to the intervention or placebo; outcomes were measured before and after 11 weeks (p < 0.05).", "authors": "AuthorP A, AuthorQ B", "journal": "Journal of Fabricated Studies 1", "doi": "", "pmid": "", "doctype": "", "keywords": "supplementation;youth", "r1": "候选", "r1code": "", "r1reason": "编造的初判：摘要看起来符合全部纳入条件　｜原文：participants (mean age", "trans": "【题名】编造题名译文120 【摘要】这是一段编造的中文参考译文，仅用于演示。"}];
+
+const TRANS={"DEM002": "【题名】编造题名译文002 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM003": "【题名】编造题名译文003 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM005": "【题名】编造题名译文005 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM006": "【题名】编造题名译文006 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM008": "【题名】编造题名译文008 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM009": "【题名】编造题名译文009 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM011": "【题名】编造题名译文011 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM012": "【题名】编造题名译文012 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM015": "【题名】编造题名译文015 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM017": "【题名】编造题名译文017 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM018": "【题名】编造题名译文018 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM020": "【题名】编造题名译文020 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM021": "【题名】编造题名译文021 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM023": "【题名】编造题名译文023 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM024": "【题名】编造题名译文024 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM026": "【题名】编造题名译文026 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM029": "【题名】编造题名译文029 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM030": "【题名】编造题名译文030 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM032": "【题名】编造题名译文032 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM033": "【题名】编造题名译文033 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM035": "【题名】编造题名译文035 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM036": "【题名】编造题名译文036 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM038": "【题名】编造题名译文038 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM039": "【题名】编造题名译文039 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM041": "【题名】编造题名译文041 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM042": "【题名】编造题名译文042 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM044": "【题名】编造题名译文044 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM045": "【题名】编造题名译文045 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM047": "【题名】编造题名译文047 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM048": "【题名】编造题名译文048 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM050": "【题名】编造题名译文050 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM051": "【题名】编造题名译文051 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM054": "【题名】编造题名译文054 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM056": "【题名】编造题名译文056 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM057": "【题名】编造题名译文057 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM059": "【题名】编造题名译文059 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM060": "【题名】编造题名译文060 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM062": "【题名】编造题名译文062 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM063": "【题名】编造题名译文063 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM065": "【题名】编造题名译文065 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM068": "【题名】编造题名译文068 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM069": "【题名】编造题名译文069 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM071": "【题名】编造题名译文071 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM072": "【题名】编造题名译文072 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM074": "【题名】编造题名译文074 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM075": "【题名】编造题名译文075 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM077": "【题名】编造题名译文077 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM078": "【题名】编造题名译文078 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM080": "【题名】编造题名译文080 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM081": "【题名】编造题名译文081 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM083": "【题名】编造题名译文083 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM084": "【题名】编造题名译文084 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM086": "【题名】编造题名译文086 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM087": "【题名】编造题名译文087 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM089": "【题名】编造题名译文089 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM090": "【题名】编造题名译文090 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM093": "【题名】编造题名译文093 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM095": "【题名】编造题名译文095 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM096": "【题名】编造题名译文096 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM098": "【题名】编造题名译文098 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM099": "【题名】编造题名译文099 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM101": "【题名】编造题名译文101 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM102": "【题名】编造题名译文102 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM104": "【题名】编造题名译文104 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM107": "【题名】编造题名译文107 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM108": "【题名】编造题名译文108 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM110": "【题名】编造题名译文110 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM111": "【题名】编造题名译文111 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM113": "【题名】编造题名译文113 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM114": "【题名】编造题名译文114 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM116": "【题名】编造题名译文116 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM117": "【题名】编造题名译文117 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM119": "【题名】编造题名译文119 【摘要】这是一段编造的中文参考译文，仅用于演示。", "DEM120": "【题名】编造题名译文120 【摘要】这是一段编造的中文参考译文，仅用于演示。"};
+
+const PASS_HASH='2a97516c354b68848cdbd8f54a226a0a55b21ed138e207ad6c5cbb9c00aa5aea';
+const APP_VERSION='v1.0.0-demo';
+// 本地日期 YYYY-MM-DD（toISOString() 给的是 UTC：北京时间 0–8 点会是前一天）
+function ymd(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// 本地日期+时分 YYYY-MM-DD_HHMM：同一天多次导出不再同名（v1.18）
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())}
+
+/* ================= 安全存储层 ================= */
+const store=(function(){
+  try{
+    const t='__wt3_probe__';
+    localStorage.setItem(t,'1');localStorage.removeItem(t);
+    return localStorage;
+  }catch(e){
+    try{
+      const bar=document.createElement('div');
+      bar.style.cssText='background:#fff3cd;color:#7a5b00;padding:8px 20px;font-size:12.5px;border-bottom:1px solid #e8d9a0;text-align:center;z-index:500';
+      bar.textContent='⚠️ 当前浏览器已禁用本地存储（常见原因：Safari 隐私设置勾选了"阻止所有 Cookie"，或使用无痕窗口）。复核可以进行，但进度不会被保存——请完成后立即导出。';
+      document.body.insertBefore(bar,document.body.firstChild);
+    }catch(e2){}
+    const mem={};
+    return {getItem:k=>(k in mem?mem[k]:null), setItem:(k,v)=>{mem[k]=String(v)}, removeItem:k=>{delete mem[k]}};
+  }
+})();
+const LS=k=>'demo_v1_'+k;
+
+/* ================= 工具 ================= */
+const $=id=>document.getElementById(id);
+function toast(m,long){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),long?3600:1700)}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=ch; }
+    else{ if(ch==='"')q=true;
+      else if(ch===','){row.push(f);f='';}
+      else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&text[i+1]==='\n')i++; row.push(f);f=''; if(row.length>1||row[0]!=='')rows.push(row); row=[]; }
+      else f+=ch; }
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+
+/* ================= 登录门（SHA-256 同步实现） ================= */
+async function sha256hex(text){
+  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function tryUnlock(){
+  const v=($('gatePass').value||'').trim();
+  if(!v){$('gateErr').style.display='block';return}
+  try{
+    const hex=await sha256hex(v);
+    if(hex===PASS_HASH){
+      try{store.setItem(LS('unlocked'),'1')}catch(e){}
+      $('gateErr').style.display='none';
+      $('gate').style.display='none';
+      $('topbar').style.display='flex';
+      bootAfterUnlock();
+    }else{
+      $('gateErr').style.display='block';
+    }
+  }catch(e){
+    $('gateErr').textContent='校验失败：'+e.message+'（请使用较新版本的 Chrome 或 Safari）';
+    $('gateErr').style.display='block';
+  }
+}
+function migrateDec(dec){
+  const out={};let mig=0;
+  for(const k in dec){
+    if(/^\d+$/.test(k)){const nk='DEM'+String(parseInt(k,10)).padStart(3,'0');out[nk]=dec[k];mig++;}else if(/^DEM-?\d+$/.test(k)){const nk='DEM'+String(parseInt(k.replace(/^DEM-?/,''),10)).padStart(3,'0');if(nk!==k)mig++;out[nk]=dec[k];}
+    else out[k]=dec[k];
+  }
+  return {dec:out,mig:mig};
+}
+function bootAfterUnlock(){
+  const w=store.getItem(LS('who'));
+  if(w){setWho(w);return}
+  $('welcome').style.display='flex';
+}
+/* ================= 状态 ================= */
+let S={cur:0,who:'',queue:'major',filter:'all',sort:'no',dec:{},draft:{},showR1:false};
+const DBNAME={"PubMed": "PubMed", "WoS": "Web of Science 核心合集", "CENTRAL": "Cochrane CENTRAL", "CINAHL": "CINAHL", "SPORTDiscus": "SPORTDiscus", "CNKI": "CNKI 中国知网", "万方": "万方数据", "维普": "维普中文期刊服务"};
+
+/* ================= 身份 ================= */
+function setWho(w){
+  if(!w)return;
+  S.who=w;$('who').value=w;
+  try{store.setItem(LS('who'),w)}catch(e){}
+  try{const mg=migrateDec(JSON.parse(store.getItem(LS('dec_'+w))||'{}'));S.dec=mg.dec;if(mg.mig)store.setItem(LS('dec_'+w),JSON.stringify(S.dec))}catch(e){S.dec={}}
+  try{S.draft=JSON.parse(store.getItem(LS('draft_'+w))||'{}')||{}}catch(e){S.draft={}}
+  $('welcome').style.display='none';
+  $('main').style.display='flex';
+  $('progBox').style.display='flex';
+  $('whoMini').textContent='（'+w+'）';
+  updateStats();
+  const savedCur=parseInt(store.getItem(LS('cur_'+w))||'0');
+  if(savedCur>0&&savedCur<DATA.length){S.cur=savedCur}
+  renderList();renderCur();
+  const nd=countDone();
+  toast('已进入 '+w+' 的复核台：共 '+DATA.length+' 条'+(nd?'，已恢复您已判定的 '+nd+' 条':''),true);
+}
+$('who').addEventListener('change',e=>setWho(e.target.value));
+
+/* ===== 手册页面切换 ===== */
+function showPage(p){
+  $('manualPage').style.display=(p==='review'||p==='cmp')?'none':'block';
+  $('main').style.display=(p==='review')?'flex':'none';
+  $('backReviewBtn').style.display=(p==='review')?'none':'inline-block';
+  $('mp-ops').style.display=(p==='ops')?'block':'none';
+  $('mp-design').style.display=(p==='design')?'block':'none';
+  $('mp-guide').style.display=(p==='guide')?'block':'none';
+  $('comparePage').style.display=(p==='cmp')?'block':'none';
+  if(p==='cmp'){$('comparePage').scrollTop=0;renderCompare()}
+  if(p!=='review'&&p!=='cmp')$('manualPage').scrollTop=0;
+}
+function showManual(on){showPage(on?'ops':'review')}
+
+/* ===== 左栏宽度拖拽 ===== */
+(function(){
+  const grip=$('leftGrip'),left=$('left');let drag=false;
+  grip.addEventListener('mousedown',e=>{drag=true;grip.classList.add('drag');document.body.style.cursor='col-resize';e.preventDefault()});
+  document.addEventListener('mousemove',e=>{if(!drag)return;const w=Math.min(560,Math.max(230,e.clientX));left.style.width=w+'px'});
+  document.addEventListener('mouseup',()=>{if(drag){drag=false;grip.classList.remove('drag');document.body.style.cursor=''}});
+})();
+
+/* ===== 排序 ===== */
+function setSort(s,el){
+  S.sort=s;
+  document.querySelectorAll('.chip[data-s]').forEach(c=>c.classList.toggle('on',c===el));
+  renderList();
+}
+
+/* ===== 队列/过滤 ===== */
+function queueRecs(){
+  if(S.queue==='major')return DATA.filter(r=>r.r1==='候选'||r.r1==='疑似');
+  if(S.queue==='routine')return DATA.filter(r=>r.r1==='排除');
+  return DATA.slice();
+}
+function setQueue(q){
+  S.queue=q;
+  ['major','routine','all'].forEach(x=>$('q-'+x).classList.toggle('on',x===q));
+  S.filter='all';
+  document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.toggle('on',c.dataset.f==='all'));
+  renderList();
+  const list=currentList();
+  if(list.length)jumpTo(list[0].no);
+}
+function setFilter(f,el){
+  S.filter=f;
+  document.querySelectorAll('.chip[data-f]').forEach(c=>c.classList.toggle('on',c===el));
+  renderList();
+}
+function currentList(){
+  const kw=($('search').value||'').trim().toLowerCase();
+  const kwCore=kw.replace(/^#/,'').replace(/^dem-?/,'');
+  const kwNoNum=/^\d+$/.test(kwCore)?parseInt(kwCore,10):null;
+  const numOnly=kwNoNum!==null;   // 纯数字（可带 # 或编号前缀）= 按文献编号精确查找
+  let list=queueRecs().filter(r=>{
+    if(S.filter==='todo'&&isDone(r.no))return false;
+    if(S.filter==='done'&&!isDone(r.no))return false;
+    if(S.filter==='hold'&&(S.dec[r.no]||{}).decision!=='待定')return false;   // 只看判为"待定"的记录（v1.19）
+    if(kw){
+      if(numOnly){if(parseInt(r.no.replace(/\D/g,''),10)!==kwNoNum)return false}
+      else if(!(r.title.toLowerCase().includes(kw)||(r.pmid||'').includes(kw)||(r.doi||'').toLowerCase().includes(kw)))return false;
+    }
+    return true;
+  });
+  if(S.sort==='old')list=list.slice().reverse();
+  else if(S.sort==='db')list=list.slice().sort((a,b)=>(DB_ORDER[a.db]||99)-(DB_ORDER[b.db]||99)||(-parseInt(b.year||0)+parseInt(a.year||0)));
+  return list;
+}
+
+/* ===== 判定 ===== */
+function curRec(){return DATA[S.cur]}
+function pick(v){
+  if(!S.who){toast('请先选择复核人');return}
+  const r=curRec();const d=S.dec[r.no]||{};
+  d.decision=v;
+  if(!d.ts){d.ts=Date.now();d.reviewer=S.who}   // 点判定即记时间（v1.17；不必等"保存并下一条"）
+  if(v!=='排除')delete d.code;
+  if(!d.reason&&S.draft[r.no])d.reason=S.draft[r.no];   // 未判定前先写的备注带进来（v1.15）
+  delete S.draft[r.no];
+  S.dec[r.no]=d;persist(false);
+  refreshPanel();renderListItem();updateStats();
+}
+function pickCode(c){
+  const r=curRec();const d=S.dec[r.no];if(!d)return;
+  d.code=c;persist(false);refreshPanel();renderListItem();
+}
+function refreshPanel(){
+  const d=S.dec[curRec().no]||{};
+  ['纳入','待定','排除'].forEach(v=>$('b-'+v).classList.toggle('on',d.decision===v));
+  $('excBox').style.display=d.decision==='排除'?'block':'none';
+  document.querySelectorAll('.er input').forEach(rd=>{
+    rd.checked=(d.decision==='排除'&&rd.value===d.code);
+  });
+  $('reason').value=d.reason||S.draft[curRec().no]||'';
+}
+$('reason').addEventListener('input',e=>{
+  const no=curRec().no,v=e.target.value;
+  if(S.dec[no]){S.dec[no].reason=v;delete S.draft[no]}else if(v)S.draft[no]=v;else delete S.draft[no];
+  persistSilent();
+});
+$('reason').addEventListener('focus',()=>{setTimeout(()=>{
+  const p=$('decision'),bar=document.querySelector('.savewrap');
+  const need=$('reason').getBoundingClientRect().bottom-bar.getBoundingClientRect().top+6;
+  if(need>0)p.scrollTop+=need;
+},0)});
+let silentT;
+function persistSilent(){clearTimeout(silentT);silentT=setTimeout(()=>{if(S.who){store.setItem(LS('dec_'+S.who),JSON.stringify(S.dec));store.setItem(LS('draft_'+S.who),JSON.stringify(S.draft))}},400)}
+window.addEventListener('beforeunload',function(){
+  if(S.who){
+    try{store.setItem(LS('dec_'+S.who),JSON.stringify(S.dec));store.setItem(LS('cur_'+S.who),String(S.cur));store.setItem(LS('draft_'+S.who),JSON.stringify(S.draft))}catch(e){}
+  }
+});
+function persist(tip=true){
+  if(!S.who)return;
+  store.setItem(LS('dec_'+S.who),JSON.stringify(S.dec));
+  store.setItem(LS('cur_'+S.who),String(S.cur));
+  store.setItem(LS('draft_'+S.who),JSON.stringify(S.draft));
+  if(tip)toast('已保存');
+}
+let doneCount=0;
+function saveAndNext(){
+  const r=curRec();const d=S.dec[r.no];
+  if(!d||!d.decision){toast('请先选择判定');return}
+  if(d.decision==='排除'&&!d.code){toast('排除必须勾选排除理由');return}
+  d.ts=Date.now();d.reviewer=S.who;
+  S.dec[r.no]=d;persist(false);
+  renderListItem();updateStats();
+  doneCount++;
+  if(doneCount%25===0)toast('已累计完成 '+countDone()+' 条，进度自动保存中——建议阶段性「⬇ 导出」备份',true);
+  const list=currentList();
+  const pos=list.findIndex(x=>x.no===r.no);
+  for(let k=1;k<=list.length;k++){
+    const nx=list[(pos+k)%list.length];
+    if(!isDone(nx.no)){jumpTo(nx.no);return}
+  }
+  go(1);
+  if(countDone()===DATA.length){
+    toast('🎉 全部 '+DATA.length+' 条判定完成！请点顶栏「⬇ 导出我的复核结果」并发送给第一作者',true);
+  }
+}
+function clearMine(){
+  const r=curRec();
+  const hadDec=!!S.dec[r.no],hadDraft=S.draft[r.no]!==undefined;
+  if(!hadDec&&!hadDraft){toast('本条还没有判定或备注');return}
+  if(hadDec)delete S.dec[r.no];
+  if(hadDraft)delete S.draft[r.no];
+  persist(false);refreshPanel();renderListItem();updateStats();
+  toast(hadDec?'已清除本条判定':'已清除本条备注');
+}
+
+/* ===== 导航/渲染 ===== */
+function go(d){
+  const list=currentList();if(!list.length)return;
+  const pos=list.findIndex(x=>x.no===curRec().no);
+  const nx=(pos+d+list.length)%list.length;
+  jumpTo(list[nx].no);
+}
+function jumpTo(no){
+  S.cur=DATA.findIndex(x=>x.no===no);
+  renderCur();renderList();
+  if(S.who)store.setItem(LS('cur_'+S.who),String(S.cur));
+}
+function statusOf(r){const d=S.dec[r.no];if(!d||!d.decision)return 'none';return d.decision==='排除'&&!d.code?'half':d.decision}
+/* 一条记录"已完成" = 有判定，且若为"排除"则必须带理由（PRISMA 要求每条排除都有原因） */
+function isDone(no){const d=S.dec[no];return !!(d&&d.decision&&(d.decision!=='排除'||d.code))}
+function countDone(){return DATA.filter(r=>isDone(r.no)).length}
+const DB_ORDER={"PubMed": 1, "WoS": 2, "CENTRAL": 3, "CINAHL": 4, "SPORTDiscus": 5, "CNKI": 6, "万方": 7, "维普": 8};
+function updateStats(){
+  const n=DATA.length;
+  const done=countDone();
+  const half=DATA.filter(r=>statusOf(r)==='half').length;
+  $('barFill').style.width=(done/n*100)+'%';
+  $('progText').textContent='已判 '+done+' / '+n+'（'+Math.round(done/n*100)+'%）'+(half?' · 另有 '+half+' 条排除缺理由':'');
+  $('qMajorCnt').textContent=DATA.filter(r=>r.r1==='候选'||r.r1==='疑似').length;
+  $('qRoutineCnt').textContent=DATA.filter(r=>r.r1==='排除').length;
+  $('qAllCnt').textContent=n;
+}
+function renderList(){
+  const box=$('reclist');
+  const keep=box.scrollTop;
+  box.innerHTML=currentList().map(r=>{
+    const st=statusOf(r),d=S.dec[r.no]||{};
+    const label=st==='half'?'<span style="font-weight:700;color:#b3402a">排除·缺理由</span>'
+      :(d.decision?'<span style="font-weight:700">'+d.decision+'</span>':'');
+    return '<div class="rl'+(r.no===curRec().no?' cur':'')+'" onclick="jumpTo(\''+r.no+'\')">'+
+      '<div class="ttl">'+esc(r.title)+'</div>'+
+      '<div class="meta"><span class="st '+st+'"></span><span>#'+r.no+'</span><span>'+r.db+'</span><span>'+r.year+'</span>'+label+
+      '<span class="r1tag">R1:'+r.r1+'</span></div></div>';
+  }).join('');
+  // 重绘后先恢复原滚动位置；当前记录不在视野内时再滚动到它（否则列表每次都会跳回顶部）
+  box.scrollTop=keep;
+  const cur=box.querySelector('.rl.cur');
+  if(cur){
+    const a=box.getBoundingClientRect(),b=cur.getBoundingClientRect();
+    const top=b.top-a.top+box.scrollTop, bottom=top+b.height;
+    if(top<box.scrollTop||bottom>box.scrollTop+box.clientHeight){
+      box.scrollTop=top-box.clientHeight/2+b.height/2;
+    }
+  }
+}
+
+function renderListItem(){renderList()}
+
+/* 清除数据库导出里夹带的已知网页标记（<sup>/<sub>/<b> 等）。
+   只删已知标签、不笼统删尖括号——有 246 条摘要含 p < 0.05 这类数学不等号。 */
+function cleanText(s){
+  s=String(s||'');
+  const SUP={'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079','-':'\u207b','\u2212':'\u207b','+':'\u207a'};
+  s=s.replace(/<sup>([^<]*)<\/sup>/gi,(m,x)=>{const t=x.trim();return /^[-\u2212+0-9]+$/.test(t)?[...t].map(ch=>SUP[ch]).join(''):t});
+  s=s.replace(/<sub>([^<]*)<\/sub>/gi,'$1');
+  s=s.replace(/<\/?(?:sup|sub|b|bold|i|em|strong|u|small|font|span|p|br)\b[^>]*>/gi,' ');
+  return s;
+}
+function renderCur(){
+  const r=curRec();
+  $('rNum').textContent='#'+r.no+' / '+DATA.length;
+  const isMajor=(r.r1==='候选'||r.r1==='疑似');
+  $('rTags').innerHTML=
+    '<span class="tag db">'+r.db+'</span><span class="tag">'+r.year+'</span>'+
+    (isMajor?'<span class="tag q1">重点复核</span>':'<span class="tag">常规核对</span>');
+  // 全文链接
+  const links=[];
+  if(r.doi)links.push('<a class="flink" target="_blank" href="https://doi.org/'+esc(r.doi)+'">🔗 DOI 解析</a>');
+  links.push('<a class="flink" target="_blank" href="https://xueshu.baidu.com/s?wd='+encodeURIComponent(r.title)+'">🎓 百度学术</a>');
+  if(r.pmid)links.push('<a class="flink" target="_blank" href="https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/">📄 PubMed</a>');
+  links.push('<a class="flink" target="_blank" href="https://scholar.google.com/scholar?q='+encodeURIComponent(r.title)+'">🔎 Scholar</a>');
+  $('rTags').innerHTML+=' <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+links.join('')+'</span>';
+  $('title').textContent=r.title;
+  const abClean=cleanText(r.abstract).replace(/\s*\n+\s*/g,' ').replace(/\s{2,}/g,' ');
+  $('abstract').textContent=abClean||'（无摘要——信息不足，请谨慎判定，倾向"待定"）';
+  // 译文：只在内嵌了真实中文译文时显示（无摘要 / 中文文献 / 标记值一律不显示译文块）
+  const tr=TRANS[r.no];
+  const realTr=typeof tr==='string'&&tr.length>0&&!tr.startsWith('[')&&/[\u4e00-\u9fff]/.test(tr);
+  document.querySelector('.absblock.orig').classList.toggle('solo',!realTr);
+  $('transBlock').style.display=realTr?'block':'none';
+  if(realTr)$('transText').textContent=cleanText(tr).replace(/\s*\n+\s*/g,' ');
+  // R1 常开展示
+  const r1map={'候选':'纳入候选','疑似':'待定(疑似)','排除':'排除'};
+  $('r1foldBody').innerHTML='<b>AI 初判：</b>'+(r1map[r.r1]||r.r1)+(r.r1==='排除'&&r.r1code?'（'+r.r1code+'）':'')+'<br><b>依据：</b>'+esc(r.r1reason||'（无）');
+  $('absWrap').scrollTop=0;
+  refreshPanel();   // 切换记录后按当前记录的已存判定重绘判定面板（v1.10 修残留）
+  // 来源行：作者 · 期刊 · DOI · PMID；注册记录（未发表）标红并给注册库链接
+  const regBadge=/^(NCT\d+|ChiCTR[-\w]*|ICTRP|U1111[\d-]*|ACTRN\d+|ISRCTN\d+|EUCTR[\d-]+[A-Z]{2}|DRKS\d+|JPRN[-\w]+|PACTR\w*|REBEC\w*)/i.test((r.authors||'').trim())?' <span class="tag reg">注册记录·未发表 → E3</span>':'';
+  // 信息矩阵：作者 →（单位，数据源没有，留待全文提取）→ 期刊；DOI/PMID 顶栏已有超链接，不放文字
+  const rows=[];
+  if(r.db)rows.push('<div class="srcrow"><span class="srclab">🗄️ 来源库</span><span class="srcval">'+esc(DBNAME[r.db]||r.db)+'</span></div>');
+  if(r.authors)rows.push('<div class="srcrow"><span class="srclab">👤 作者</span><span class="srcval">'+esc(r.authors)+'</span></div>');
+  if(r.journal)rows.push(/^https?:/i.test(r.journal)
+    ?'<div class="srcrow"><span class="srclab">🗂️ 注册库</span><span class="srcval"><a class="flink" target="_blank" href="'+esc(r.journal)+'">🔗 '+esc(r.journal)+'</a></span></div>'
+    :'<div class="srcrow"><span class="srclab">📚 期刊</span><span class="srcval">'+esc(r.journal)+'</span></div>');
+  if(r.doctype)rows.push('<div class="srcrow"><span class="srclab">🏷️ 类型</span><span class="srcval">'+esc(r.doctype)+'（库标注）</span></div>');
+  if(r.keywords)rows.push('<div class="srcrow"><span class="srclab">🔑 关键词</span><span class="srcval">'+esc(r.keywords)+'</span></div>');
+  if(regBadge)rows.push('<div class="srcrow"><span class="srcval">'+regBadge+'</span></div>');
+  $('recSrc').innerHTML=rows.join('');
+}
+function toggleR1Chk(){}
+/* 降级在线补译（内嵌译文缺失时） */
+async function translateAbs(){
+  const r=curRec();
+  const btn=$('transBtn');btn.disabled=true;btn.textContent='⏳ 翻译中…';
+  try{
+    const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q='+encodeURIComponent(r.abstract.slice(0,1400));
+    const res=await fetch(url);
+    const j=await res.json();
+    $('transText').textContent=(j[0]||[]).map(x=>x[0]).join('')+(r.abstract.length>1400?'…（原文过长，已截断翻译）':'');
+    toast('在线补译完成（仅供参考）');
+  }catch(e){toast('在线翻译失败（需联网）')}
+  btn.disabled=false;btn.textContent='在线补译';
+}
+
+/* ===== 导出/导入 ===== */
+function exportCSV(){
+  if(!S.who){toast('请先选择复核人');return}
+  const mine=DATA.filter(r=>S.dec[r.no]&&S.dec[r.no].decision);
+  if(!mine.length){toast('还没有判定记录');return}
+  // 导出前校验：每条"排除"都必须带理由（PRISMA 要求）
+  const noCode=mine.filter(r=>S.dec[r.no].decision==='排除'&&!S.dec[r.no].code);
+  if(noCode.length){
+    const preview=noCode.slice(0,8).map(r=>r.no).join('、')+(noCode.length>8?' 等':'');
+    if(!confirm('有 '+noCode.length+' 条记录判为"排除"但未勾选排除理由：\n'+preview+
+      '\n\nPRISMA 要求每条排除都记录理由。\n\n「确定」= 仍然导出（这些记录的排除代码为空）\n「取消」= 先回去补选（左侧列表中显示为"排除·缺理由"）')){
+      toast('已取消导出，请先补齐排除理由');return;
+    }
+  }
+  const miss=DATA.length-countDone();
+  let out='\uFEFF序号,my_decision,my_code,my_reason,reviewer,judged_at,title,authors,journal,doi,pmid\n';
+  for(const r of mine){
+    const d=S.dec[r.no];
+    out+=[r.no,d.decision,d.code||'',(d.reason||'').replace(/"/g,'""'),S.who,new Date(d.ts||Date.now()).toISOString(),r.title.replace(/"/g,'""'),(r.authors||'').replace(/"/g,'""'),(r.journal||'').replace(/"/g,'""'),r.doi||'',r.pmid||'']
+      .map(x=>'"'+x+'"').join(',')+'\n';
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));
+  a.download='演示导出结果_'+S.who+'_'+stamp()+'.csv';a.click();
+  toast('已导出 '+mine.length+' 条'+(miss?'（尚有 '+miss+' 条未完成）':'（全部完成 ✓）')+'，请发送给第一作者',true);
+}
+function importProgress(input){
+  const f=input.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const rows=parseCSV(e.target.result);
+      const hdr=rows[0].map(h=>h.trim());
+      const iNo=hdr.indexOf('序号'),iD=hdr.indexOf('my_decision'),iC=hdr.indexOf('my_code'),iR=hdr.indexOf('my_reason'),iRev=hdr.indexOf('reviewer'),iT=hdr.indexOf('judged_at');
+      if(iD<0){alert('该文件不含 my_decision 列，请选择之前导出的复核结果 CSV');return}
+      const w=rows[1]&&rows[1][iRev]?rows[1][iRev]:S.who;
+      if(!w){alert('无法识别复核人');return}
+      let existing={};
+      try{existing=JSON.parse(store.getItem(LS('dec_'+w))||'{}')}catch(e){}
+      if(Object.keys(existing).length&&!confirm('导入将覆盖本机已保存的 '+Object.keys(existing).length+' 条判定（以文件内容为准）。确定继续？')){return}
+      S.who=w;$('who').value=w;
+      S.dec={};S.draft={};
+      for(const r of rows.slice(1)){
+        if(!r[iNo])continue;
+        S.dec[r[iNo]]={decision:(r[iD]||'').trim(),code:r[iC]||'',reason:r[iR]||'',reviewer:r[iRev]||w,ts:(iT>=0&&Date.parse(r[iT]))||Date.now()};
+      }
+      S.dec=migrateDec(S.dec).dec;
+      store.setItem(LS('dec_'+w),JSON.stringify(S.dec));
+      try{store.setItem(LS('who'),w)}catch(e){}
+      $('welcome').style.display='none';showPage('review');$('progBox').style.display='flex';
+      $('whoMini').textContent='（'+w+'）';
+      updateStats();renderList();renderCur();
+      toast('已恢复 '+w+' 的 '+Object.keys(S.dec).length+' 条判定，可继续复核',true);
+    }catch(err){alert('导入失败：'+err.message)}
+  };
+  rd.readAsText(f,'UTF-8');
+}
+
+/* ===== 弹窗 ===== */
+function openModal(id){$(id).classList.add('show')}
+function closeModal(id){$(id).classList.remove('show')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+/* ===== 键盘与焦点 ===== */
+/* 鼠标点过按钮/单选框后必须释放焦点，否则浏览器默认行为会"串"到下一条记录：
+   焦点停在"纳入"按钮上时按 Enter，浏览器会在保存并跳到下一条之后再次触发该按钮；
+   焦点停在排除理由上时按方向键，浏览器会改选理由而不是切换记录。 */
+function isTypingTarget(t){
+  return !!t&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/^(radio|checkbox)$/i.test(t.type)));
+}
+function dropControlFocus(){
+  const a=document.activeElement;
+  if(a&&(a.tagName==='BUTTON'||(a.tagName==='INPUT'&&/^(radio|checkbox)$/i.test(a.type))))a.blur();
+}
+document.addEventListener('click',e=>{
+  if(e.detail>0)dropControlFocus();   // e.detail>0 = 鼠标点击；键盘触发的点击(detail=0)保留焦点
+});
+$('search').addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key==='Escape'){
+    if(e.key==='Escape'){e.target.value='';renderList()}
+    e.preventDefault();e.target.blur();
+    const L=currentList();
+    if(e.key==='Enter'&&L.length&&!L.some(x=>x.no===curRec().no))jumpTo(L[0].no);
+  }
+});
+document.addEventListener('keydown',e=>{
+  if($('topbar').style.display==='none')return;
+  if(isTypingTarget(e.target))return;
+  if($('comparePage').style.display==='block'||$('manualPage').style.display==='block'){
+    if(e.key==='Escape'){e.preventDefault();showPage('review')}return;
+  }
+  const k=e.key;
+  let handled=false;
+  if(k==='ArrowLeft'){go(-1);handled=true}
+  else if(k==='ArrowRight'){go(1);handled=true}
+  else if(k==='Enter'){saveAndNext();handled=true}
+  else if(k==='1'){pick('纳入');handled=true}
+  else if(k==='2'){pick('待定');handled=true}
+  else if(k==='3'){pick('排除');handled=true}
+  else if(k.length===1){
+    const d=S.dec[curRec().no];
+    if(d&&d.decision==='排除'){
+      const map={q:'E1',w:'E2',e:'E3',r:'E4',t:'E6'};
+      const code=map[k.toLowerCase()];
+      if(code){pickCode(code);handled=true}
+    }
+  }
+  if(handled){e.preventDefault();dropControlFocus()}
+});
+
+/* ================= 一致性复核(双人对比) ================= */
+const CMP={peer:{},peerName:'',loaded:false};
+function importPeer(input){
+  const f=input.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const rows=parseCSV(e.target.result);
+      const hdr=rows[0].map(h=>h.trim());
+      const iNo=hdr.indexOf('序号'),iD=hdr.indexOf('my_decision'),iC=hdr.indexOf('my_code'),iR=hdr.indexOf('my_reason'),iRev=hdr.indexOf('reviewer');
+      if(iD<0||iNo<0){alert('该文件不是本工作台导出的复核结果 CSV（缺少 序号/my_decision 列）');return}
+      const w=rows[1]&&rows[1][iRev]?rows[1][iRev]:'';
+      if(!w){alert('无法识别复核人（reviewer 列为空）');return}
+      if(S.who&&w===S.who){alert('这是您自己的导出文件。请导入【另一位】复核人的 CSV。');return}
+      CMP.peer={};CMP.peerName=w;
+      let n=0;
+      for(const r of rows.slice(1)){
+        if(!r[iNo])continue;
+        CMP.peer[r[iNo]]={decision:(r[iD]||'').trim(),code:(r[iC]||'').trim(),reason:(r[iR]||'').trim()};
+        n++;
+      }
+      if(!n){alert('文件中没有判定记录');return}
+      CMP.loaded=true;
+      store.setItem(LS('peer_'+w),JSON.stringify(CMP.peer));
+      renderCompare();
+      toast('已导入 '+w+' 的 '+n+' 条判定，开始对比',true);
+    }catch(err){alert('导入失败：'+err.message)}
+  };
+  rd.readAsText(f,'UTF-8');
+}
+function cohensKappa(pairs){
+  const cats=['纳入','待定','排除'];
+  const N=pairs.length;
+  if(!N)return null;
+  const mat={},ra={},cb={};
+  for(const p of pairs){
+    mat[p.a]=mat[p.a]||{};mat[p.a][p.b]=(mat[p.a][p.b]||0)+1;
+    ra[p.a]=(ra[p.a]||0)+1;cb[p.b]=(cb[p.b]||0)+1;
+  }
+  let agree=0;
+  for(const p of pairs){ if(p.a===p.b)agree++; }
+  let pe=0;
+  for(const c of cats){ pe+=(ra[c]||0)*(cb[c]||0); }
+  pe/=(N*N);
+  const po=agree/N;
+  if(Math.abs(1-pe)<1e-12)return{po:po,pe:pe,k:null};
+  return{po:po,pe:pe,k:(po-pe)/(1-pe)};
+}
+function kappaLabel(k){
+  if(k===null)return'（完全一致，κ 未定义）';
+  if(k>=0.81)return'几乎完美（almost perfect）';
+  if(k>=0.61)return'相当一致（substantial）';
+  if(k>=0.41)return'中等一致（moderate）';
+  if(k>=0.21)return'一般一致（fair）';
+  return'一致性较差（poor to slight）';
+}
+function renderCompare(){
+  if(!CMP.loaded){$('peerInfo').textContent='尚未导入。';$('cmpResult').style.display='none';return}
+  $('peerInfo').innerHTML='已导入 <b>'+esc(CMP.peerName)+'</b> 的 '+Object.keys(CMP.peer).length+' 条判定。';
+  const cats=['纳入','待定','排除'];
+  const pairs=[],dis=[];
+  let myC={纳入:0,待定:0,排除:0},prC={纳入:0,待定:0,排除:0};
+  let bothAgree=0,codeDiff=0;
+  for(const r of DATA){
+    const a=S.dec[r.no],b=CMP.peer[r.no];
+    const aD=a&&a.decision?a.decision:null;
+    const bD=b&&b.decision?b.decision:null;
+    if(aD)myC[aD]++;
+    if(bD)prC[bD]++;
+    if(aD&&bD){
+      pairs.push({a:aD,b:bD});
+      if(aD===bD){
+        bothAgree++;
+        if(aD==='排除'&&(a.code||'')!==(b.code||'')){
+          codeDiff++;
+          dis.push({r:r,a:a,b:b,type:'code'});
+        }
+      }else{
+        dis.push({r:r,a:a,b:b,type:'major'});
+      }
+    }else if(aD||bD){
+      dis.push({r:r,a:a,b:b,type:'single'});
+    }
+  }
+  // 统计表
+  let st='<tr><th>判定</th><th>我（'+esc(S.who||'未选')+'）</th><th>对方（'+esc(CMP.peerName)+'）</th></tr>';
+  for(const c of cats)st+='<tr><td>'+c+'</td><td>'+myC[c]+'</td><td>'+prC[c]+'</td></tr>';
+  st+='<tr class="agree"><td><b>双方一致</b></td><td colspan="2"><b>'+bothAgree+' 条（一致率 '+(pairs.length?Math.round(bothAgree/pairs.length*100):0)+'%，基于共同判定 '+pairs.length+' 条）</b></td></tr>';
+  $('cmpStats').innerHTML=st;
+  // κ
+  const kq=cohensKappa(pairs);
+  let kb='<span class="kv">'+(kq.k===null?'1.00':kq.k.toFixed(3))+'</span> &nbsp; <span class="kl">'+kappaLabel(kq.k)+'</span><br>';
+  kb+='未校正一致率 Po = '+kq.po.toFixed(3)+'；期望一致率 Pe = '+kq.pe.toFixed(3)+'（Cohen κ 校正随机一致）。';
+  if(pairs.length<DATA.length)kb+=' κ 基于双方共同判定的 '+pairs.length+' 条计算（另有 '+(DATA.length-pairs.length)+' 条仅一方已判定）。';
+  kb+=' 报告口径：κ 报告于论文 Methods（PRISMA 双筛一致性）。';
+  $('kappaBox').innerHTML=kb;
+  // 分歧表
+  const who2=CMP.peerName;
+  const meName=S.who;
+  dis.sort((x,y)=>parseInt(x.r.no)-parseInt(y.r.no));
+  $('cmpDisagree').innerHTML=dis.length?dis.map(d=>{
+    const cls=d.type==='major'?'major':(d.type==='code'?'diffcode':'');
+    const fmt=d=>d&&d.decision?('<b>'+d.decision+'</b>'+(d.code?'['+d.code+']':'')):'（未判）';
+    return '<div class="dg '+cls+'">'+
+      '<div class="no">#'+d.r.no+'<div class="r1t">'+d.r.db+' '+d.r.year+'</div></div>'+
+      '<div class="tt">'+esc(d.r.title)+'</div>'+
+      '<div class="vv">R1: '+d.r.r1+'</div>'+
+      '<div class="vv '+cls+'">'+esc(meName)+'：'+fmt(S.dec[d.r.no])+'<br>'+esc(CMP.peerName)+'：'+fmt(CMP.peer[d.r.no])+'</div></div>';
+  }).join(''):'<div style="padding:16px;color:var(--green);font-weight:700">🎉 无分歧——两位复核人判定完全一致。</div>';
+  $('cmpSummary').innerHTML='主决策分歧 <b>'+dis.filter(d=>d.type==='major').length+'</b> 条 · 仅排除代码差异 <b>'+dis.filter(d=>d.type==='code').length+'</b> 条 · 仅一方已判 <b>'+dis.filter(d=>d.type==='single').length+'</b> 条。';
+  $('cmpResult').style.display='block';
+}
+function exportDisagree(){
+  const cats=['major','code','single'];
+  const dis=[];
+  for(const r of DATA){
+    const a=S.dec[r.no],b=CMP.peer[r.no];
+    const aD=a&&a.decision?a.decision:null;
+    const bD=b&&b.decision?b.decision:null;
+    if(!aD||!bD){if(aD||bD)dis.push([r,a,b,'single']);continue}
+    if(aD!==bD)dis.push([r,a,b,'major']);
+    else if(aD==='排除'&&(a.code||'')!==(b.code||''))dis.push([r,a,b,'code']);
+  }
+  if(!dis.length){toast('无分歧条目');return}
+  let out='\uFEFF序号,title,source_db,year,R1,分歧类型,'+
+    'me_name,me_decision,me_code,me_reason,peer_name,peer_decision,peer_code,peer_reason,authors,journal,doi,pmid\n';
+  for(const [r,a,b,tp] of dis){
+    const me=S.dec[r.no]||{},pe=CMP.peer[r.no]||{};
+    out+=[r.no,r.title.replace(/"/g,'""'),r.db,r.year,r.r1,tp,
+      S.who,(me.decision||''),(me.code||''),(me.reason||'').replace(/"/g,'""'),
+      CMP.peerName,(pe.decision||''),(pe.code||''),(pe.reason||'').replace(/"/g,'""'),
+      (r.authors||'').replace(/"/g,'""'),(r.journal||'').replace(/"/g,'""'),r.doi||'',r.pmid||'']
+      .map(x=>'"'+x+'"').join(',')+'\n';
+  }
+  const aa=document.createElement('a');
+  aa.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'}));
+  aa.download='演示分歧清单_'+(S.who||'')+'_vs_'+CMP.peerName+'_'+stamp()+'.csv';aa.click();
+  toast('已导出分歧清单 '+dis.length+' 条（R3 裁决输入）',true);
+}
+document.querySelectorAll('.appver').forEach(e=>{e.textContent=APP_VERSION});
+</script>
+</body>
+</html>
