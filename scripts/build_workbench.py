@@ -110,6 +110,7 @@ def main():
             rec['trans'] = g('translation_zh')
         recs.append(rec)
 
+    ai_precheck = bool(cfg.get('ai_precheck', any((row.get(col.get('r1', 'r1')) or '').strip() for row in rows)))   # 原始记录表里没有任何 AI 初判 = 没做
     N = len(recs)
     nc = sum(1 for r in recs if r['r1'] == '候选')
     ns = sum(1 for r in recs if r['r1'] == '疑似')
@@ -151,7 +152,7 @@ def main():
         ('__REVIEWER_BUTTONS__', ''.join('<button class="wbtn" onclick="setWho(\'%s\')">我是 %s<small>%s</small></button>' % (r['name'], r['name'], r.get('tag', '复核人')) for r in cfg.get('reviewers', []))),
         ('__PROJECT_TITLE__', cfg['project_title']),
         ('__DBNAME_JSON__', json.dumps(cfg.get('dbname', {}), ensure_ascii=False)),
-        ('__DB_ORDER_JSON__', json.dumps({d: i + 1 for i, d in enumerate(cfg.get('db_order') or list((cfg.get('dbname') or {}).keys()))}, ensure_ascii=False)),
+        ('__DB_ORDER_JSON__', json.dumps({d: i + 1 for i, d in enumerate(cfg.get('db_order') or list((cfg.get('dbname') or {}).keys()))}, ensure_ascii=False) + ';const AI_PRECHECK=%s;' % ('true' if ai_precheck else 'false')),
     ]:
         t = sub(t, tok, val, t.count(tok) or die('模板缺 token %s' % tok) or 0, 'token ' + tok)
     t = sub(t, 'PROSPERO __REGISTRY_ID__', 'PROSPERO ' + reg, t.count('PROSPERO __REGISTRY_ID__'), 'registry')
@@ -234,9 +235,29 @@ def main():
                 "  if(r.raw&&!r.abstract)rows.push('<div class=\"srcrow\"><span class=\"srclab\">📄 题录</span><span class=\"srcval\">'+esc(r.raw)+'</span></div>');\n"
                 "  if(r.authors)rows.push(", 1, 'ct-srcrow')
 
-    # ── AI 初判标签：初判为排除时带上排除码（所有模式都显示；数据里的依据文本原样不动） ──
-    t = sub(t, "'<b>AI 初判：</b>'+(r1map[r.r1]||r.r1)",
-            "'<b>AI 初判：</b>'+(r1map[r.r1]||r.r1)+(r.r1==='排除'&&r.r1code?'（'+r.r1code+'）':'')", 1, 'r1code-label')
+    # ── AI 初判面板：做了初判的显示结论（排除带码）和依据；没做的明说"未做"，不让复核人误以为 AI 给过建议 ──
+    t = sub(t, "$('r1foldBody').innerHTML='<b>AI 初判：</b>'+(r1map[r.r1]||r.r1)+'<br><b>依据：</b>'+esc(r.r1reason||'（无）');",
+            "$('r1foldBody').innerHTML='<b>AI 初判：</b>'+(AI_PRECHECK?((r1map[r.r1]||r.r1)+(r.r1==='排除'&&r.r1code?'（'+r.r1code+'）':'')+'<br><b>依据：</b>'+esc(r.r1reason||'（无）')):'未做（这台没有做 AI 初判，每条记录都请你自己判断）');", 1, 'r1-label')
+    if not ai_precheck:
+        t = sub(t, '<div class="qd">AI 初判为候选或疑似，逐条精读摘要判定。建议先行。</div>',
+                '<div class="qd">未做 AI 初判：全部记录都在这里，逐条精读摘要判定。</div>', 1, 'qcard-major')
+        t = sub(t, '：AI 初判为候选或疑似（候选 %d ＋ 疑似 %d）。' % (nc, ns),
+                '：未做 AI 初判，全部 %d 条记录都在重点复核队列。' % nmaj, 1, 'manual-major')
+    # 操作手册与欢迎页的三处事实性修正（来自从零安装实测的反馈）
+    t = sub(t, '</style>', '#manualPage kbd{background:#eef2f7;border-color:#9db2c9;color:#1f3a5f}\n</style>', 1, 'kbd-css')   # 手册白底卡片里的按键帽原来白字白底，看不见
+    t = sub(t, '<li>底部「🤖 AI 第一筛建议」默认折叠——<b>建议完成该条判定后再展开对照</b>，以保持独立判断。</li>',
+            '<li>右侧判定按钮下方的「🤖 AI 第一筛建议」是机器的初步意见，<b>仅供参考</b>：先自己读摘要做判断，再对照它；它不是筛选结论。</li>', 1, 'manual-ai')
+    t = sub(t, '英文文献已附<b>中文参考译文</b>；', '附了<b>中文参考译文</b>的文献可对照阅读（机器翻译，判定以原文为准）；', 1, 'manual-trans')
+    t = sub(t, '<li>英文文献自动附<b>中文参考译文</b>（机器翻译，仅供理解，判定以原文为准）。</li>',
+            '<li>附了<b>中文参考译文</b>的文献可对照阅读（机器翻译，仅供理解，判定以原文为准）。</li>', 1, 'manual-trans2')
+    if not ai_precheck:   # 没做 AI 初判的台：队列里不挂 R1 标签，手册不写"AI 初判为排除的记录"
+        t = sub(t, "'<span class=\"r1tag\">R1:'+r.r1+'</span>",
+                "'<span class=\"r1tag\">'+(AI_PRECHECK?'R1:'+r.r1:'')+'</span>", 1, "r1-tag")
+        t = sub(t, '</style>', '.r1tag:empty{display:none}\n</style>', 1, 'r1tag-css')
+        t = sub(t, '：AI 初判为排除的记录（不是筛选结论）。仍要逐条看一眼摘要，确认排除理由成立。',
+                '：这台没有做 AI 初判，此队列应为空；全部记录都在重点复核队列里。', 1, 'manual-rum')
+        t = sub(t, '<div class="qd">AI 初判为排除（不是筛选结论）：逐条看一眼摘要，确认排除理由。</div>',
+                '<div class="qd">这台没有做 AI 初判，此队列应为空；全部记录都在重点复核队列。</div>', 1, 'card-rum')
 
     # ── 记录与译文注入 ──
     for r in recs:

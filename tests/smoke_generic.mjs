@@ -71,6 +71,19 @@ try {
     rec('题名关键词走模糊匹配（命中多条且不等于编号查找）', nA >= 1 && (nA !== 1 || (await ev(`currentList()[0].no`)) !== first || nF === 1), nA + ' 条命中，关键词=' + kwFuzzy);
     await ev(`document.getElementById('search').value='';renderList()`);
   }
+  // AI 初判面板：做了初判的显示结论与依据；没做的明说"未做"（不让复核人误以为 AI 给过建议）
+  await ev(`jumpTo(DATA[0].no)`); await sleep(150);
+  const r1txt = await ev(`document.getElementById('r1foldBody').textContent`);
+  rec(C.ai_precheck ? '做了 AI 初判：面板显示判定结论和依据' : '没做 AI 初判：面板明说"未做"，不显示待定(疑似)', C.ai_precheck ? (/AI 初判：/.test(r1txt) && /依据：/.test(r1txt) && !/未做/.test(r1txt)) : (/未做/.test(r1txt) && !/疑似|候选/.test(r1txt)), r1txt.slice(0, 50));
+  // 操作手册：白底卡片里的按键帽必须看得见；不再写"默认折叠"这种与实际不符的说明
+  const kb = await ev(`(()=>{const k=document.querySelector('#mp-ops kbd'); if(!k) return null; const c=getComputedStyle(k); return {fg:c.color, bg:c.backgroundColor}})()`);
+  const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return m.slice(0,3).reduce((x, v) => x + v, 0) + (m[3] === undefined ? 0 : 0); };
+  rec('操作手册里的按键帽看得见（字色与底色差别足够）', kb && (Math.abs(lum(kb.fg) - lum(kb.bg.replace(/rgba\(\s*255,\s*255,\s*255,\s*0?\.15\)/, 'rgb(255,255,255)'))) > 150), JSON.stringify(kb));
+  const opsTxt = await ev(`document.getElementById('mp-ops').textContent`);
+  rec('操作手册没有"默认折叠"这类与实际不符的说明，并写明 AI 建议仅供参考', !/默认折叠/.test(opsTxt) && /仅供参考/.test(opsTxt));
+  const nTag = await ev(`[...document.querySelectorAll('.r1tag')].filter(e=>e.textContent.trim()).length`);
+  rec(C.ai_precheck ? '做了 AI 初判：队列条目带 R1 标签' : '没做 AI 初判：队列条目不带 R1 标签，手册不写"AI 初判为排除的记录"',
+      C.ai_precheck ? nTag > 0 : (nTag === 0 && !/AI 初判为排除/.test(opsTxt)), 'R1 标签 ' + nTag + ' 个');
   // 判定与导出
   await ev(`jumpTo('${first}')`); await sleep(250);
   rec('记录页显示来源库行', await ev(`document.getElementById('recSrc').textContent.length>0`));

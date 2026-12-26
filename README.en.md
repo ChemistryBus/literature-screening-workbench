@@ -86,7 +86,7 @@ The record table format is described in [`docs/record_format.md`](docs/record_fo
 | Citation tracking | `scripts/fetch_citations.py` | Backward references and forward citations; fills in missing abstracts; archives every raw response |
 | Merge and agreement | `scripts/merge_generic.py` | Validates both CSVs, computes Cohen's kappa, writes the merged table and the disagreement list |
 | PRISMA filler | `scripts/fill_prisma.py` | Fills the **official PRISMA 2020 Word templates** (v1 and v2); aborts unless every number reconciles |
-| Tests | `tests/` | Smoke (20 checks, 24 with citation tracking), interaction regression, two-reviewer end-to-end (38), independent recomputation (57) |
+| Tests | `tests/` | Smoke (24 checks, 28 with citation tracking), interaction regression, two-reviewer end-to-end (38), independent recomputation (57) |
 | Stage guides | `docs/stages/` | Nine short guides, one per stage, written for first-time reviewers |
 
 ## Design rules
@@ -115,7 +115,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
   <colgroup><col width="260"><col width="700"></colgroup>
   <thead><tr><th width="260" align="left">Harness</th><th width="700" align="left">Status</th></tr></thead>
   <tbody>
-    <tr><td width="260" align="left">ZCode</td><td width="700" align="left">Test in progress (installed and loaded in a fresh session; the build result is not confirmed yet)</td></tr>
+    <tr><td width="260" align="left">ZCode</td><td width="700" align="left">Tested: in a fresh session, a workbench was built from nothing but the skill directory and one record table, and every suite passed</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Not tested (skills directory <code>~/.claude/skills/</code>)</td></tr>
     <tr><td width="260" align="left">MiniMax</td><td width="700" align="left">Not tested</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">Not tested</td></tr>
@@ -132,7 +132,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
 ## Validation
 
 - Three example workbenches (database records, full-text, citation tracking) pass the smoke test; a 120-record fabricated pool passes the interaction regression, the two-reviewer end-to-end test and the independent recomputation.
-- Two finished, real screening workbenches (621 records from database searches and 753 from citation tracking, with gaps in the numbering) were rebuilt outside this repository: they matched the originals field by field, every suite passed on both, and re-merging the reviewers' real exports reproduced the reported kappa values.
+- Two finished, real screening workbenches (621 records from database searches and 753 from citation tracking, with gaps in the numbering) were rebuilt outside this repository: they matched the originals field by field (re-compared after the build-script fixes: zero differences), every suite passed on both, and re-merging the reviewers' real exports reproduced the reported kappa values.
 - The live chain was run against real APIs: two PubMed searches (155 records) → deduplication (145) → workbench → all suites; a real citation-tracking run (203 records) → workbench → all suites.
 - The PRISMA filler was run on the official v1 and v2 templates, rendered to one page each and opened in Microsoft Word; four kinds of bad input are rejected without producing a file.
 

@@ -86,7 +86,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 | 引文追踪 | `scripts/fetch_citations.py` | 向后查参考文献、向前查引用；补摘要；原始返回全部存档 |
 | 合并与一致性 | `scripts/merge_generic.py` | 校验两份 CSV，算 Cohen's kappa，出合并表与分歧清单 |
 | 流程图填数 | `scripts/fill_prisma.py` | 在**官方 PRISMA 2020 Word 模板**（v1、v2）里填数，数字对不上就中止 |
-| 测试 | `tests/` | 冒烟（20 项，引文追踪 24 项）、交互回归、双人全流程 38 项、独立重算 57 项 |
+| 测试 | `tests/` | 冒烟（24 项，引文追踪 28 项）、交互回归、双人全流程 38 项、独立重算 57 项 |
 | 分阶段说明 | `docs/stages/` | 九个阶段各一份，写给第一次做综述的人 |
 
 ## 设计上的几条原则
@@ -115,7 +115,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
   <colgroup><col width="260"><col width="700"></colgroup>
   <thead><tr><th width="260" align="left">Harness</th><th width="700" align="left">状态</th></tr></thead>
   <tbody>
-    <tr><td width="260" align="left">ZCode</td><td width="700" align="left">实测进行中（已在新对话里装好并加载技能，建台结果待确认）</td></tr>
+    <tr><td width="260" align="left">ZCode</td><td width="700" align="left">已实测：新对话里只凭技能目录和一份记录表，从零建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">未测试（技能目录 <code>~/.claude/skills/</code>）</td></tr>
     <tr><td width="260" align="left">MiniMax</td><td width="700" align="left">未测试</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">未测试</td></tr>
@@ -132,7 +132,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 ## 验证情况
 
 - 三种示例复核台（数据库检索、全文、引文追踪）冒烟全过；120 条编造池通过交互回归、双人全流程和独立重算。
-- 一个已完成的真实综述（数据库检索 621 条、引文追踪 753 条，编号有空号）在仓库之外隔离重建：与原件逐字段一致，全部测试通过，用两位复核人真实导出的 CSV 重算的 κ 与原报告一致。
+- 一个已完成的真实综述（数据库检索 621 条、引文追踪 753 条，编号有空号）在仓库之外隔离重建：与原件逐字段一致（修正建台脚本后重比，差异 0），全部测试通过，用两位复核人真实导出的 CSV 重算的 κ 与原报告一致。
 - 用真实接口跑通了整条链路：PubMed 两条检索式（155 条）→ 去重（145 条）→ 建台 → 全部测试；真实引文追踪（203 条）→ 建台 → 全部测试。
 - 流程图填数在官方 v1、v2 模板上各跑一份，渲染为一页，在 Microsoft Word 里能正常打开；四类错误输入都被拦下，不产出文件。
 

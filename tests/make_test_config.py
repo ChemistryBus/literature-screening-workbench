@@ -103,6 +103,7 @@ def main():
         'n_records': len(rows), 'max_no': nos[-1], 'id_max': id_max,
         'removed_ids': ['%s%03d' % (P, i) for i in range(1, id_max + 1) if '%s%03d' % (P, i) not in have],
         'major': major, 'expect_translations': len(tr),
+        'ai_precheck': any(g(r, 'r1') for r in rows),   # 记录表里有没有 AI 初判
         'probe': probe, 'topic_expect': topic_expect,
     }
     json.dump(out, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
