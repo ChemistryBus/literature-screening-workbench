@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>literature-screening-workbench — offline dual-reviewer screening</title>
+<title>literature-screening-workbench — 离线的双人文献筛选工作台</title>
 <style>
   :root { color-scheme: light; }
   body { margin: 0; font: 16px/1.65 -apple-system, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #fff; }
@@ -23,43 +23,36 @@
 </head>
 <body>
 <main>
-  <p class="sub">Open source · offline · free · judgements are made by people</p>
-  <h1>literature-screening-workbench</h1>
-  <p>An offline, single-file workbench for <strong>dual-reviewer literature screening</strong> in systematic reviews and meta-analyses, with the whole PRISMA 2020 workflow around it: registration guidance, search strings, deduplication, citation tracking, agreement (Cohen's kappa) and the official flow diagram.</p>
-  <p>
-    <a class="btn" href="demo.html">Try the demo workbench</a>
-    <a class="btn secondary" href="https://github.com/ChemistryBus/literature-screening-workbench">Source on GitHub</a>
-  </p>
-  <div class="note"><strong>About the demo:</strong> the 120 records are fabricated. Open it in Chrome or Edge, enter the password <code>demo</code> and pick either reviewer. Each browser keeps its own judgements, so you can play both reviewers in two separate browser profiles and compare them on the built-in “consistency” page.</div>
 
-  <h2>Why</h2>
-  <ul>
-    <li>PRISMA 2020 asks for <strong>two independent reviewers</strong> and a reported measure of agreement.</li>
-    <li>The workbench is <strong>one HTML file, fully offline</strong>: nothing is uploaded, and each reviewer's judgements stay in their own browser until they export a CSV.</li>
-    <li>Record IDs are never renumbered, every injection is checked, and the PRISMA diagram refuses to render unless every column reconciles.</li>
-  </ul>
-
-  <h2>The workflow</h2>
-  <img src="images/workflow-en.png" alt="Workflow from topic to the PRISMA 2020 flow diagram; dark boxes are done by a person, white boxes by a script">
-
-  <h2>The workbench</h2>
-  <p>Left: the two reading queues. Middle: title, sources, abstract and an optional reference translation. Right: the decision panel, where every exclusion needs a reason code.</p>
-  <img src="shots/demo-record.png" alt="Screenshot of the demo workbench showing a fabricated record">
-
-  <h2>Two reviewers, one number</h2>
-  <img src="images/dual-review-en.png" alt="Two reviewers screen independently, export CSVs, a merge script computes kappa and lists disagreements">
-  <p>A merge script validates both exported CSVs, computes Cohen's kappa with a bootstrap interval, and writes the disagreement list for adjudication. The original exports are never edited.</p>
-
-  <h2>PRISMA 2020 flow diagram</h2>
-  <p>Put every count into one file and the script fills the <strong>official Word template</strong> (v1 for databases only, v2 when other methods such as citation tracking were used).</p>
-  <img src="images/prisma-example.png" alt="Example of a PRISMA 2020 flow diagram filled from a numbers file">
-
-  <h2>What it does not do</h2>
-  <ul>
-    <li>It does not decide for you. An AI pre-check, if you use one, only orders the reading queue.</li>
-    <li>It does not extract data or assess risk of bias.</li>
-    <li>The interface is currently in Chinese.</li>
-  </ul>
+<p class="sub">开源 · 离线 · 免费 · 判定全部由人做出 · <a href="en/">English</a></p>
+<h1>literature-screening-workbench</h1>
+<p>一个离线的单文件<strong>双人文献筛选工作台</strong>，用于系统综述和 Meta 分析；并配齐 PRISMA 2020 的整套流程：注册指引、检索式、去重、引文追踪、一致性（Cohen's κ）和官方流程图。</p>
+<p>
+  <a class="btn" href="demo.html">打开演示复核台</a>
+  <a class="btn secondary" href="https://github.com/ChemistryBus/literature-screening-workbench">在 GitHub 上查看源码</a>
+</p>
+<div class="note"><strong>关于演示：</strong>里面的 120 条记录都是编造的。用 Chrome 或 Edge 打开，口令是 <code>demo</code>，选任意一位复核人。每个人的判定存在自己的浏览器里，所以你可以用两个不同的浏览器配置分别扮演两位复核人，再到台内的「一致性复核」页对比。</div>
+<img src="images/hero-zh.png" alt="总览：复核台截图与三处标注、三步流程、九个阶段">
+<h2>为什么做它</h2>
+<ul>
+  <li>PRISMA 2020 要求<strong>两位复核人独立筛选</strong>并报告一致性。</li>
+  <li>复核台是<strong>一个离线的 HTML 文件</strong>：什么都不上传，每个人的判定存在自己的浏览器里，导出 CSV 才离开本机。</li>
+  <li>编号不重排，每次注入都要对得上，流程图的数字算不上账就不出图。</li>
+</ul>
+<h2>截图上的三处标注</h2>
+<table>
+  <tr><th>1</th><td>阅读队列：重点复核（AI 初判为可能的记录）和常规核对；无论哪个队列，每条都要由人判定。</td></tr>
+  <tr><th>2</th><td>来源、作者、期刊、类型、关键词和摘要，可附中文参考译文。</td></tr>
+  <tr><th>3</th><td>判定面板：纳入 / 待定 / 排除，排除必须选理由代码，可以写备注。</td></tr>
+</table>
+<h2>PRISMA 2020 流程图</h2>
+<p>所有数字写进一个文件，脚本填进<strong>官方 Word 模板</strong>（只检索了数据库用 v1；用了引文追踪等其他方法用 v2）。</p>
+<img src="images/prisma-example.png" alt="用编造数字填出的 PRISMA 2020 官方模板">
+<h2>它不做什么</h2>
+<ul>
+  <li>不替你做决定。AI 初判（如果用）只用来排阅读顺序。</li>
+  <li>不做数据提取，不做偏倚风险评价。</li>
+</ul>
 </main>
 </body>
 </html>
