@@ -267,6 +267,7 @@ footer{position:sticky;bottom:0}
 .dg .vv.major b{color:var(--red)}
 .dg .vv.diffcode b{color:var(--amber)}
 .dg .r1t{color:#8a94a2;font-size:11px}
+#manualPage kbd{background:#eef2f7;border-color:#9db2c9;color:#1f3a5f}
 </style>
 </head>
 <body>
@@ -310,7 +311,7 @@ footer{position:sticky;bottom:0}
     <div class="sub">在线演示：数据为编造记录 · PROSPERO 未注册（演示）</div>
     <div class="wsteps">
       <div class="ws"><div class="n">1</div><div><b>选择您的姓名</b>（下方按钮）。每人使用各自的电脑/浏览器独立复核，判定互不可见——这是 PRISMA 双筛的盲法要求。</div></div>
-      <div class="ws"><div class="n">2</div><div><b>按队列复核全部 120 条</b>：先精读「重点复核 45 条」，再快速核对「常规核对 75 条」。读摘要 → 点右侧 <b>纳入 / 待定 / 排除</b>（排除必须勾选理由）。英文文献已附<b>中文参考译文</b>；点 <b>PubMed / DOI / Scholar</b> 链接可查全文核对。</div></div>
+      <div class="ws"><div class="n">2</div><div><b>按队列复核全部 120 条</b>：先精读「重点复核 45 条」，再快速核对「常规核对 75 条」。读摘要 → 点右侧 <b>纳入 / 待定 / 排除</b>（排除必须勾选理由）。附了<b>中文参考译文</b>的文献可对照阅读（机器翻译，判定以原文为准）；点 <b>PubMed / DOI / Scholar</b> 链接可查全文核对。</div></div>
       <div class="ws"><div class="n">3</div><div><b>判定实时自动保存</b>在本机浏览器；完成后点顶栏 <b>⬇ 导出我的复核结果</b>。</div></div>
     </div>
     <div class="deliver"><b>最终交付：</b>全部 120 条判定完成后导出 CSV 发给第一作者。两位复核人的结果将合并计算一致性（Cohen's κ，写入论文 Methods），分歧条目进入 R3 裁决，定案后进入全文筛选与数据提取阶段。</div>
@@ -451,9 +452,9 @@ footer{position:sticky;bottom:0}
       <h3>单条判定</h3>
       <ul>
         <li>右侧点 <b>纳入 / 待定 / 排除</b>；选「排除」必须勾选一个理由代码；备注框可随时补充（如"关键信息没写清，需要看全文"）。</li>
-        <li>英文文献自动附<b>中文参考译文</b>（机器翻译，仅供理解，判定以原文为准）。</li>
+        <li>附了<b>中文参考译文</b>的文献可对照阅读（机器翻译，仅供理解，判定以原文为准）。</li>
         <li>摘要右上角提供 <b>DOI 解析 / 百度学术 / PubMed / Google Scholar</b> 四个链接，可自行打开查找全文核对。</li>
-        <li>底部「🤖 AI 第一筛建议」默认折叠——<b>建议完成该条判定后再展开对照</b>，以保持独立判断。</li>
+        <li>右侧判定按钮下方的「🤖 AI 第一筛建议」是机器的初步意见，<b>仅供参考</b>：先自己读摘要做判断，再对照它；它不是筛选结论。</li>
         <li>快捷键：<kbd>1</kbd> 纳入 · <kbd>2</kbd> 待定 · <kbd>3</kbd> 排除 · <kbd>Q/W/E/R/T</kbd> 排除代码 · <kbd>←→</kbd> 切换 · <kbd>Enter</kbd> 保存下一条。</li>
         <li>鼠标与键盘可混用：鼠标点过判定键或勾选理由后，可直接继续按快捷键；在搜索框里按 <kbd>Enter</kbd> 退出搜索。判为"排除"但还没勾理由的记录<b>不算完成</b>——左侧列表标为"排除·缺理由"，导出前会提醒补齐。</li>
       </ul>
@@ -852,7 +853,7 @@ function statusOf(r){const d=S.dec[r.no];if(!d||!d.decision)return 'none';return
 /* 一条记录"已完成" = 有判定，且若为"排除"则必须带理由（PRISMA 要求每条排除都有原因） */
 function isDone(no){const d=S.dec[no];return !!(d&&d.decision&&(d.decision!=='排除'||d.code))}
 function countDone(){return DATA.filter(r=>isDone(r.no)).length}
-const DB_ORDER={"PubMed": 1, "WoS": 2, "CENTRAL": 3, "CINAHL": 4, "SPORTDiscus": 5, "CNKI": 6, "万方": 7, "维普": 8};
+const DB_ORDER={"PubMed": 1, "WoS": 2, "CENTRAL": 3, "CINAHL": 4, "SPORTDiscus": 5, "CNKI": 6, "万方": 7, "维普": 8};const AI_PRECHECK=true;;
 function updateStats(){
   const n=DATA.length;
   const done=countDone();
@@ -924,7 +925,7 @@ function renderCur(){
   if(realTr)$('transText').textContent=cleanText(tr).replace(/\s*\n+\s*/g,' ');
   // R1 常开展示
   const r1map={'候选':'纳入候选','疑似':'待定(疑似)','排除':'排除'};
-  $('r1foldBody').innerHTML='<b>AI 初判：</b>'+(r1map[r.r1]||r.r1)+(r.r1==='排除'&&r.r1code?'（'+r.r1code+'）':'')+'<br><b>依据：</b>'+esc(r.r1reason||'（无）');
+  $('r1foldBody').innerHTML='<b>AI 初判：</b>'+(AI_PRECHECK?((r1map[r.r1]||r.r1)+(r.r1==='排除'&&r.r1code?'（'+r.r1code+'）':'')+'<br><b>依据：</b>'+esc(r.r1reason||'（无）')):'未做（这台没有做 AI 初判，每条记录都请你自己判断）');
   $('absWrap').scrollTop=0;
   refreshPanel();   // 切换记录后按当前记录的已存判定重绘判定面板（v1.10 修残留）
   // 来源行：作者 · 期刊 · DOI · PMID；注册记录（未发表）标红并给注册库链接
