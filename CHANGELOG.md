@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 - `tests/e2e_demo.mjs compare` removes its temporary browser profile when it finishes.
+- The interaction regression waits for the page to be ready before unlocking after a reload; under load its fixed 1.6 s wait made five persistence checks fail although no data was lost.
+- The header's progress text no longer runs under the right-hand buttons when the bench name, a reviewer name and the progress text are all long; the progress block moves to a second line instead (found in the Codex test at 1440 px).
 - `e2e_demo.mjs judge` put its temporary browser profile in the current directory instead of next to the CSV it writes.
 - The key hints in the footer and the manual are generated from the configured exclusion codes (they used to show five keys even when fewer codes exist).
 - The interaction regression labels and the independent recomputation's negative fixtures use the reviewers and codes of the bench under test; the "duplicate ID" case is now rejected for being a duplicate.

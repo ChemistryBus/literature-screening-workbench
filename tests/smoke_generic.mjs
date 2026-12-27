@@ -79,6 +79,10 @@ try {
   const kb = await ev(`(()=>{const k=document.querySelector('#mp-ops kbd'); if(!k) return null; const c=getComputedStyle(k); return {fg:c.color, bg:c.backgroundColor}})()`);
   const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return m.slice(0,3).reduce((x, v) => x + v, 0) + (m[3] === undefined ? 0 : 0); };
   rec('操作手册里的按键帽看得见（字色与底色差别足够）', kb && (Math.abs(lum(kb.fg) - lum(kb.bg.replace(/rgba\(\s*255,\s*255,\s*255,\s*0?\.15\)/, 'rgb(255,255,255)'))) > 150), JSON.stringify(kb));
+  // 顶栏：台名 / 复核人名字长、进度文字也长时，进度文字不能压到右侧按钮上（实测于 Codex 测试：1440 宽时"另有 1 条排除缺理由"压住「判定指引」）
+  // 冒烟是直接调 setWho 进台的，顶栏没显示；这里临时显示顶栏来量，量完恢复
+  const hdr = await ev(`(()=>{const tb=document.getElementById('topbar'), t=tb.querySelector('.pt'), o=tb.querySelector('.ops'); if(!t||!o) return {missing:true}; const d=tb.style.display; tb.style.display='flex'; const keep=t.textContent; t.textContent='已判 0 / 621（0%） · 另有 12 条排除缺理由'; const a=t.getBoundingClientRect(), b=o.getBoundingClientRect(); const r={overlap:Math.round(a.bottom)>Math.round(b.top)&&Math.round(a.right)>Math.round(b.left), right:Math.round(a.right), ops:Math.round(b.left)}; t.textContent=keep; tb.style.display=d; return r})()`);
+  rec('顶栏进度文字不压到右侧按钮', !!hdr && !hdr.missing && hdr.overlap === false, JSON.stringify(hdr));
   const opsTxt = await ev(`document.getElementById('mp-ops').textContent`);
   rec('操作手册没有"默认折叠"这类与实际不符的说明，并写明 AI 建议仅供参考', !/默认折叠/.test(opsTxt) && /仅供参考/.test(opsTxt));
   const nTag = await ev(`[...document.querySelectorAll('.r1tag')].filter(e=>e.textContent.trim()).length`);

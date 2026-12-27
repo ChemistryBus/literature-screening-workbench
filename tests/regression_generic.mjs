@@ -112,7 +112,16 @@ try {
   if (!ready) throw new Error('浏览器页面未能就绪');
   // 这套交互回归会固定取第 7 条、取最后 4 条、用 4 对判定验证 κ 的已知答案，池子太小没有意义：小池子只跑 smoke_generic
   if ((await ev(`DATA.length`)) < 30) throw new Error('__SMALL_POOL__');
-  const unlock = async () => { await click('#gatePass'); await typeText(PW); await press('Enter'); await sleep(700); };
+  // 解锁：先等页面就绪（刷新后机器负载高时要两三秒），输完口令再核对密码门确实关了；没关就重试，最多 3 次
+  const pageReady = async () => { for (let i = 0; i < 60; i++) { if (await ev(`typeof S!=='undefined' && !!document.getElementById('gatePass')`)) return true; await sleep(250); } return false; };
+  const unlock = async () => {
+    for (let i = 0; i < 3; i++) {
+      if (!(await pageReady())) { await sleep(1000); continue; }
+      await ev(`document.getElementById('gatePass').value=''`); await click('#gatePass'); await typeText(PW); await press('Enter');
+      for (let j = 0; j < 20; j++) { await sleep(250); if (await ev(`getComputedStyle(document.getElementById('gate')).display==='none'`)) { await sleep(350); return true; } }
+    }
+    return false;
+  };
   const ensureIdentity = async () => {
     if (await ev(`getComputedStyle(document.getElementById('welcome')).display!=='none'`)) { await click('#welcome .wbtn'); await sleep(350); }
   };
@@ -231,9 +240,9 @@ try {
   // ───────────────────────── F 刷新后的持久化
   await section('F 刷新页面后的持久化', async () => {
     const before = await judgedKeys(); const curBefore = (await st()).no;
-    await send('Page.reload', { ignoreCache: true }); await sleep(1600);
+    await send('Page.reload', { ignoreCache: true }); await sleep(1600); await pageReady();
     rec('F1 刷新后密码门重新生效', await ev(`getComputedStyle(document.getElementById('gate')).display!=='none'`));
-    await unlock(); await sleep(500);
+    rec('F0 刷新后能重新解锁', await unlock());
     const who = await ev(`S.who`);
     rec('F2 刷新解锁后自动恢复上次身份', who === A_, '身份=' + JSON.stringify(who));
     await ensureIdentity();

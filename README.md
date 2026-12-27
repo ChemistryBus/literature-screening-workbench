@@ -86,7 +86,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 | 引文追踪 | `scripts/fetch_citations.py` | 向后查参考文献、向前查引用；补摘要；原始返回全部存档 |
 | 合并与一致性 | `scripts/merge_generic.py` | 校验两份 CSV，算 Cohen's kappa，出合并表与分歧清单 |
 | 流程图填数 | `scripts/fill_prisma.py` | 在**官方 PRISMA 2020 Word 模板**（v1、v2）里填数，数字对不上就中止 |
-| 测试 | `tests/` | 冒烟（24 项，引文追踪 28 项）、交互回归、双人全流程 38 项、独立重算 57 项 |
+| 测试 | `tests/` | 冒烟（25 项，引文追踪 29 项）、交互回归、双人全流程 38 项、独立重算 57 项 |
 | 分阶段说明 | `docs/stages/` | 九个阶段各一份，写给第一次做综述的人 |
 
 ## 设计上的几条原则
@@ -119,6 +119,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">未测试（技能目录 <code>~/.claude/skills/</code>）</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">已实测（技能目录 <code>~/.minimax/skills/</code>）：新对话里自行安装、建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">已实测（技能目录 <code>~/.gemini/config/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
+    <tr><td width="260" align="left">Codex</td><td width="700" align="left">已实测（技能目录 <code>~/.codex/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">未测试（技能目录 <code>~/.codex/skills/</code>）</td></tr>
   </tbody>
 </table>

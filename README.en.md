@@ -86,7 +86,7 @@ The record table format is described in [`docs/record_format.md`](docs/record_fo
 | Citation tracking | `scripts/fetch_citations.py` | Backward references and forward citations; fills in missing abstracts; archives every raw response |
 | Merge and agreement | `scripts/merge_generic.py` | Validates both CSVs, computes Cohen's kappa, writes the merged table and the disagreement list |
 | PRISMA filler | `scripts/fill_prisma.py` | Fills the **official PRISMA 2020 Word templates** (v1 and v2); aborts unless every number reconciles |
-| Tests | `tests/` | Smoke (24 checks, 28 with citation tracking), interaction regression, two-reviewer end-to-end (38), independent recomputation (57) |
+| Tests | `tests/` | Smoke (25 checks, 29 with citation tracking), interaction regression, two-reviewer end-to-end (38), independent recomputation (57) |
 | Stage guides | `docs/stages/` | Nine short guides, one per stage, written for first-time reviewers |
 
 ## Design rules
@@ -119,6 +119,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Not tested (skills directory <code>~/.claude/skills/</code>)</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">Tested (skills directory <code>~/.minimax/skills/</code>): a fresh session installed the skill, built a workbench and passed every suite</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">Tested (skills directory <code>~/.gemini/config/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
+    <tr><td width="260" align="left">Codex</td><td width="700" align="left">Tested (skills directory <code>~/.codex/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">Not tested (skills directory <code>~/.codex/skills/</code>)</td></tr>
   </tbody>
 </table>

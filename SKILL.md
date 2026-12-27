@@ -53,10 +53,14 @@ python3 -I scripts/fetch_citations.py --seeds seeds.txt --out-dir ct_run --max-f
 # 6 建台 + 测试（测试参数由 make_test_config.py 从 config 和记录表算出）
 python3 -I scripts/build_workbench.py --config config.json --records records.csv --out 复核台.html
 python3 -I tests/make_test_config.py --config config.json --records records.csv --out test.json
-node tests/smoke_generic.mjs 复核台.html test.json                 # 普通 24 项 / 引文追踪 28 项
+node tests/smoke_generic.mjs 复核台.html test.json                 # 普通 25 项 / 引文追踪 29 项
 node tests/regression_generic.mjs 复核台.html test.json           # 交互回归（记录 ≥ 30 条才有意义）
 node tests/e2e_full_generic.mjs 复核台.html /tmp/e2e test.json     # 双人全流程 38 项
+node tests/e2e_demo.mjs judge 复核台.html test.json A /tmp/d/A.csv   # 双人演示：甲判完并导出
+node tests/e2e_demo.mjs judge 复核台.html test.json B /tmp/d/B.csv   # 乙判完并导出（A/B 的 CSV 路径放在同一目录）
+node tests/e2e_demo.mjs compare 复核台.html test.json /tmp/d/A.csv /tmp/d   # 乙导入甲的 CSV，页面给出 κ
 python3 -I tests/xcheck_generic.py /tmp/e2e/run_<e2e 刚生成的目录名> --merge scripts/merge_generic.py   # 独立重算 57 项
+# 测试脚本的临时浏览器配置写在系统临时目录（可用环境变量 TMPDIR 改到别处）；测试输出目录请指到项目之外
 
 # 7/8 合并（--prefix、--codes 与 config 一致）
 python3 -I scripts/merge_generic.py 甲.csv 乙.csv --out out/ --prefix EXA --codes E1,E2,E3,E4,E6

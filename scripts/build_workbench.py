@@ -192,6 +192,8 @@ def main():
     if cfg.get('codes_html'):   # 可选：排除码单选整块原样使用（保真重建已有复核台时）
         radios = read_side('codes_html')
     t = sub(t, '<!--DRB:CODES-->\n<!--DRB:CODES_END-->', radios, 1, 'codes')
+    # 顶栏：台名或复核人名字较长时，进度文字（不换行）会压到右侧按钮上；让进度块按内容宽度占位，放不下时整块换到第二行（顶栏本身可换行）
+    t = sub(t, 'header .prog{flex:1;min-width:170px;', 'header .prog{flex:1;min-width:max-content;', 1, 'header-prog')
     # 键盘选排除码：按配置里的顺序对应上排字母键 q w e r t y u i o p（原壳子写死 E1/E2/E3/E4/E6，自定排除码时按键无反应）
     KEYK = 'qwertyuiop'
     if len(code_ids) > len(KEYK):
