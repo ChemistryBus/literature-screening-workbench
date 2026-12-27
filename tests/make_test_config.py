@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--config', required=True)
     ap.add_argument('--records', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--removed-ids', default='', help='筛选前已移出、不应出现在池内的编号（逗号分隔），可选；填了回归测试才会跑 N17')
     a = ap.parse_args()
     cfg = json.load(open(a.config, encoding='utf-8'))
     rows = list(csv.DictReader(open(a.records, encoding='utf-8-sig')))
@@ -65,7 +66,7 @@ def main():
         'd1': next((n for n, r in zip(nos, rows) if g(r, 'r1') in R1_MAJOR), nos[0]),   # 默认队列（重点复核）里的一条，用于搜索框精确查找
         'nav': [nos[-1], nos[min(2, len(nos) - 1)]],
         'ids': [['#' + dig(nos[0], P), nos[0]], [nos[0], nos[0]], [dig(nos[0], P), nos[0]], [P.lower() + dig(nos[0], P), nos[0]]],
-        'registry': [],
+        'registry': [x.strip() for x in a.removed_ids.split(',') if x.strip()],
     }
     full = [n for n, r in zip(nos, rows) if all(g(r, k) for k in ('authors', 'journal', 'doctype', 'keywords'))]
     if full:
