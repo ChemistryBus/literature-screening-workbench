@@ -22,3 +22,13 @@ repository-code: https://github.com/ChemistryBus/literature-screening-workbench
 license: MIT
 version: 1.0.1
 date-released: "2026-12-27"
+preferred-citation:
+  type: software
+  title: literature-screening-workbench
+  authors:
+    - alias: ChemistryBus
+  version: 1.0.1
+  year: 2026
+  doi: 10.5281/zenodo.25679251
+  repository-code: https://github.com/ChemistryBus/literature-screening-workbench
+  notes: Offline dual-reviewer screening workbench for systematic reviews, with the PRISMA 2020 workflow as an agent skill. The concept DOI for all versions is 10.5281/zenodo.25679250.
