@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 - `tests/e2e_demo.mjs compare` removes its temporary browser profile when it finishes.
+- `e2e_demo.mjs judge` put its temporary browser profile in the current directory instead of next to the CSV it writes.
+- The key hints in the footer and the manual are generated from the configured exclusion codes (they used to show five keys even when fewer codes exist).
+- The interaction regression labels and the independent recomputation's negative fixtures use the reviewers and codes of the bench under test; the "duplicate ID" case is now rejected for being a duplicate.
 - Documentation: smoke test counts (24, 28 with citation tracking), the output directory placeholder, and a note on what a record table without an `r1` column looks like on the workbench.
 
 ## [1.0.0] - 2026-12-26

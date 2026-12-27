@@ -198,6 +198,9 @@ def main():
         die('排除码超过 %d 个，键盘快捷键不够用' % len(KEYK))
     keymap = ','.join("%s:'%s'" % (k, c) for k, c in zip(KEYK, code_ids))
     t = sub(t, "const map={q:'E1',w:'E2',e:'E3',r:'E4',t:'E6'};", "const map={%s};" % keymap, 1, 'keymap')
+    kb = ''.join('<kbd>%s</kbd>' % k.upper() for k, b in zip(KEYK, code_ids))
+    t = sub(t, '<span class="kg"><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd>排除代码</span>', '<span class="kg">' + kb + '排除代码</span>', 1, 'footer-keys')
+    t = sub(t, '<kbd>Q/W/E/R/T</kbd> 排除代码', '<kbd>%s</kbd> 排除代码' % '/'.join(k.upper() for k, b in zip(KEYK, code_ids)), 1, 'manual-keys')
 
     if hint:
         t = sub(t, '<!--DRB:HINT-->\n<!--DRB:HINT_END-->', hint, 1, 'hint')

@@ -218,11 +218,12 @@ def main():
         raw = open(e['Z_sent2'], encoding='utf-8-sig').read()
         hdr = raw.split('\n')[0]
         body = [r for r in csv.reader(raw.splitlines(True))][1:]
+        HB = '"' + B_ + '"'   # 负向用例里的第二位复核人（名字取自本台配置）
         cases = {
             '同一人两个文件': open(e['W_sent'], encoding='utf-8-sig').read(),
-            '判定值非法': hdr + '\n' + '"%s001","纳入()","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n',
-            '序号重复': hdr + '\n' + '"%s001","纳入","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n' + '"%s001","排除","E1","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n',
-            '排除代码非法': hdr + '\n' + '"%s001","排除","E9","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n',
+            '判定值非法': hdr + '\n' + ('"%s001","纳入()","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n',
+            '序号重复': hdr + '\n' + ('"%s001","纳入","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n' + ('"%s001","排除","%s","",' + HB + ',"x","t"') % (PREFIX, CODES[0]) + ", '', '', '', ''" + '\n',
+            '排除代码非法': hdr + '\n' + ('"%s001","排除","E9","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n',
             '缺少 my_decision 列': raw.replace('my_decision', 'decision', 1),
         }
         for name, txt_in in cases.items():
@@ -232,8 +233,8 @@ def main():
             code, log = run_merge(a.merge, e['W_sent'], f, o, boots=200)
             check('拦截：%s' % name, code == 2 and not (os.path.exists(o) and os.listdir(o)), (code, log.strip().splitlines()[-1][:120] if log.strip() else ''))
         # 警告但不拦截：排除缺代码
-            open(f, 'w', encoding='utf-8').write(hdr + '\n' + '"%s001","排除","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n' + '"%s002","纳入","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n')
-            open(f, 'w', encoding='utf-8').write(hdr + '\n' + '"%s001","排除","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n' + '"%s002","纳入","","","复核人乙","x","t"' % PREFIX + ", '', '', '', ''" + '\n')
+            open(f, 'w', encoding='utf-8').write(hdr + '\n' + ('"%s001","排除","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n' + ('"%s002","纳入","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n')
+            open(f, 'w', encoding='utf-8').write(hdr + '\n' + ('"%s001","排除","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n' + ('"%s002","纳入","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n')
         o = os.path.join(neg, 'out_排除缺代码')
         code, log = run_merge(a.merge, e['W_sent'], f, o, boots=200)
         check('警告：排除缺代码 → 仍合并但给出提示', code == 0 and '未填排除代码' in log, log.strip().splitlines()[:2])

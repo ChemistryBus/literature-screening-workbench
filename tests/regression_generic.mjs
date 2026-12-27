@@ -160,7 +160,7 @@ try {
     await calm(); X = await ev(`currentList()[Math.min(4, currentList().length-1)].no`); await ev(`jumpTo(${JSON.stringify(X)})`);
     await click('#b-排除'); await click(`input[name="ec"][value="${C2}"]`);
     const s = await st();
-    rec('C1 鼠标点"排除"+E2 → 代码=E2', s.decision === '排除' && s.code === C2);
+    rec(`C1 鼠标点"排除"+${C2} → 代码=${C2}`, s.decision === '排除' && s.code === C2);
     await shot('1_review_exclude_E2.png');
     const sv = await ev(`(()=>{const b=document.getElementById('saveBtn').getBoundingClientRect(), p=document.getElementById('right').getBoundingClientRect(); return {top:Math.round(b.top), bottom:Math.round(b.bottom), panelBottom:Math.round(p.bottom), visible:b.height>0&&b.top>=p.top&&b.bottom<=p.bottom+1}})()`);
     rec('C5 勾选排除理由后，"保存并下一条"按钮仍在可视区内（无需滚动）', sv.visible, JSON.stringify(sv));
@@ -209,7 +209,7 @@ try {
     await calm();
     await ev(`jumpTo(currentList()[Math.min(6, currentList().length-2)].no)`); K1 = (await st()).no;
     await press(3); await press('w'); await press('Enter'); await sleep(350); K2 = (await st()).no;
-    rec('E1 3 → w → Enter：排除[E2] 已存并跳下一条', (await decOf(K1)) === '排除[' + C2 + ']' && K2 !== K1);
+    rec(`E1 3 → w → Enter：排除[${C2}] 已存并跳下一条`, (await decOf(K1)) === '排除[' + C2 + ']' && K2 !== K1);
     await press(2); await press('Enter'); await sleep(350);
     const K3 = (await st()).no;
     rec('E2 2 → Enter：待定已存并跳下一条', (await decOf(K2)) === '待定' && K3 !== K2);
@@ -219,7 +219,7 @@ try {
     await press(3); await press('Enter'); await sleep(250);
     rec('E4 排除但未勾理由时按 Enter：拦截', (await st()).no === U);
     rec('E5 【校验】"排除但未勾理由"不计入已判，列表标为"排除·缺理由"', await ev(`typeof isDone==='function' && !isDone(${JSON.stringify(U)}) && document.querySelector('#reclist .rl.cur').textContent.includes('排除·缺理由')`));
-    await press('q'); rec('E6 q 键选中 E1', (await st()).code === C1);
+    await press('q'); rec(`E6 q 键选中 ${C1}`, (await st()).code === C1);
     await ev(`delete S.dec[${JSON.stringify(U)}]; persist(false)`);
     const P1 = (await st()).no; await press('ArrowLeft'); await sleep(250); const P2 = (await st()).no;
     await press('ArrowRight'); await sleep(250); const P3 = (await st()).no;
@@ -488,12 +488,12 @@ try {
     await press('Enter'); await sleep(500);          // 保存并跳到下一条未完成
     const after = await st();
     const panel = await ev(`(()=>{const on=[...document.querySelectorAll('.dbtn.on')].map(b=>b.id); return {on, exc:getComputedStyle(document.getElementById('excBox')).display, checked:[...document.querySelectorAll('.er input:checked')].map(r=>r.value), reason:document.getElementById('reason').value}})()`);
-    rec('N14 判完"排除+E2"跳到下一条后，判定面板已清空（不残留上一篇状态）',
+    rec(`N14 判完"排除+${C2}"跳到下一条后，判定面板已清空（不残留上一篇状态）`,
       before.no !== after.no && panel.on.length === 0 && panel.exc === 'none' && panel.checked.length === 0 && panel.reason === '',
       JSON.stringify({ 从: before.no, 到: after.no, ...panel }));
     await ev(`jumpTo(${JSON.stringify(before.no)})`); await sleep(350);   // 显式跳回刚判的那条
     const backPanel = await ev(`(()=>({no:curRec().no, on:[...document.querySelectorAll('.dbtn.on')].map(b=>b.id), exc:getComputedStyle(document.getElementById('excBox')).display, checked:[...document.querySelectorAll('.er input:checked')].map(r=>r.value)}))()`);
-    rec('N15 回看已判"排除+E2"的记录时，面板正确显示其判定', backPanel.no === before.no && backPanel.on.includes('b-排除') && backPanel.exc === 'block' && backPanel.checked.includes(C2),
+    rec(`N15 回看已判"排除+${C2}"的记录时，面板正确显示其判定', backPanel.no === before.no && backPanel.on.includes('b-排除') && backPanel.exc === 'block' && backPanel.checked.includes(C2)`,
       JSON.stringify(backPanel));
     if(!needProbe('first'))return skip('N16 信息矩阵', '未提供 probe.first');
     // 信息矩阵的行 = 这条记录有内容的字段（来源库 / 追踪来源 / 题录 / 作者 / 期刊 / 类型 / 关键词），缺的字段不占行
