@@ -91,7 +91,7 @@ The record table format is described in [`docs/record_format.md`](docs/record_fo
 |---|---|---|
 | 1 Topic | Choose the direction, judge feasibility | A novelty check, and your idea written as one PICO question |
 | 2 Register | Submit on PROSPERO | Registration guidance and a worksheet of what to have ready |
-| 3 Search | Run the search in each database and export | Search strings built from your PICO; PubMed can be searched by script, with a log |
+| 3 Search | Run the search in each database under your own account and export | Search strings in each database's syntax, built from your PICO. PubMed is a free API, so a script can search it and keep a log. Subscription databases (Web of Science, Embase, CENTRAL, CNKI and others) are never searched for you: you run and export them under your account, and the skill takes the export files |
 | 4 Deduplicate | Check the result | Every export mapped onto one standard record table; four deduplication layers, each removal audited; every record checked against Crossref |
 | 5 Citation tracking (optional) | Name a few seed papers | Backward references and forward citations, abstracts filled in, every raw response archived |
 | 6 Build the workbench | Prepare the record table and three short topic texts | One offline workbench, smoke-tested before it reaches you |
@@ -119,8 +119,8 @@ This is what the diagram looks like: a set of fabricated counts filled into the 
 | Skill entry | `SKILL.md` | Roadmap, ground rules and command reference for an AI assistant |
 | Shell template | `shell/workbench_shell_v1.19_clean.html` | The mature single-file workbench with records stripped and topic slots tokenized |
 | Build script | `scripts/build_workbench.py` | config + records → your workbench; every replacement must match or the build aborts |
-| PubMed search | `scripts/search_pubmed.py` | Runs a search string on PubMed and writes the standard record table plus a search log |
-| Export conversion | `scripts/convert_exports.py`, `scripts/convert_ris.py` | Maps database exports (column map or RIS format) onto the standard record table |
+| PubMed search (the only database searched directly) | `scripts/search_pubmed.py` | PubMed is a free API, so a script can run the search string and write the standard record table plus a search log |
+| Export conversion | `scripts/convert_exports.py`, `scripts/convert_ris.py` | Maps the export files of subscription databases (Web of Science, Embase, CENTRAL, CNKI, Wanfang, VIP and others) onto the standard record table: RIS has a ready converter, other formats use a column map |
 | Deduplication | `scripts/dedup_records.py` | Four layers (DOI, PMID, compact title, title similarity) with a per-removal audit |
 | Record audit | `scripts/audit_records.py` | Compares every record with Crossref and lists suspicious titles, years and DOIs |
 | Citation tracking | `scripts/fetch_citations.py` | Backward references and forward citations; fills in missing abstracts; archives every raw response |

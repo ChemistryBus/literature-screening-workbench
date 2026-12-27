@@ -91,7 +91,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 |---|---|---|
 | 1 选题 | 定研究方向，判断可行性 | 查新，把想法写成一句 PICO 研究问题 |
 | 2 注册 | 在 PROSPERO 上提交 | 注册指引和一张填写工作表，列出必须准备的项 |
-| 3 检索 | 在各数据库执行检索并导出 | 按你的 PICO 写检索式；PubMed 可直接用脚本检索并留日志 |
+| 3 检索 | 用自己的账号在各数据库执行检索并导出 | 按你的 PICO 写出各库语法的检索式；PubMed 是免费接口，可以用脚本直接检索并留日志。需要订阅的数据库（Web of Science、Embase、CENTRAL、CNKI 等）不代检索：你在自己的账号里执行、导出，skill 接住导出文件 |
 | 4 去重 | 检查去重结果 | 把各库导出对成标准记录表；四层去重，每移除一条留审计；逐条和 Crossref 核对题录 |
 | 5 引文追踪（可选） | 给出几篇种子文献 | 向后查参考文献、向前查引用，补摘要，原始返回全部存档 |
 | 6 建复核台 | 准备好记录表和三份题目文案 | 建出一个离线复核台，跑完冒烟测试再交给你 |
@@ -119,8 +119,8 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 | 技能入口 | `SKILL.md` | 给 AI 助手看的路线图、红线和命令速查 |
 | 壳子模板 | `shell/workbench_shell_v1.19_clean.html` | 成熟的单文件复核台，记录清空、题目位留空 |
 | 建台脚本 | `scripts/build_workbench.py` | config + 记录表 → 你的复核台；每处替换必须对得上，否则中止 |
-| PubMed 检索 | `scripts/search_pubmed.py` | 在 PubMed 执行检索式，直接生成标准记录表和检索记录 |
-| 导出转换 | `scripts/convert_exports.py`、`scripts/convert_ris.py` | 把各库导出（列名映射或 RIS 格式）对到标准记录表 |
+| PubMed 检索（唯一能直接检索的库） | `scripts/search_pubmed.py` | PubMed 是免费接口，可以用脚本执行检索式，直接生成标准记录表和检索记录 |
+| 导出转换 | `scripts/convert_exports.py`、`scripts/convert_ris.py` | 把订阅数据库（Web of Science、Embase、CENTRAL、CNKI、万方、维普等）的导出文件对到标准记录表：RIS 格式有现成转换，其他格式按列名映射 |
 | 去重 | `scripts/dedup_records.py` | 四层规则（DOI、PMID、紧凑标题、题名相似度），每移除一条留审计 |
 | 题录核对 | `scripts/audit_records.py` | 逐条和 Crossref 比对，列出可疑的题名、年份、DOI |
 | 引文追踪 | `scripts/fetch_citations.py` | 向后查参考文献、向前查引用；补摘要；原始返回全部存档 |
