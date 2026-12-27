@@ -4,10 +4,10 @@
 
 <p align="center"><strong>系统综述的双人文献筛选工作台</strong></p>
 <p align="center">两位复核人各在自己的电脑上筛同一批文献，互不可见；导出后由脚本算一致性、列分歧。</p>
-<p align="center"><strong>v1.0.0 — Offline Dual-Reviewer Screening Workbench with the PRISMA 2020 Workflow</strong></p>
+<p align="center"><strong>v1.0.1 — Offline Dual-Reviewer Screening Workbench with the PRISMA 2020 Workflow</strong></p>
 
 <p align="center">
-  <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
+  <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
   <a href="https://chemistrybus.github.io/literature-screening-workbench/"><img src="https://img.shields.io/badge/在线演示-demo-1f3a5f?style=flat-square" alt="在线演示"></a>
@@ -117,6 +117,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">已实测：新对话里只凭技能目录和一份记录表，从零建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">已实测（技能目录 <code>~/.claude/skills/</code>，接入的是 DeepSeek 模型）：新对话里自行安装，用自定的复核人姓名、排除码和很长的台名建台并通过全部测试</td></tr>
+    <tr><td width="260" align="left">DSH（DeepSeek Harness）</td><td width="700" align="left">已实测（技能目录 <code>~/.dsh/skills/</code>；当时直连 GitHub 超时，改从本机副本克隆）：新对话里用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">已实测（技能目录 <code>~/.minimax/skills/</code>）：新对话里自行安装、建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">已实测（技能目录 <code>~/.gemini/config/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">已实测（技能目录 <code>~/.codex/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
@@ -134,6 +135,7 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 ## 验证情况
 
 - 三种示例复核台（数据库检索、全文、引文追踪）冒烟全过；120 条编造池通过交互回归、双人全流程和独立重算。
+- 在六个 agent harness 上做了安装实测（ZCode、MiniMax Code、Antigravity、Codex、Claude Code 接 DeepSeek 模型、DSH）：每个都是新对话里只凭技能目录和一份编造记录表完成安装和建台。
 - 一个已完成的真实综述（数据库检索 621 条、引文追踪 753 条，编号有空号）在仓库之外隔离重建：与原件逐字段一致（修正建台脚本后重比，差异 0），全部测试通过，用两位复核人真实导出的 CSV 重算的 κ 与原报告一致。
 - 用真实接口跑通了整条链路：PubMed 两条检索式（155 条）→ 去重（145 条）→ 建台 → 全部测试；真实引文追踪（203 条）→ 建台 → 全部测试。
 - 流程图填数在官方 v1、v2 模板上各跑一份，渲染为一页，在 Microsoft Word 里能正常打开；四类错误输入都被拦下，不产出文件。

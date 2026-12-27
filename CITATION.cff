@@ -14,5 +14,5 @@ identifiers:
     value: https://chemistrybus.github.io/literature-screening-workbench/
 repository-code: https://github.com/ChemistryBus/literature-screening-workbench
 license: MIT
-version: 1.0.0
-date-released: "2026-12-26"
+version: 1.0.1
+date-released: "2026-12-27"

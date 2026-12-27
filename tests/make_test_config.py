@@ -107,6 +107,7 @@ def main():
         'ai_precheck': any(g(r, 'r1') for r in rows),   # 记录表里有没有 AI 初判
         'probe': probe, 'topic_expect': topic_expect,
     }
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)   # 输出目录不存在就建
     json.dump(out, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('测试配置已生成：%s（记录 %d 条，最大编号 %s，空号 %d 个，重点复核 %d 条）' % (a.out, len(rows), nos[-1], len(out['removed_ids']), major))
 

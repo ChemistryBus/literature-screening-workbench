@@ -177,7 +177,17 @@ class Client {
   close() { try { this.ws && this.ws.close(); } catch (_) {} try { this.proc.kill('SIGKILL'); } catch (_) {} }
 }
 
-const unlock = async (c) => { await c.click('#gatePass'); await c.typeText(PW); await c.press('Enter'); await sleep(800); };
+// 解锁：输完口令后等密码门确实关上、上次身份确实恢复（机器负载高时要两三秒）；没解开就重试，最多 3 次
+const unlock = async (c) => {
+  for (let i = 0; i < 3; i++) {
+    await c.ev(`document.getElementById('gatePass').value=''`); await c.click('#gatePass'); await c.typeText(PW); await c.press('Enter');
+    for (let j = 0; j < 24; j++) {
+      await sleep(250);
+      try { if (await c.ev(`getComputedStyle(document.getElementById('gate')).display==='none'`)) { await sleep(600); return true; } } catch (e) { }
+    }
+  }
+  return false;
+};
 const inject = (c, planObj, limit) => c.ev(`(()=>{const plan=${JSON.stringify(planObj)}; const keys=Object.keys(plan).slice(0,${limit}); S.dec={};
   for(const k of keys){const p=plan[k]; const d={decision:p.d}; if(p.c)d.code=p.c; d.reason=p.r; d.reviewer=S.who; d.ts=1700000000000; S.dec[k]=d;}
   persist(false); updateStats(); renderList(); renderCur(); return countDone()})()`);
@@ -348,4 +358,4 @@ out.pass = out.checks.filter(c => c.ok).length; out.fail = out.checks.filter(c =
 fs.writeFileSync(path.join(outDir, 'e2e_summary.json'), JSON.stringify(out, null, 2));
 console.log(`\n合计：${out.pass}/${out.checks.length} 项通过` + (out.fail.length ? '；未通过：' + out.fail.join('；') : ''));
 console.log('输出目录: ' + outDir);
-process.exit(0);
+process.exit(out.fatal || out.fail.length ? 1 : 0);   // 有未通过项或中断 → 退出码 1（原来恒为 0，只看退出码会漏掉失败）

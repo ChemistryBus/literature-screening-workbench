@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-27
+
+Installation tested on six agent harnesses with fabricated data — ZCode, MiniMax Code, Antigravity, Codex, Claude Code (on a DeepSeek model) and DSH — each in a fresh session from the skill directory alone. The fixes below come from those tests. Skills directories: `~/.zcode/skills/`, `~/.minimax/skills/`, `~/.gemini/config/skills/`, `~/.codex/skills/`, `~/.claude/skills/`, `~/.dsh/skills/`.
 
 ### Fixed
 - Keyboard shortcuts for exclusion codes now follow the configured code list in order (`q w e r t y u i o p`). The shell mapped them to hard-coded IDs, so on a workbench with its own codes (for example the full-text stage) the keys did nothing.
@@ -14,6 +16,9 @@ All notable changes to this project are documented here. The format follows [Kee
 - `e2e_full_generic.mjs` no longer reports a failure when the two exports of the second reviewer fall in different minutes (the file names carry the time to the minute).
 - The smoke test picks the exclusion code by its ID; the independent recomputation uses an invalid code that the bench does not define; `make_test_config.py --removed-ids` lets the removed-ID check run.
 - `docs/topics_to_replace.md` lists the fixed patches the build script applies to the template, and SKILL.md describes them accurately.
+- `e2e_full_generic.mjs` and the interaction regression wait after a reload until the page is ready and the previous reviewer is restored before continuing; under load their fixed waits made persistence checks fail although no data was lost.
+- `e2e_full_generic.mjs` always exited with code 0, even when checks failed; it now exits 1. The test scripts create missing output directories.
+- SKILL.md mentions `SHOT_DIR` for regression screenshots and that check counts vary with the record table.
 - The interaction regression waits for the page to be ready before unlocking after a reload; under load its fixed 1.6 s wait made five persistence checks fail although no data was lost.
 - The header's progress text no longer runs under the right-hand buttons when the bench name, a reviewer name and the progress text are all long; the progress block moves to a second line instead (found in the Codex test at 1440 px).
 - `e2e_demo.mjs judge` put its temporary browser profile in the current directory instead of next to the CSV it writes.

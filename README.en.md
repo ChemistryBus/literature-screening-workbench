@@ -4,10 +4,10 @@
 
 <p align="center"><strong>An offline workbench for dual-reviewer literature screening in systematic reviews</strong></p>
 <p align="center">Two reviewers screen the same records on their own computers, blind to each other; a script then measures their agreement and lists the disagreements.</p>
-<p align="center"><strong>v1.0.0 — Offline Dual-Reviewer Screening Workbench with the PRISMA 2020 Workflow</strong></p>
+<p align="center"><strong>v1.0.1 — Offline Dual-Reviewer Screening Workbench with the PRISMA 2020 Workflow</strong></p>
 
 <p align="center">
-  <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
+  <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
   <a href="https://chemistrybus.github.io/literature-screening-workbench/en/"><img src="https://img.shields.io/badge/Live-demo-1f3a5f?style=flat-square" alt="Live demo"></a>
@@ -117,6 +117,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">Tested: in a fresh session, a workbench was built from nothing but the skill directory and one record table, and every suite passed</td></tr>
     <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Tested (skills directory <code>~/.claude/skills/</code>), running on a DeepSeek model: a fresh session installed the skill, built a workbench with custom reviewer names, exclusion codes and a long title, and passed every suite</td></tr>
+    <tr><td width="260" align="left">DSH (DeepSeek Harness)</td><td width="700" align="left">Tested (skills directory <code>~/.dsh/skills/</code>): cloned from a local copy because github.com was unreachable at the time, then a fresh session built a workbench with custom reviewer names and exclusion codes and passed every suite</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">Tested (skills directory <code>~/.minimax/skills/</code>): a fresh session installed the skill, built a workbench and passed every suite</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">Tested (skills directory <code>~/.gemini/config/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">Tested (skills directory <code>~/.codex/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
@@ -134,6 +135,7 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
 ## Validation
 
 - Three example workbenches (database records, full-text, citation tracking) pass the smoke test; a 120-record fabricated pool passes the interaction regression, the two-reviewer end-to-end test and the independent recomputation.
+- Installation was tested on six agent harnesses (ZCode, MiniMax Code, Antigravity, Codex, Claude Code on a DeepSeek model, DSH): in each, a fresh session installed the skill and built a workbench from one fabricated record table.
 - Two finished, real screening workbenches (621 records from database searches and 753 from citation tracking, with gaps in the numbering) were rebuilt outside this repository: they matched the originals field by field (re-compared after the build-script fixes: zero differences), every suite passed on both, and re-merging the reviewers' real exports reproduced the reported kappa values.
 - The live chain was run against real APIs: two PubMed searches (155 records) → deduplication (145) → workbench → all suites; a real citation-tracking run (203 records) → workbench → all suites.
 - The PRISMA filler was run on the official v1 and v2 templates, rendered to one page each and opened in Microsoft Word; four kinds of bad input are rejected without producing a file.

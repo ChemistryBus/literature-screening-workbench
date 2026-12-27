@@ -47,6 +47,7 @@ async function connect(chrome, profile, sleep) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 持久化 profile（放在输出目录下）：judge 与 compare 复用同一"电脑"，乙的判定才能在 compare 里还在
 const profileRoot = path.join(cmd === 'compare' ? arg5 : path.dirname(arg5), 'drb_e2e_profiles');   // judge 取 CSV 输出路径所在目录（arg4 是身份 A/B，不是路径）
+for (const d of [path.dirname(arg5), ...(cmd === 'compare' ? [arg5] : [])]) { try { fs.mkdirSync(d, { recursive: true }); } catch (_) {} }   // 输出目录不存在就建（原来要求先手工建好）
 fs.mkdirSync(profileRoot, { recursive: true });
 const profileOwner = cmd === 'compare' ? 'B' : (arg4 || 'A');
 const profile = path.join(profileRoot, 'profile_' + profileOwner);
