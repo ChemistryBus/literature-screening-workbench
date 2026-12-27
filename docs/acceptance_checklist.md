@@ -24,7 +24,7 @@ python3 -I $B/tests/make_test_config.py --config $B/configs/config_example_db.js
 | 6 | `node $B/tests/e2e_demo.mjs judge $W/bench.html $W/test.json A $W/d/A.csv`；`… judge $W/bench.html $W/test.json B $W/d/B.csv`；再 `node $B/tests/e2e_demo.mjs compare $W/bench.html $W/test.json $W/d/A.csv $W/d`（三个命令依次跑，A、B 的 CSV 放在同一目录） | 2/2、2/2 与 3/3；打印的 `KAPPA_PAGE=` 是一个数；结束后 `$W/d` 里没有 `drb_e2e_profiles/` |
 | 7 | `python3 -I $B/scripts/merge_generic.py $W/d/A.csv $W/d/compare_B_export.csv --out $W/m --prefix <前缀> --codes <码表逗号分隔>` | 脚本算出的 κ = 第 6 步页面显示的 κ |
 | 8 | `node $B/tests/shot_generic.mjs $W/bench.html $W/test.json $W/s.png <编号>` | 保存成功、`errors: 0`；**把截图打开看一眼** |
-| 9 | 改过流程图脚本：`python3 -I $B/scripts/fill_prisma.py --numbers … --template … --out …` → LibreOffice 转 PDF → 转 PNG | 一页；两栏各自算账；把图打开看一眼 |
+| 9 | 改过流程图脚本：`python3 -I $B/scripts/fill_prisma.py --numbers … --template … --out …` → 用 Microsoft Word 导出 PDF → 转 PNG | 一页；两栏各自算账；把图打开看一眼。**版式以 Word 为准**：LibreOffice 渲染时会把左侧的阶段标签和方框挤在一起，只用它核对数字 |
 | 10 | 改过模板或建台脚本：把三种示例都建一遍（`config_example_db` / `_ft` / `_ct`，各配对应的 `examples/records_example*.csv`），各跑冒烟 | 三个都全部通过 |
 | 11 | 交付前扫描仓库 | 无口令 / 口令哈希 / 真人姓名 / 真实记录 / PDF / 数据库原始导出；英文 README 没有中文字符 |
 

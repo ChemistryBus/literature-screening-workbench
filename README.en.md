@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
+  <a href="https://doi.org/10.5281/zenodo.25679250"><img src="https://zenodo.org/badge/1512557887.svg" alt="DOI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
   <a href="https://chemistrybus.github.io/literature-screening-workbench/en/"><img src="https://img.shields.io/badge/Live-demo-1f3a5f?style=flat-square" alt="Live demo"></a>
@@ -15,13 +16,33 @@
 
 ![Overview of the dual-reviewer screening workbench](images/hero-en.png)
 
-## What it is
+## The problem it solves
 
-PRISMA 2020 asks for **two independent reviewers** and a reported measure of agreement. Doing this over e-mail and spreadsheets loses judgements, mixes up versions and makes kappa a chore; the established tools are web services that hold your records on their servers.
+PRISMA 2020 asks for **two independent reviewers** on every record and for a reported measure of their agreement. In practice that is where things go wrong:
 
-`literature-screening-workbench` gives you an **offline, single-file workbench**: send one HTML file to two reviewers, each opens it, judges every record and exports a CSV, and a script merges the two. Around it, the whole workflow from topic to flow diagram is written up as an agent skill: registration guidance, search strings, deduplication, citation tracking, agreement and the official PRISMA 2020 diagram.
+- Passing judgements around by e-mail and spreadsheet loses decisions, mixes up versions, and leaves you to code the kappa yourself at the end.
+- The established tools (Covidence, Rayyan and similar) are web services: **your records sit on somebody else's server**, and they charge for it.
+- For a first review, nobody tells you who does which step, from the topic to the flow diagram, or what each step should produce.
 
-Three things it never does: it **never makes an inclusion decision for you** (an AI pre-check only orders the reading queue), it **never uploads anything**, and it **never draws the flow diagram by hand** (it only fills the official Word template).
+`literature-screening-workbench` packages the workflow as two things:
+
+1. An **offline, single-file workbench**. It is one HTML file. Send it to two reviewers; each opens it, judges every record, exports a CSV, and a script merges the two.
+2. An **agent skill**. It writes the whole workflow, from the topic to the flow diagram, as nine stage guides that your AI assistant (ZCode, Claude Code, Codex and others) can read and walk you through: registration guidance, search strings, deduplication, citation tracking, dual screening, agreement and the official PRISMA 2020 diagram.
+
+## Who it is for
+
+- **Postgraduate students and researchers doing their first systematic review or meta-analysis**, especially in fields where dual screening is expected, such as sport science, medicine and nutrition.
+- **Teams with no budget for tools.** It is free, needs no installed software and no server.
+- **Reviews whose records cannot leave the building.** Judgements and records stay on each reviewer's own computer; the workbench uploads nothing.
+- **People who use an AI assistant for the mechanics of a review.** The skill runs the scripts, looks things up and checks numbers; the inclusion decisions stay with the reviewers.
+
+It is not for you if you want AI to decide which studies to include, or if you are screening alone. The tool assumes two reviewers judging independently.
+
+## Three things it never does
+
+- **It never makes an inclusion decision for you.** An AI pre-check only orders the reading queue; every record is read and judged by a person.
+- **It never uploads anything.** The workbench is a local file, and judgements are stored in each reviewer's browser.
+- **It never draws the flow diagram by hand.** It only fills the official PRISMA 2020 Word template, and it aborts unless the numbers reconcile.
 
 ## Start in 30 seconds
 
@@ -39,7 +60,7 @@ git clone https://github.com/ChemistryBus/literature-screening-workbench.git <sk
 Do not touch any of my other skills. When done, read the SKILL.md inside and tell me what it can do for me.
 ```
 
-Then, in your own research project, say "use literature-screening-workbench to build my screening workbench".
+Then, in your own research project, say "use literature-screening-workbench to build my screening workbench". To start from the topic and go through the whole workflow, say "use literature-screening-workbench to walk me through a systematic review".
 
 ### Option 2: install it yourself
 
@@ -64,21 +85,40 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 
 The record table format is described in [`docs/record_format.md`](docs/record_format.md); examples are in `examples/`.
 
-## How it works
+## The workflow: nine stages, and who does what
+
+| Stage | You do | The skill gives you |
+|---|---|---|
+| 1 Topic | Choose the direction, judge feasibility | A novelty check, and your idea written as one PICO question |
+| 2 Register | Submit on PROSPERO | Registration guidance and a worksheet of what to have ready |
+| 3 Search | Run the search in each database and export | Search strings built from your PICO; PubMed can be searched by script, with a log |
+| 4 Deduplicate | Check the result | Every export mapped onto one standard record table; four deduplication layers, each removal audited; every record checked against Crossref |
+| 5 Citation tracking (optional) | Name a few seed papers | Backward references and forward citations, abstracts filled in, every raw response archived |
+| 6 Build the workbench | Prepare the record table and three short topic texts | One offline workbench, smoke-tested before it reaches you |
+| 7 Dual screening | Both reviewers judge every record and export a CSV | A merge script that computes Cohen's kappa and lists the disagreements for adjudication |
+| 8 Full-text screening | Read the full texts, judge, export a CSV | A workbench for the full-text stage, with links for finding the papers; merged and measured the same way |
+| 9 Flow diagram | Put every count into one file | The counts filled into the official PRISMA 2020 Word template; each column reconciles or the script aborts |
+
+Each stage has its own short guide, written for people doing a review for the first time, in [`docs/stages/`](docs/stages/).
+
+## How the workbench works
 
 1. **Each reviewer judges.** Left: the reading queue. Middle: title, sources and abstract. Right: the decision panel. An exclusion needs a reason code. Every judgement is saved in the reviewer's own browser at once and survives a reload or a shutdown.
 2. **Each exports a CSV.** The file name carries the reviewer, the date and the time.
-3. **A merge script** validates both files, computes Cohen's kappa, Po, Pe, PABAK and a 95% interval, and writes the record-by-record merge and the disagreement list for adjudication. The original exports are never edited.
+3. **A merge script** validates both files, computes Cohen's kappa, Po, Pe, PABAK and a 95% interval, and writes the record-by-record merge and the disagreement list. The original exports are never edited.
 4. **The flow diagram.** Every count goes into one `numbers.json`; the script fills the official Word template. Each column must reconcile or the script aborts, and every number is read back after filling.
 
-![The official PRISMA 2020 template filled with fabricated numbers](images/prisma-example.png)
+This is what the diagram looks like: a set of fabricated counts filled into the official v2 template (the one with a citation-tracking column). The numbers are made up; the template is the unmodified original from the PRISMA website.
+
+![Example: the official PRISMA 2020 template filled with fabricated counts](images/prisma-example.png)
 
 ## What is in the box
 
 | Piece | Path | What it does |
 |---|---|---|
+| Skill entry | `SKILL.md` | Roadmap, ground rules and command reference for an AI assistant |
 | Shell template | `shell/workbench_shell_v1.19_clean.html` | The mature single-file workbench with records stripped and topic slots tokenized |
-| Build script | `scripts/build_workbench.py` | config + records → your workbench; every replacement must match or it aborts |
+| Build script | `scripts/build_workbench.py` | config + records → your workbench; every replacement must match or the build aborts |
 | PubMed search | `scripts/search_pubmed.py` | Runs a search string on PubMed and writes the standard record table plus a search log |
 | Export conversion | `scripts/convert_exports.py`, `scripts/convert_ris.py` | Maps database exports (column map or RIS format) onto the standard record table |
 | Deduplication | `scripts/dedup_records.py` | Four layers (DOI, PMID, compact title, title similarity) with a per-removal audit |
@@ -116,19 +156,20 @@ A detailed comparison with sources is in [`docs/landscape.md`](docs/landscape.md
   <thead><tr><th width="260" align="left">Harness</th><th width="700" align="left">Status</th></tr></thead>
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">Tested: in a fresh session, a workbench was built from nothing but the skill directory and one record table, and every suite passed</td></tr>
-    <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Tested (skills directory <code>~/.claude/skills/</code>), running on a DeepSeek model: a fresh session installed the skill, built a workbench with custom reviewer names, exclusion codes and a long title, and passed every suite</td></tr>
-    <tr><td width="260" align="left">DSH (DeepSeek Harness)</td><td width="700" align="left">Tested (skills directory <code>~/.dsh/skills/</code>): cloned from a local copy because github.com was unreachable at the time, then a fresh session built a workbench with custom reviewer names and exclusion codes and passed every suite</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">Tested (skills directory <code>~/.minimax/skills/</code>): a fresh session installed the skill, built a workbench and passed every suite</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">Tested (skills directory <code>~/.gemini/config/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">Tested (skills directory <code>~/.codex/skills/</code>): a fresh session installed the skill, built a workbench with custom reviewer names and exclusion codes, and passed every suite</td></tr>
-    <tr><td width="260" align="left">Codex</td><td width="700" align="left">Not tested (skills directory <code>~/.codex/skills/</code>)</td></tr>
+    <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">Tested (skills directory <code>~/.claude/skills/</code>, running on a DeepSeek model): a fresh session installed the skill, built a workbench with custom reviewer names, exclusion codes and a long title, and passed every suite</td></tr>
+    <tr><td width="260" align="left">DSH (DeepSeek Harness)</td><td width="700" align="left">Tested (skills directory <code>~/.dsh/skills/</code>; cloned from a local copy because github.com was unreachable at the time): a fresh session built a workbench with custom reviewer names and exclusion codes and passed every suite</td></tr>
   </tbody>
 </table>
+
+In every harness the test was the same: a fresh session, given only the skill directory and one 40-record fabricated table, from installation to a built workbench with every suite run.
 
 ## Requirements
 
 - Chrome or Edge (Safari may not persist local storage for local files). The test scripts look for Chrome at its standard macOS path; on other systems set the `CHROME` environment variable to the browser executable.
-- Python 3.11 (the version tested) with `lxml` for the PRISMA filler; Node 18 or later for the tests; LibreOffice to render the diagram for checking (recommended).
+- Python 3.11 (the version tested) with `lxml` for the PRISMA filler; Node 18 or later for the tests; Microsoft Word for the diagram (its layout is the reference); LibreOffice is optional and only for checking the numbers.
 - The online parts (PubMed, Crossref, Europe PMC, Semantic Scholar, OpenAlex) need no API key. For OpenAlex, put your e-mail in `~/.config/openalex/mailto` on your own machine.
 - The workbench interface is currently in Chinese.
 

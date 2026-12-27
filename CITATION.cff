@@ -12,6 +12,12 @@ identifiers:
     value: https://github.com/ChemistryBus/literature-screening-workbench
   - type: url
     value: https://chemistrybus.github.io/literature-screening-workbench/
+  - type: doi
+    value: 10.5281/zenodo.25679251
+    description: Version v1.0.1
+  - type: doi
+    value: 10.5281/zenodo.25679250
+    description: Concept DOI (all versions)
 repository-code: https://github.com/ChemistryBus/literature-screening-workbench
 license: MIT
 version: 1.0.1

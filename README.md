@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/ChemistryBus/literature-screening-workbench/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/ChemistryBus/literature-screening-workbench?color=blue&cacheSeconds=300" alt="release"></a>
+  <a href="https://doi.org/10.5281/zenodo.25679250"><img src="https://zenodo.org/badge/1512557887.svg" alt="DOI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11-blue" alt="Python 3.11">
   <a href="https://chemistrybus.github.io/literature-screening-workbench/"><img src="https://img.shields.io/badge/在线演示-demo-1f3a5f?style=flat-square" alt="在线演示"></a>
@@ -15,13 +16,33 @@
 
 ![双筛复核工作台总览](images/hero-zh.png)
 
-## 它是什么
+## 解决什么问题
 
-PRISMA 2020 要求**两位复核人独立筛选**并报告一致性。用邮件和表格来回传，判定容易丢、版本容易混，算 κ 也很麻烦；常见的商业工具是网页服务，记录要上传到别人的服务器。
+PRISMA 2020 要求**两位复核人独立筛选**每一篇文献，并报告两人的一致性。实际做起来有几个常见的坑：
 
-`literature-screening-workbench` 给你一个**离线的单文件复核台**：把一个 HTML 文件发给两位复核人，各自双击打开、逐条判定、导出 CSV，再用脚本合并。除此之外，它把系统综述从选题到流程图的整条流程写成了一份 agent skill：注册指引、检索式、去重、引文追踪、一致性、官方 PRISMA 2020 流程图。
+- 用邮件和表格来回传，判定容易丢、版本容易混，最后算 κ 还要另外写代码。
+- 常见的商业工具（Covidence、Rayyan 等）是网页服务，**文献记录要上传到别人的服务器**，而且要付费。
+- 从选题、注册、检索到画流程图，第一次做综述的人不知道每一步该交给谁、产出什么文件。
 
-三件事它始终不做：**不替人做纳入排除决定**（AI 初判只用来排阅读顺序），**不上传任何数据**，**不手绘流程图**（只填官方 Word 模板）。
+`literature-screening-workbench` 把这套流程做成两样东西：
+
+1. 一个**离线的单文件复核台**。它是一个 HTML 文件，发给两位复核人，各自双击打开、逐条判定、导出 CSV，再用脚本合并。
+2. 一份 **agent skill**。它把系统综述从选题到流程图的整条流程写成九个阶段的说明，你用的 AI 助手（ZCode、Claude Code、Codex 等）读了就能带着你一步步做：注册指引、检索式、去重、引文追踪、双人筛选、一致性、官方 PRISMA 2020 流程图。
+
+## 适合谁
+
+- **第一次做系统综述或 Meta 分析的研究生和研究者**，尤其是运动科学、医学、营养学这类需要双人筛选的领域。
+- **拿不出工具预算的课题组**。它免费，不需要安装软件，也不需要服务器。
+- **文献记录不能外传的研究**。判定和记录都留在各自的电脑上，复核台不上传任何数据。
+- **用 AI 助手辅助做综述的人**。skill 会替你跑脚本、查资料、核对数字，但纳入排除的决定始终由人来做。
+
+不适合的情况：你想让 AI 替你决定哪些文献纳入，或者你只有一个人筛选。这个工具的前提是两位复核人各自独立判断。
+
+## 三件事它始终不做
+
+- **不替人做纳入排除决定。** AI 初判只用来排阅读顺序；每一条都由复核人自己读、自己判。
+- **不上传任何数据。** 复核台是本地文件，判定存在各自的浏览器里。
+- **不手绘流程图。** 只在官方 PRISMA 2020 Word 模板里填数，数字对不上就中止。
 
 ## 30 秒开始
 
@@ -39,7 +60,7 @@ git clone https://github.com/ChemistryBus/literature-screening-workbench.git <�
 不要改动我已有的其他技能；装完后读一遍里面的 SKILL.md，告诉我它能帮我做什么。
 ```
 
-装好后，在自己的研究项目里对 agent 说"用 literature-screening-workbench 帮我建筛选复核台"即可。
+装好后，在自己的研究项目里对 agent 说"用 literature-screening-workbench 帮我建筛选复核台"即可。想从选题开始走完整流程，就说"用 literature-screening-workbench 带我做系统综述"。
 
 ### 方式二：手动安装
 
@@ -64,19 +85,38 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
 
 记录表的格式见 [`docs/record_format.md`](docs/record_format.md)，示例在 `examples/`。
 
-## 它怎么工作
+## 整个流程：九个阶段，每一步谁做什么
 
-1. **两人各自判定**：复核台左栏是阅读队列，中间是题名、来源和摘要，右栏是判定面板。排除必须选理由代码；判定即时存在各自的浏览器里，刷新、关机不丢。
+| 阶段 | 你做什么 | skill 给你什么 |
+|---|---|---|
+| 1 选题 | 定研究方向，判断可行性 | 查新，把想法写成一句 PICO 研究问题 |
+| 2 注册 | 在 PROSPERO 上提交 | 注册指引和一张填写工作表，列出必须准备的项 |
+| 3 检索 | 在各数据库执行检索并导出 | 按你的 PICO 写检索式；PubMed 可直接用脚本检索并留日志 |
+| 4 去重 | 检查去重结果 | 把各库导出对成标准记录表；四层去重，每移除一条留审计；逐条和 Crossref 核对题录 |
+| 5 引文追踪（可选） | 给出几篇种子文献 | 向后查参考文献、向前查引用，补摘要，原始返回全部存档 |
+| 6 建复核台 | 准备好记录表和三份题目文案 | 建出一个离线复核台，跑完冒烟测试再交给你 |
+| 7 双人筛选 | 两位复核人各自逐条判定，导出 CSV | 合并脚本算 Cohen's κ、列出分歧，交两位复核人裁决 |
+| 8 全文筛选 | 读全文，判定，导出 CSV | 建一个全文阶段的复核台，带找全文的链接；同样合并算一致性 |
+| 9 流程图 | 把各步的数字写进一个文件 | 在官方 PRISMA 2020 Word 模板里填数；两栏各自算账，对不上就中止 |
+
+每个阶段各有一份写给第一次做综述的人的说明，在 [`docs/stages/`](docs/stages/)。
+
+## 复核台怎么工作
+
+1. **两人各自判定**：左栏是阅读队列，中间是题名、来源和摘要，右栏是判定面板。排除必须选理由代码；判定即时存在各自的浏览器里，刷新、关机不丢。
 2. **各自导出 CSV**：文件名带姓名、日期和时间。
-3. **合并脚本**：校验两份文件，算 Cohen's κ、Po、Pe、PABAK 和 95% 置信区间，输出逐条合并表和分歧清单，交给两位复核人裁决。原始导出永不改动。
+3. **合并脚本**：校验两份文件，算 Cohen's κ、Po、Pe、PABAK 和 95% 置信区间，输出逐条合并表和分歧清单。原始导出永不改动。
 4. **流程图**：所有数字写进一个 `numbers.json`，脚本填进官方 Word 模板。两栏各自算账，对不上就中止，填完再回读核对一遍。
 
-![用编造数字填出的 PRISMA 2020 官方模板](images/prisma-example.png)
+下面是流程图的示例：用一组编造的数字填入官方 v2 模板（带引文追踪一栏）后的样子。数字是假的，模板是 PRISMA 官网的原件。
+
+![示例：用编造数字填入官方 PRISMA 2020 模板后的流程图](images/prisma-example.png)
 
 ## 里面有什么
 
 | 部件 | 位置 | 作用 |
 |---|---|---|
+| 技能入口 | `SKILL.md` | 给 AI 助手看的路线图、红线和命令速查 |
 | 壳子模板 | `shell/workbench_shell_v1.19_clean.html` | 成熟的单文件复核台，记录清空、题目位留空 |
 | 建台脚本 | `scripts/build_workbench.py` | config + 记录表 → 你的复核台；每处替换必须对得上，否则中止 |
 | PubMed 检索 | `scripts/search_pubmed.py` | 在 PubMed 执行检索式，直接生成标准记录表和检索记录 |
@@ -116,19 +156,20 @@ python3 -I scripts/fill_prisma.py --numbers numbers.json --template prisma/PRISM
   <thead><tr><th width="260" align="left">Harness</th><th width="700" align="left">状态</th></tr></thead>
   <tbody>
     <tr><td width="260" align="left">ZCode</td><td width="700" align="left">已实测：新对话里只凭技能目录和一份记录表，从零建台并通过全部测试</td></tr>
-    <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">已实测（技能目录 <code>~/.claude/skills/</code>，接入的是 DeepSeek 模型）：新对话里自行安装，用自定的复核人姓名、排除码和很长的台名建台并通过全部测试</td></tr>
-    <tr><td width="260" align="left">DSH（DeepSeek Harness）</td><td width="700" align="left">已实测（技能目录 <code>~/.dsh/skills/</code>；当时直连 GitHub 超时，改从本机副本克隆）：新对话里用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">MiniMax Code</td><td width="700" align="left">已实测（技能目录 <code>~/.minimax/skills/</code>）：新对话里自行安装、建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Antigravity</td><td width="700" align="left">已实测（技能目录 <code>~/.gemini/config/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
     <tr><td width="260" align="left">Codex</td><td width="700" align="left">已实测（技能目录 <code>~/.codex/skills/</code>）：新对话里自行安装，用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
-    <tr><td width="260" align="left">Codex</td><td width="700" align="left">未测试（技能目录 <code>~/.codex/skills/</code>）</td></tr>
+    <tr><td width="260" align="left">Claude Code</td><td width="700" align="left">已实测（技能目录 <code>~/.claude/skills/</code>，接入的是 DeepSeek 模型）：新对话里自行安装，用自定的复核人姓名、排除码和很长的台名建台并通过全部测试</td></tr>
+    <tr><td width="260" align="left">DSH（DeepSeek Harness）</td><td width="700" align="left">已实测（技能目录 <code>~/.dsh/skills/</code>；当时直连 GitHub 超时，改从本机副本克隆）：新对话里用自定的复核人姓名和排除码建台并通过全部测试</td></tr>
   </tbody>
 </table>
+
+六个 harness 的测试都是让全新的对话只凭技能目录和一份 40 条的编造记录表，从安装到建台、跑完全部测试。
 
 ## 运行环境
 
 - Chrome 或 Edge（Safari 对本地文件可能不让存数据）；测试脚本默认在 macOS 的标准位置找 Chrome，其他系统把环境变量 `CHROME` 设成浏览器路径。
-- Python 3.11（实测版本），`lxml`（填流程图用）；Node 18+（跑测试）；LibreOffice（渲染核对流程图，建议装）。
+- Python 3.11（实测版本），`lxml`（填流程图用）；Node 18+（跑测试）；Microsoft Word（流程图的版式以它为准）；LibreOffice 可选，只用来核对数字。
 - 联网的部分（PubMed、Crossref、Europe PMC、Semantic Scholar、OpenAlex）都不要密钥。OpenAlex 建议把邮箱放在本机 `~/.config/openalex/mailto`。
 - 复核台界面目前是中文的。
 
