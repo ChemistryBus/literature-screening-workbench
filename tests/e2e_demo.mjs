@@ -70,7 +70,7 @@ try {
     }
     rec(`${who}：全部判完`, (await ev(`countDone()`)) === ID_LIST.length, String(await ev(`countDone()`)));
     await ev(`window.confirm=()=>true;window.alert=()=>{}`);   // 导出确认框在 headless 下默认被拒
-    await ev(`window.__csv=null;const _o=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(x=>{window.__csv=x});return _o(b)};`);
+    await ev(`HTMLAnchorElement.prototype.click=function(){}; window.__csv=null;const _o=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(x=>{window.__csv=x});return _o(b)};`);   // 拦住 <a>.click()：否则 headless Chrome 会把 CSV 真下载到 ~/Downloads
     await ev(`exportCSV()`);
     let csv = null; for (let i = 0; i < 20 && !csv; i++) { await sleep(150); csv = await ev(`window.__csv`); }
     rec(`${who}：导出 CSV 行数 = 记录数+表头`, !!csv && csv.trim().split('\n').length === ID_LIST.length + 1, String(csv ? csv.trim().split('\n').length - 1 : 0) + ' 行');
@@ -112,7 +112,7 @@ try {
     await sleep(600);
     rec('乙：刷新后已判条数保持', (await ev(`countDone()`)) === ID_LIST.length, String(await ev(`countDone()`)));
     // 乙也真实导出一份自己的 CSV（供独立合并脚本对账）
-    await ev(`window.__csv=null;const _o=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(x=>{window.__csv=x});return _o(b)};`);
+    await ev(`HTMLAnchorElement.prototype.click=function(){}; window.__csv=null;const _o=URL.createObjectURL;URL.createObjectURL=b=>{b.text().then(x=>{window.__csv=x});return _o(b)};`);   // 拦住 <a>.click()：否则 headless Chrome 会把 CSV 真下载到 ~/Downloads
     await ev(`exportCSV()`);
     let bcsv = null; for (let i = 0; i < 20 && !bcsv; i++) { await sleep(150); bcsv = await ev(`window.__csv`); }
     fs.writeFileSync(path.join(outDir, 'compare_B_export.csv'), bcsv, 'utf-8');

@@ -249,7 +249,7 @@ try {
     out.Z_file2 = await Z.clickAndDownload('header .hbtn.gold'); out.Z_toast2 = await toast(Z); out.Z_sent2 = snap('Z_full', out.Z_file2);
     check('导出提示（全部完成）', out.Z_toast2 === `已导出 ${N} 条（全部完成 ✓），请发送给第一作者`, out.Z_toast2);
     out.Z_filesize = [fs.statSync(out.Z_sent1).size, fs.statSync(out.Z_sent2).size];
-    check('两次导出路径相同、内容已更新', out.Z_file1 === out.Z_file2 && out.Z_filesize[0] !== out.Z_filesize[1], out.Z_filesize);
+    check('两次导出路径相同（文件名只差分钟不算）、内容已更新', out.Z_file1.replace(/_\d{4}\.csv$/, '') === out.Z_file2.replace(/_\d{4}\.csv$/, '') && out.Z_filesize[0] !== out.Z_filesize[1], out.Z_filesize);
     await Z.reload();
     out.Z_reload = await Z.ev(`({who:S.who,done:countDone(),main:getComputedStyle(document.getElementById('main')).display,welcome:getComputedStyle(document.getElementById('welcome')).display,gate:getComputedStyle(document.getElementById('gate')).display,topbar:getComputedStyle(document.getElementById('topbar')).display,dec:Object.keys(S.dec).length})`);
     check('刷新后先出口令页（每次打开需口令）', out.Z_reload.gate === 'flex' && out.Z_reload.main === 'none', out.Z_reload.gate);

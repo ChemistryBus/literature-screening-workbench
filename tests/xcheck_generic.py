@@ -218,12 +218,13 @@ def main():
         raw = open(e['Z_sent2'], encoding='utf-8-sig').read()
         hdr = raw.split('\n')[0]
         body = [r for r in csv.reader(raw.splitlines(True))][1:]
+        BAD = next(c for c in ('E9', 'X0', 'Z9', 'Q0') if c not in CODES)   # 一个本台没有的排除码
         HB = '"' + B_ + '"'   # 负向用例里的第二位复核人（名字取自本台配置）
         cases = {
             '同一人两个文件': open(e['W_sent'], encoding='utf-8-sig').read(),
             '判定值非法': hdr + '\n' + ('"%s001","纳入()","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n',
             '序号重复': hdr + '\n' + ('"%s001","纳入","","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n' + ('"%s001","排除","%s","",' + HB + ',"x","t"') % (PREFIX, CODES[0]) + ", '', '', '', ''" + '\n',
-            '排除代码非法': hdr + '\n' + ('"%s001","排除","E9","",' + HB + ',"x","t"') % PREFIX + ", '', '', '', ''" + '\n',
+            '排除代码非法': hdr + '\n' + ('"%s001","排除","%s","",' + HB + ',"x","t"') % (PREFIX, BAD) + ", '', '', '', ''" + '\n',
             '缺少 my_decision 列': raw.replace('my_decision', 'decision', 1),
         }
         for name, txt_in in cases.items():

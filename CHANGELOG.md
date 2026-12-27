@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 - `tests/e2e_demo.mjs compare` removes its temporary browser profile when it finishes.
+- `e2e_demo.mjs` let Chrome download the exported CSVs into the user's Downloads folder; the download is now intercepted (the file text is still captured).
+- `e2e_full_generic.mjs` no longer reports a failure when the two exports of the second reviewer fall in different minutes (the file names carry the time to the minute).
+- The smoke test picks the exclusion code by its ID; the independent recomputation uses an invalid code that the bench does not define; `make_test_config.py --removed-ids` lets the removed-ID check run.
+- `docs/topics_to_replace.md` lists the fixed patches the build script applies to the template, and SKILL.md describes them accurately.
 - The interaction regression waits for the page to be ready before unlocking after a reload; under load its fixed 1.6 s wait made five persistence checks fail although no data was lost.
 - The header's progress text no longer runs under the right-hand buttons when the bench name, a reviewer name and the progress text are all long; the progress block moves to a second line instead (found in the Codex test at 1440 px).
 - `e2e_demo.mjs judge` put its temporary browser profile in the current directory instead of next to the CSV it writes.

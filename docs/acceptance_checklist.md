@@ -18,7 +18,7 @@ python3 -I $B/tests/make_test_config.py --config $B/configs/config_example_db.js
 |---|---|---|
 | 1 | 上面的建台命令 | 打印的记录数 = 记录表行数；无"建台中止" |
 | 2 | `node $B/tests/smoke_generic.mjs $W/bench.html $W/test.json` | 全部通过，退出码 0（普通复核台 25 项，引文追踪复核台 29 项） |
-| 3 | `node $B/tests/regression_generic.mjs $W/bench.html $W/test.json` | 全过、无 ✗，退出码 0。**池子小于 30 条时会提示不适用并退出**（示例池只跑冒烟） |
+| 3 | `node $B/tests/regression_generic.mjs $W/bench.html $W/test.json` | 全过、无 ✗，退出码 0。**池子小于 30 条时会提示不适用并退出**（示例池只跑冒烟）。跳过的项里，N17（已移出的编号不在池内）只有生成 test.json 时加了 `--removed-ids 编号1,编号2` 才会跑 |
 | 4 | `node $B/tests/e2e_full_generic.mjs $W/bench.html $W/e2e $W/test.json` | `合计：38/38 项通过`（需要 ≥ 30 条记录） |
 | 5 | `python3 -I $B/tests/xcheck_generic.py $W/e2e/run_<上一步生成的目录名> --merge $B/scripts/merge_generic.py` | `合计：57/57 项通过` |
 | 6 | `node $B/tests/e2e_demo.mjs judge $W/bench.html $W/test.json A $W/d/A.csv`；`… judge $W/bench.html $W/test.json B $W/d/B.csv`；再 `node $B/tests/e2e_demo.mjs compare $W/bench.html $W/test.json $W/d/A.csv $W/d`（三个命令依次跑，A、B 的 CSV 放在同一目录） | 2/2、2/2 与 3/3；打印的 `KAPPA_PAGE=` 是一个数；结束后 `$W/d` 里没有 `drb_e2e_profiles/` |

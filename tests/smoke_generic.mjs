@@ -91,7 +91,7 @@ try {
   // 判定与导出
   await ev(`jumpTo('${first}')`); await sleep(250);
   rec('记录页显示来源库行', await ev(`document.getElementById('recSrc').textContent.length>0`));
-  await ev(`pick('排除');pickCode('${C.codes[0]}')`); await sleep(120);
+  await ev(`pick('排除');pickCode('${C.code_ids[0]}')`); await sleep(120);
   rec('排除必须带码：已判计数含本条', (await ev(`countDone()`)) >= 1);
   await ev(`clearMine()`); await sleep(100);
   await ev(`pick('纳入')`); await sleep(120);   // 空账导出会弹确认，先判一条
